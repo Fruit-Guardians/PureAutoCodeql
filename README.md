@@ -29,9 +29,7 @@
 
 </div>
 
-<p align="center">
-  <img src="docs/images/pure-auto-codeql-demo.gif" alt="PureAutoCodeQL 演示" width="900" />
-</p>
+https://github.com/user-attachments/assets/85ac80df-6ccf-4757-a85e-a70fe865d02a
 
 ---
 
