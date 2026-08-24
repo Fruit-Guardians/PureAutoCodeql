@@ -1,0 +1,66 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 5,
+    "fail": 0,
+    "warn": 5,
+    "passed": true,
+    "clean": false
+  },
+  "fails": [],
+  "warns": [
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_vuln",
+      "message": "Box 'input_vuln' is 190px tall with effective fontSize=16.0 (ratio 11.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 190.0,
+        "font_size": 16.0,
+        "ratio": 11.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "core",
+      "message": "Box 'core' is 180px tall with effective fontSize=17.0 (ratio 10.6:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 180.0,
+        "font_size": 17.0,
+        "ratio": 10.6
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "codeql",
+      "message": "Box 'codeql' is 240px tall with effective fontSize=16.0 (ratio 15.0:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 240.0,
+        "font_size": 16.0,
+        "ratio": 15.0
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "pi_extension",
+      "message": "Box 'pi_extension' is 240px tall with effective fontSize=16.0 (ratio 15.0:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 240.0,
+        "font_size": 16.0,
+        "ratio": 15.0
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "reusers",
+      "message": "Box 'reusers' is 200px tall with effective fontSize=17.0 (ratio 11.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 200.0,
+        "font_size": 17.0,
+        "ratio": 11.8
+      }
+    }
+  ],
+  "vertex_count": 37,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

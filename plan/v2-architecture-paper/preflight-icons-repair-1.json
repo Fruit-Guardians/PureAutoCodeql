@@ -1,0 +1,1131 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 90,
+    "fail": 88,
+    "warn": 2,
+    "passed": false,
+    "clean": false
+  },
+  "fails": [
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'db_input_icon' (icon): (14,14 34×34) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "db_input_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'pi_input_icon' (icon): (14,14 34×34) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "pi_input_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'codeql_icon' (icon): (14,14 34×34) vs (12,12 32×32)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "codeql_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "12,12 32×32"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'pi_extension_icon' (icon): (14,14 34×34) vs (10,12 30×30)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "pi_extension_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "10,12 30×30"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'evidence_icon' (icon): (14,14 34×34) vs (18,18 36×36)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "evidence_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "18,18 36×36"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'core_icon' (icon): (14,14 34×34) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "core_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'queries_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "queries_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'artifacts_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "artifacts_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'golden_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'gates_icon' (icon): (14,14 34×34) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "doc_icon",
+      "message": "Element 'doc_icon' (icon) overlaps 'reusers_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "doc_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'pi_input_icon' (icon): (14,14 34×34) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "pi_input_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'codeql_icon' (icon): (14,14 34×34) vs (12,12 32×32)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "codeql_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "12,12 32×32"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'pi_extension_icon' (icon): (14,14 34×34) vs (10,12 30×30)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "pi_extension_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "10,12 30×30"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'evidence_icon' (icon): (14,14 34×34) vs (18,18 36×36)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "evidence_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "18,18 36×36"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'core_icon' (icon): (14,14 34×34) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "core_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'queries_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "queries_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'artifacts_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "artifacts_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'golden_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'gates_icon' (icon): (14,14 34×34) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "db_input_icon",
+      "message": "Element 'db_input_icon' (icon) overlaps 'reusers_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "db_input_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'codeql_icon' (icon): (14,14 34×34) vs (12,12 32×32)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "codeql_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "12,12 32×32"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'pi_extension_icon' (icon): (14,14 34×34) vs (10,12 30×30)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "pi_extension_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "10,12 30×30"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'evidence_icon' (icon): (14,14 34×34) vs (18,18 36×36)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "evidence_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "18,18 36×36"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'core_icon' (icon): (14,14 34×34) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "core_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'queries_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "queries_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'artifacts_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "artifacts_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'golden_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'gates_icon' (icon): (14,14 34×34) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_input_icon",
+      "message": "Element 'pi_input_icon' (icon) overlaps 'reusers_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "pi_input_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql_icon",
+      "message": "Element 'codeql_icon' (icon) overlaps 'pi_extension_icon' (icon): (12,12 32×32) vs (10,12 30×30)",
+      "detail": {
+        "elem_a": "codeql_icon",
+        "elem_b": "pi_extension_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "12,12 32×32",
+        "rect_b": "10,12 30×30"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql_icon",
+      "message": "Element 'codeql_icon' (icon) overlaps 'evidence_icon' (icon): (12,12 32×32) vs (18,18 36×36)",
+      "detail": {
+        "elem_a": "codeql_icon",
+        "elem_b": "evidence_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "12,12 32×32",
+        "rect_b": "18,18 36×36"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql_icon",
+      "message": "Element 'codeql_icon' (icon) overlaps 'core_icon' (icon): (12,12 32×32) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "codeql_icon",
+        "elem_b": "core_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "12,12 32×32",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql_icon",
+      "message": "Element 'codeql_icon' (icon) overlaps 'queries_icon' (icon): (12,12 32×32) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "codeql_icon",
+        "elem_b": "queries_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "12,12 32×32",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql_icon",
+      "message": "Element 'codeql_icon' (icon) overlaps 'artifacts_icon' (icon): (12,12 32×32) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "codeql_icon",
+        "elem_b": "artifacts_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "12,12 32×32",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql_icon",
+      "message": "Element 'codeql_icon' (icon) overlaps 'golden_icon' (icon): (12,12 32×32) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "codeql_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "12,12 32×32",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql_icon",
+      "message": "Element 'codeql_icon' (icon) overlaps 'gates_icon' (icon): (12,12 32×32) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "codeql_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "12,12 32×32",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql_icon",
+      "message": "Element 'codeql_icon' (icon) overlaps 'reusers_icon' (icon): (12,12 32×32) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "codeql_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "12,12 32×32",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_extension_icon",
+      "message": "Element 'pi_extension_icon' (icon) overlaps 'evidence_icon' (icon): (10,12 30×30) vs (18,18 36×36)",
+      "detail": {
+        "elem_a": "pi_extension_icon",
+        "elem_b": "evidence_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "10,12 30×30",
+        "rect_b": "18,18 36×36"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_extension_icon",
+      "message": "Element 'pi_extension_icon' (icon) overlaps 'core_icon' (icon): (10,12 30×30) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "pi_extension_icon",
+        "elem_b": "core_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "10,12 30×30",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_extension_icon",
+      "message": "Element 'pi_extension_icon' (icon) overlaps 'queries_icon' (icon): (10,12 30×30) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "pi_extension_icon",
+        "elem_b": "queries_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "10,12 30×30",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_extension_icon",
+      "message": "Element 'pi_extension_icon' (icon) overlaps 'artifacts_icon' (icon): (10,12 30×30) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "pi_extension_icon",
+        "elem_b": "artifacts_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "10,12 30×30",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_extension_icon",
+      "message": "Element 'pi_extension_icon' (icon) overlaps 'golden_icon' (icon): (10,12 30×30) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "pi_extension_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "10,12 30×30",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_extension_icon",
+      "message": "Element 'pi_extension_icon' (icon) overlaps 'gates_icon' (icon): (10,12 30×30) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "pi_extension_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "10,12 30×30",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_extension_icon",
+      "message": "Element 'pi_extension_icon' (icon) overlaps 'reusers_icon' (icon): (10,12 30×30) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "pi_extension_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "10,12 30×30",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "evidence_icon",
+      "message": "Element 'evidence_icon' (icon) overlaps 'core_icon' (icon): (18,18 36×36) vs (14,14 34×34)",
+      "detail": {
+        "elem_a": "evidence_icon",
+        "elem_b": "core_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "18,18 36×36",
+        "rect_b": "14,14 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "evidence_icon",
+      "message": "Element 'evidence_icon' (icon) overlaps 'queries_icon' (icon): (18,18 36×36) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "evidence_icon",
+        "elem_b": "queries_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "18,18 36×36",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "evidence_icon",
+      "message": "Element 'evidence_icon' (icon) overlaps 'artifacts_icon' (icon): (18,18 36×36) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "evidence_icon",
+        "elem_b": "artifacts_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "18,18 36×36",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "evidence_icon",
+      "message": "Element 'evidence_icon' (icon) overlaps 'golden_icon' (icon): (18,18 36×36) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "evidence_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "18,18 36×36",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "evidence_icon",
+      "message": "Element 'evidence_icon' (icon) overlaps 'gates_icon' (icon): (18,18 36×36) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "evidence_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "18,18 36×36",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "evidence_icon",
+      "message": "Element 'evidence_icon' (icon) overlaps 'reusers_icon' (icon): (18,18 36×36) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "evidence_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "18,18 36×36",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "core_icon",
+      "message": "Element 'core_icon' (icon) overlaps 'queries_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "core_icon",
+        "elem_b": "queries_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "core_icon",
+      "message": "Element 'core_icon' (icon) overlaps 'artifacts_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "core_icon",
+        "elem_b": "artifacts_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "core_icon",
+      "message": "Element 'core_icon' (icon) overlaps 'golden_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "core_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "core_icon",
+      "message": "Element 'core_icon' (icon) overlaps 'gates_icon' (icon): (14,14 34×34) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "core_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "core_icon",
+      "message": "Element 'core_icon' (icon) overlaps 'reusers_icon' (icon): (14,14 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "core_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "14,14 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "queries_icon",
+      "message": "Element 'queries_icon' (icon) overlaps 'artifacts_icon' (icon): (16,16 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "queries_icon",
+        "elem_b": "artifacts_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "queries_icon",
+      "message": "Element 'queries_icon' (icon) overlaps 'golden_icon' (icon): (16,16 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "queries_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "queries_icon",
+      "message": "Element 'queries_icon' (icon) overlaps 'gates_icon' (icon): (16,16 34×34) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "queries_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "queries_icon",
+      "message": "Element 'queries_icon' (icon) overlaps 'reusers_icon' (icon): (16,16 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "queries_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "artifacts_icon",
+      "message": "Element 'artifacts_icon' (icon) overlaps 'golden_icon' (icon): (16,16 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "artifacts_icon",
+        "elem_b": "golden_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "artifacts_icon",
+      "message": "Element 'artifacts_icon' (icon) overlaps 'gates_icon' (icon): (16,16 34×34) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "artifacts_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "artifacts_icon",
+      "message": "Element 'artifacts_icon' (icon) overlaps 'reusers_icon' (icon): (16,16 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "artifacts_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "golden_icon",
+      "message": "Element 'golden_icon' (icon) overlaps 'gates_icon' (icon): (16,16 34×34) vs (18,16 34×34)",
+      "detail": {
+        "elem_a": "golden_icon",
+        "elem_b": "gates_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "18,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "golden_icon",
+      "message": "Element 'golden_icon' (icon) overlaps 'reusers_icon' (icon): (16,16 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "golden_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "16,16 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "gates_icon",
+      "message": "Element 'gates_icon' (icon) overlaps 'reusers_icon' (icon): (18,16 34×34) vs (16,16 34×34)",
+      "detail": {
+        "elem_a": "gates_icon",
+        "elem_b": "reusers_icon",
+        "a_type": "icon",
+        "b_type": "icon",
+        "rect_a": "18,16 34×34",
+        "rect_b": "16,16 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "pi_extension_icon",
+      "message": "Boxes 'pi_extension_icon' and 'codeql_icon' overlap horizontally in row (gap=-28px). Adjust positions.",
+      "detail": {
+        "box_a": "pi_extension_icon",
+        "box_b": "codeql_icon",
+        "gap": -28.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "codeql_icon",
+      "message": "Boxes 'codeql_icon' and 'doc_icon' overlap horizontally in row (gap=-30px). Adjust positions.",
+      "detail": {
+        "box_a": "codeql_icon",
+        "box_b": "doc_icon",
+        "gap": -30.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "doc_icon",
+      "message": "Boxes 'doc_icon' and 'db_input_icon' overlap horizontally in row (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "doc_icon",
+        "box_b": "db_input_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "db_input_icon",
+      "message": "Boxes 'db_input_icon' and 'pi_input_icon' overlap horizontally in row (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "db_input_icon",
+        "box_b": "pi_input_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "pi_input_icon",
+      "message": "Boxes 'pi_input_icon' and 'core_icon' overlap horizontally in row (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "pi_input_icon",
+        "box_b": "core_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "core_icon",
+      "message": "Boxes 'core_icon' and 'queries_icon' overlap horizontally in row (gap=-32px). Adjust positions.",
+      "detail": {
+        "box_a": "core_icon",
+        "box_b": "queries_icon",
+        "gap": -32.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "queries_icon",
+      "message": "Boxes 'queries_icon' and 'artifacts_icon' overlap horizontally in row (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "queries_icon",
+        "box_b": "artifacts_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "artifacts_icon",
+      "message": "Boxes 'artifacts_icon' and 'golden_icon' overlap horizontally in row (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "artifacts_icon",
+        "box_b": "golden_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "golden_icon",
+      "message": "Boxes 'golden_icon' and 'reusers_icon' overlap horizontally in row (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "golden_icon",
+        "box_b": "reusers_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "reusers_icon",
+      "message": "Boxes 'reusers_icon' and 'gates_icon' overlap horizontally in row (gap=-32px). Adjust positions.",
+      "detail": {
+        "box_a": "reusers_icon",
+        "box_b": "gates_icon",
+        "gap": -32.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "gates_icon",
+      "message": "Boxes 'gates_icon' and 'evidence_icon' overlap horizontally in row (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "gates_icon",
+        "box_b": "evidence_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "pi_extension_icon",
+      "message": "Boxes 'pi_extension_icon' and 'codeql_icon' overlap vertically in column (gap=-30px). Adjust positions.",
+      "detail": {
+        "box_a": "pi_extension_icon",
+        "box_b": "codeql_icon",
+        "gap": -30.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "codeql_icon",
+      "message": "Boxes 'codeql_icon' and 'doc_icon' overlap vertically in column (gap=-30px). Adjust positions.",
+      "detail": {
+        "box_a": "codeql_icon",
+        "box_b": "doc_icon",
+        "gap": -30.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "doc_icon",
+      "message": "Boxes 'doc_icon' and 'db_input_icon' overlap vertically in column (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "doc_icon",
+        "box_b": "db_input_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "db_input_icon",
+      "message": "Boxes 'db_input_icon' and 'pi_input_icon' overlap vertically in column (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "db_input_icon",
+        "box_b": "pi_input_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "pi_input_icon",
+      "message": "Boxes 'pi_input_icon' and 'core_icon' overlap vertically in column (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "pi_input_icon",
+        "box_b": "core_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "core_icon",
+      "message": "Boxes 'core_icon' and 'queries_icon' overlap vertically in column (gap=-32px). Adjust positions.",
+      "detail": {
+        "box_a": "core_icon",
+        "box_b": "queries_icon",
+        "gap": -32.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "queries_icon",
+      "message": "Boxes 'queries_icon' and 'artifacts_icon' overlap vertically in column (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "queries_icon",
+        "box_b": "artifacts_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "artifacts_icon",
+      "message": "Boxes 'artifacts_icon' and 'golden_icon' overlap vertically in column (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "artifacts_icon",
+        "box_b": "golden_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "golden_icon",
+      "message": "Boxes 'golden_icon' and 'reusers_icon' overlap vertically in column (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "golden_icon",
+        "box_b": "reusers_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "reusers_icon",
+      "message": "Boxes 'reusers_icon' and 'gates_icon' overlap vertically in column (gap=-34px). Adjust positions.",
+      "detail": {
+        "box_a": "reusers_icon",
+        "box_b": "gates_icon",
+        "gap": -34.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "gates_icon",
+      "message": "Boxes 'gates_icon' and 'evidence_icon' overlap vertically in column (gap=-32px). Adjust positions.",
+      "detail": {
+        "box_a": "gates_icon",
+        "box_b": "evidence_icon",
+        "gap": -32.0
+      }
+    }
+  ],
+  "warns": [
+    {
+      "rule": "spacing-inconsistent-h",
+      "element_id": "input_vuln",
+      "message": "Row at y≈225: horizontal gaps vary (gaps=['1605', '40'], mean=822, cv=0.95). Use uniform spacing.",
+      "detail": {
+        "row_y": 225,
+        "gaps": [
+          1605.0,
+          40.0
+        ],
+        "mean": 822.5,
+        "cv": 0.95,
+        "element_ids": [
+          "input_vuln",
+          "codeql",
+          "pi_extension"
+        ]
+      }
+    },
+    {
+      "rule": "color-too-many-strokes",
+      "element_id": "*",
+      "message": "7 distinct stroke colors used. Use 2-3 consistent stroke colors. Colors: #337ca7, #708a82, #7191aa, #7c918b, #a9ada9, #b89e8f, #c4a897",
+      "detail": {
+        "stroke_count": 7,
+        "colors": [
+          "#337ca7",
+          "#708a82",
+          "#7191aa",
+          "#7c918b",
+          "#a9ada9",
+          "#b89e8f",
+          "#c4a897"
+        ]
+      }
+    }
+  ],
+  "vertex_count": 43,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

@@ -1,0 +1,606 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 50,
+    "fail": 28,
+    "warn": 22,
+    "passed": false,
+    "clean": false
+  },
+  "fails": [
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-db-evidence",
+      "message": "Edge 'e-db-evidence' passes through box 'evidence_note' (610,355 430×30)",
+      "detail": {
+        "edge_id": "e-db-evidence",
+        "box_id": "evidence_note",
+        "box_type": "text",
+        "box_rect": "610,355 430×30",
+        "segment": "(520,410)→(825,315)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "core-queries",
+      "message": "Edge 'core-queries' passes through box 'query_variant' (1665,310 340×45)",
+      "detail": {
+        "edge_id": "core-queries",
+        "box_id": "query_variant",
+        "box_type": "shape",
+        "box_rect": "1665,310 340×45",
+        "segment": "(1370,375)→(1835,315)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "queries-codeql",
+      "message": "Edge 'queries-codeql' passes through box 'query_variant' (1665,310 340×45)",
+      "detail": {
+        "edge_id": "queries-codeql",
+        "box_id": "query_variant",
+        "box_type": "shape",
+        "box_rect": "1665,310 340×45",
+        "segment": "(1835,315)→(2170,315)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "pi-core",
+      "message": "Edge 'pi-core' passes through box 'stage1_title' (950,105 900×45)",
+      "detail": {
+        "edge_id": "pi-core",
+        "box_id": "stage1_title",
+        "box_type": "text",
+        "box_rect": "950,105 900×45",
+        "segment": "(2260,130)→(1600,130)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "pi-core",
+      "message": "Edge 'pi-core' passes through box 'stage1_title' (950,105 900×45)",
+      "detail": {
+        "edge_id": "pi-core",
+        "box_id": "stage1_title",
+        "box_type": "text",
+        "box_rect": "950,105 900×45",
+        "segment": "(1600,130)→(1600,245)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "inputpi-core",
+      "message": "Edge 'inputpi-core' passes through box 'evidence' (520,165 610×300)",
+      "detail": {
+        "edge_id": "inputpi-core",
+        "box_id": "evidence",
+        "box_type": "shape",
+        "box_rect": "520,165 610×300",
+        "segment": "(1130,550)→(1130,430)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "inputpi-core",
+      "message": "Edge 'inputpi-core' passes through box 'evidence' (520,165 610×300)",
+      "detail": {
+        "edge_id": "inputpi-core",
+        "box_id": "evidence",
+        "box_type": "shape",
+        "box_rect": "520,165 610×300",
+        "segment": "(1130,430)→(1370,375)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "golden-gates",
+      "message": "Edge 'golden-gates' passes through box 'gate_reproduce' (1395,805 520×38)",
+      "detail": {
+        "edge_id": "golden-gates",
+        "box_id": "gate_reproduce",
+        "box_type": "shape",
+        "box_rect": "1395,805 520×38",
+        "segment": "(1095,815)→(1655,815)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "gates-reusers",
+      "message": "Edge 'gates-reusers' passes through box 'gate_reproduce' (1395,805 520×38)",
+      "detail": {
+        "edge_id": "gates-reusers",
+        "box_id": "gate_reproduce",
+        "box_type": "shape",
+        "box_rect": "1395,805 520×38",
+        "segment": "(1655,815)→(2200,815)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "gates-core",
+      "message": "Edge 'gates-core' passes through box 'stage2_title' (1000,625 800×45)",
+      "detail": {
+        "edge_id": "gates-core",
+        "box_id": "stage2_title",
+        "box_type": "text",
+        "box_rect": "1000,625 800×45",
+        "segment": "(1655,815)→(1655,650)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "gates-core",
+      "message": "Edge 'gates-core' passes through box 'stage2_title' (1000,625 800×45)",
+      "detail": {
+        "edge_id": "gates-core",
+        "box_id": "stage2_title",
+        "box_type": "text",
+        "box_rect": "1000,625 800×45",
+        "segment": "(1655,650)→(1600,650)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "gates-core",
+      "message": "Edge 'gates-core' passes through box 'stage2_title' (1000,625 800×45)",
+      "detail": {
+        "edge_id": "gates-core",
+        "box_id": "stage2_title",
+        "box_type": "text",
+        "box_rect": "1000,625 800×45",
+        "segment": "(1600,650)→(1600,500)"
+      }
+    },
+    {
+      "rule": "font-box-cramped",
+      "element_id": "pi_input_icon",
+      "message": "Box 'pi_input_icon' is 34px tall with effective fontSize=32.0 (ratio 1.1:1). Text will be squeezed or clipped.",
+      "detail": {
+        "box_height": 34.0,
+        "font_size": 32.0,
+        "ratio": 1.1
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "input_vuln",
+      "message": "Element 'input_vuln' (shape) overlaps 'doc_icon' (shape): (105,225 280×230) vs (145,250 34×34)",
+      "detail": {
+        "elem_a": "input_vuln",
+        "elem_b": "doc_icon",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "105,225 280×230",
+        "rect_b": "145,250 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "input_db",
+      "message": "Element 'input_db' (shape) overlaps 'db_input_icon' (shape): (105,495 280×190) vs (145,525 34×34)",
+      "detail": {
+        "elem_a": "input_db",
+        "elem_b": "db_input_icon",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "105,495 280×190",
+        "rect_b": "145,525 34×34"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "evidence",
+      "message": "Element 'evidence' (shape) overlaps 'evidence_patch' (shape): (520,165 610×300) vs (570,235 230×48)",
+      "detail": {
+        "elem_a": "evidence",
+        "elem_b": "evidence_patch",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "520,165 610×300",
+        "rect_b": "570,235 230×48"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "evidence",
+      "message": "Element 'evidence' (shape) overlaps 'evidence_flow' (shape): (520,165 610×300) vs (850,235 230×48)",
+      "detail": {
+        "elem_a": "evidence",
+        "elem_b": "evidence_flow",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "520,165 610×300",
+        "rect_b": "850,235 230×48"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "queries",
+      "message": "Element 'queries' (shape) overlaps 'query_exact' (shape): (1630,165 410×300) vs (1665,245 340×45)",
+      "detail": {
+        "elem_a": "queries",
+        "elem_b": "query_exact",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "1630,165 410×300",
+        "rect_b": "1665,245 340×45"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "queries",
+      "message": "Element 'queries' (shape) overlaps 'query_variant' (shape): (1630,165 410×300) vs (1665,310 340×45)",
+      "detail": {
+        "elem_a": "queries",
+        "elem_b": "query_variant",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "1630,165 410×300",
+        "rect_b": "1665,310 340×45"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "queries",
+      "message": "Element 'queries' (shape) overlaps 'query_exploratory' (shape): (1630,165 410×300) vs (1665,375 340×45)",
+      "detail": {
+        "elem_a": "queries",
+        "elem_b": "query_exploratory",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "1630,165 410×300",
+        "rect_b": "1665,375 340×45"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql",
+      "message": "Element 'codeql' (shape) overlaps 'codeql_icon' (shape): (2090,165 160×300) vs (2140,205 60×44)",
+      "detail": {
+        "elem_a": "codeql",
+        "elem_b": "codeql_icon",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "2090,165 160×300",
+        "rect_b": "2140,205 60×44"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "artifacts",
+      "message": "Element 'artifacts' (shape) overlaps 'artifacts_rows' (shape): (520,690 330×250) vs (555,855 260×45)",
+      "detail": {
+        "elem_a": "artifacts",
+        "elem_b": "artifacts_rows",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "520,690 330×250",
+        "rect_b": "555,855 260×45"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "golden",
+      "message": "Element 'golden' (shape) overlaps 'golden_rows' (shape): (930,690 330×250) vs (965,855 260×45)",
+      "detail": {
+        "elem_a": "golden",
+        "elem_b": "golden_rows",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "930,690 330×250",
+        "rect_b": "965,855 260×45"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "gates",
+      "message": "Element 'gates' (shape) overlaps 'gate_compile' (shape): (1350,690 610×250) vs (1395,750 520×38)",
+      "detail": {
+        "elem_a": "gates",
+        "elem_b": "gate_compile",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "1350,690 610×250",
+        "rect_b": "1395,750 520×38"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "gates",
+      "message": "Element 'gates' (shape) overlaps 'gate_reproduce' (shape): (1350,690 610×250) vs (1395,805 520×38)",
+      "detail": {
+        "elem_a": "gates",
+        "elem_b": "gate_reproduce",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "1350,690 610×250",
+        "rect_b": "1395,805 520×38"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "gates",
+      "message": "Element 'gates' (shape) overlaps 'gate_diff' (shape): (1350,690 610×250) vs (1395,860 520×38)",
+      "detail": {
+        "elem_a": "gates",
+        "elem_b": "gate_diff",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "1350,690 610×250",
+        "rect_b": "1395,860 520×38"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "gates",
+      "message": "Element 'gates' (shape) overlaps 'gate_final' (shape): (1350,690 610×250) vs (1395,905 520×38)",
+      "detail": {
+        "elem_a": "gates",
+        "elem_b": "gate_final",
+        "a_type": "shape",
+        "b_type": "shape",
+        "rect_a": "1350,690 610×250",
+        "rect_b": "1395,905 520×38"
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "input_vuln",
+      "message": "Boxes 'input_vuln' and 'doc_icon' overlap horizontally in row (gap=-240px). Adjust positions.",
+      "detail": {
+        "box_a": "input_vuln",
+        "box_b": "doc_icon",
+        "gap": -240.0
+      }
+    }
+  ],
+  "warns": [
+    {
+      "rule": "text-overflow-vertical",
+      "element_id": "pi_input_icon",
+      "message": "Text in 'pi_input_icon' may overflow vertically (borderline): estimated 43px needed, container is 34px tall. Verify with screenshot — draw.io may fit the text.",
+      "detail": {
+        "estimated_height": 43.2,
+        "container_height": 34.0,
+        "font_size": 32.0,
+        "text_preview": "✦"
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_vuln",
+      "message": "Box 'input_vuln' is 230px tall with effective fontSize=16.0 (ratio 14.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 230.0,
+        "font_size": 16.0,
+        "ratio": 14.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_db",
+      "message": "Box 'input_db' is 190px tall with effective fontSize=16.0 (ratio 11.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 190.0,
+        "font_size": 16.0,
+        "ratio": 11.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_pi",
+      "message": "Box 'input_pi' is 190px tall with effective fontSize=16.0 (ratio 11.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 190.0,
+        "font_size": 16.0,
+        "ratio": 11.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "evidence",
+      "message": "Box 'evidence' is 300px tall with effective fontSize=17.0 (ratio 17.6:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 300.0,
+        "font_size": 17.0,
+        "ratio": 17.6
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "core",
+      "message": "Box 'core' is 210px tall with effective fontSize=17.0 (ratio 12.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 210.0,
+        "font_size": 17.0,
+        "ratio": 12.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "queries",
+      "message": "Box 'queries' is 300px tall with effective fontSize=17.0 (ratio 17.6:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 300.0,
+        "font_size": 17.0,
+        "ratio": 17.6
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "codeql",
+      "message": "Box 'codeql' is 300px tall with effective fontSize=16.0 (ratio 18.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 300.0,
+        "font_size": 16.0,
+        "ratio": 18.8
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "pi_extension",
+      "message": "Box 'pi_extension' is 300px tall with effective fontSize=16.0 (ratio 18.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 300.0,
+        "font_size": 16.0,
+        "ratio": 18.8
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "artifacts",
+      "message": "Box 'artifacts' is 250px tall with effective fontSize=17.0 (ratio 14.7:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 17.0,
+        "ratio": 14.7
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "golden",
+      "message": "Box 'golden' is 250px tall with effective fontSize=17.0 (ratio 14.7:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 17.0,
+        "ratio": 14.7
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "gates",
+      "message": "Box 'gates' is 250px tall with effective fontSize=18.0 (ratio 13.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 18.0,
+        "ratio": 13.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "reusers",
+      "message": "Box 'reusers' is 250px tall with effective fontSize=17.0 (ratio 14.7:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 17.0,
+        "ratio": 14.7
+      }
+    },
+    {
+      "rule": "spacing-inconsistent-h",
+      "element_id": "evidence",
+      "message": "Row at y≈165: horizontal gaps vary (gaps=['500', '50', '30'], mean=193, cv=1.12). Use uniform spacing.",
+      "detail": {
+        "row_y": 165,
+        "gaps": [
+          500.0,
+          50.0,
+          30.0
+        ],
+        "mean": 193.3,
+        "cv": 1.12,
+        "element_ids": [
+          "evidence",
+          "queries",
+          "codeql",
+          "pi_extension"
+        ]
+      }
+    },
+    {
+      "rule": "spacing-inconsistent-h",
+      "element_id": "input_vuln",
+      "message": "Row at y≈225: horizontal gaps vary (gaps=['391', '50', '585'], mean=342, cv=0.65). Use uniform spacing.",
+      "detail": {
+        "row_y": 225,
+        "gaps": [
+          391.0,
+          50.0,
+          585.0
+        ],
+        "mean": 342.0,
+        "cv": 0.65,
+        "element_ids": [
+          "input_vuln",
+          "doc_icon",
+          "evidence_patch",
+          "evidence_flow",
+          "query_exact"
+        ]
+      }
+    },
+    {
+      "rule": "solitary-decoration-block",
+      "element_id": "doc_icon",
+      "message": "Isolated colored shape 'doc_icon' (34x34, fill=#fff7ed, label='') has no semantic label. If it carries no meaning, delete it or replace with a labeled box.",
+      "detail": {
+        "element_id": "doc_icon",
+        "fill_color": "#fff7ed",
+        "label": "",
+        "size": "34x34"
+      }
+    },
+    {
+      "rule": "solitary-decoration-block",
+      "element_id": "db_input_icon",
+      "message": "Isolated colored shape 'db_input_icon' (34x34, fill=#ffd966, label='') has no semantic label. If it carries no meaning, delete it or replace with a labeled box.",
+      "detail": {
+        "element_id": "db_input_icon",
+        "fill_color": "#ffd966",
+        "label": "",
+        "size": "34x34"
+      }
+    },
+    {
+      "rule": "solitary-decoration-block",
+      "element_id": "codeql_icon",
+      "message": "Isolated colored shape 'codeql_icon' (60x44, fill=#ffd966, label='') has no semantic label. If it carries no meaning, delete it or replace with a labeled box.",
+      "detail": {
+        "element_id": "codeql_icon",
+        "fill_color": "#ffd966",
+        "label": "",
+        "size": "60x44"
+      }
+    },
+    {
+      "rule": "orphan-empty-box",
+      "element_id": "input_panel",
+      "message": "Box 'input_panel' (330×860) has no text label. Add content or reduce size.",
+      "detail": {
+        "box_id": "input_panel",
+        "size": "330×860"
+      }
+    },
+    {
+      "rule": "orphan-empty-box",
+      "element_id": "stage_1",
+      "message": "Box 'stage_1' (1960×480) has no text label. Add content or reduce size.",
+      "detail": {
+        "box_id": "stage_1",
+        "size": "1960×480"
+      }
+    },
+    {
+      "rule": "orphan-empty-box",
+      "element_id": "stage_2",
+      "message": "Box 'stage_2' (1960×390) has no text label. Add content or reduce size.",
+      "detail": {
+        "box_id": "stage_2",
+        "size": "1960×390"
+      }
+    },
+    {
+      "rule": "font-too-large",
+      "element_id": "core_loop",
+      "message": "'core_loop' uses fontSize=50.0 — verify this is intentional (heading?) and not a copy-paste error.",
+      "detail": {
+        "font_size": 50.0,
+        "element_id": "core_loop"
+      }
+    }
+  ],
+  "vertex_count": 38,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

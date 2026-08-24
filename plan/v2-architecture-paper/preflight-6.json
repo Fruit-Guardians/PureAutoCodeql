@@ -1,0 +1,35 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 1,
+    "fail": 0,
+    "warn": 1,
+    "passed": true,
+    "clean": false
+  },
+  "fails": [],
+  "warns": [
+    {
+      "rule": "spacing-inconsistent-h",
+      "element_id": "input_vuln",
+      "message": "Row at y≈225: horizontal gaps vary (gaps=['1705', '30'], mean=868, cv=0.97). Use uniform spacing.",
+      "detail": {
+        "row_y": 225,
+        "gaps": [
+          1705.0,
+          30.0
+        ],
+        "mean": 867.5,
+        "cv": 0.97,
+        "element_ids": [
+          "input_vuln",
+          "codeql",
+          "pi_extension"
+        ]
+      }
+    }
+  ],
+  "vertex_count": 37,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

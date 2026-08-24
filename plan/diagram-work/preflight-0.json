@@ -1,0 +1,245 @@
+{
+  "file": "plan/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 21,
+    "fail": 9,
+    "warn": 12,
+    "passed": false,
+    "clean": false
+  },
+  "fails": [
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-cli-core",
+      "message": "Edge 'e-cli-core' passes through box 'section-governance' (60,515 1800×24)",
+      "detail": {
+        "edge_id": "e-cli-core",
+        "box_id": "section-governance",
+        "box_type": "text",
+        "box_rect": "60,515 1800×24",
+        "segment": "(235,655)→(235,500)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-contracts-core",
+      "message": "Edge 'e-contracts-core' passes through box 'section-governance' (60,515 1800×24)",
+      "detail": {
+        "edge_id": "e-contracts-core",
+        "box_id": "section-governance",
+        "box_type": "text",
+        "box_rect": "60,515 1800×24",
+        "segment": "(610,655)→(610,520)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-contracts-core",
+      "message": "Edge 'e-contracts-core' passes through box 'section-governance' (60,515 1800×24)",
+      "detail": {
+        "edge_id": "e-contracts-core",
+        "box_id": "section-governance",
+        "box_type": "text",
+        "box_rect": "60,515 1800×24",
+        "segment": "(610,520)→(900,520)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-contracts-core",
+      "message": "Edge 'e-contracts-core' passes through box 'section-governance' (60,515 1800×24)",
+      "detail": {
+        "edge_id": "e-contracts-core",
+        "box_id": "section-governance",
+        "box_type": "text",
+        "box_rect": "60,515 1800×24",
+        "segment": "(900,520)→(1005,318)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-core-artifacts",
+      "message": "Edge 'e-core-artifacts' passes through box 'section-governance' (60,515 1800×24)",
+      "detail": {
+        "edge_id": "e-core-artifacts",
+        "box_id": "section-governance",
+        "box_type": "text",
+        "box_rect": "60,515 1800×24",
+        "segment": "(1005,318)→(1065,655)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-policy-runner",
+      "message": "Edge 'e-policy-runner' passes through box 'section-governance' (60,515 1800×24)",
+      "detail": {
+        "edge_id": "e-policy-runner",
+        "box_id": "section-governance",
+        "box_type": "text",
+        "box_rect": "60,515 1800×24",
+        "segment": "(1625,655)→(1625,505)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-artifacts-quality",
+      "message": "Edge 'e-artifacts-quality' passes through box 'section-quality' (60,795 1800×24)",
+      "detail": {
+        "edge_id": "e-artifacts-quality",
+        "box_id": "section-quality",
+        "box_type": "text",
+        "box_rect": "60,795 1800×24",
+        "segment": "(1065,655)→(1065,800)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-artifacts-quality",
+      "message": "Edge 'e-artifacts-quality' passes through box 'section-quality' (60,795 1800×24)",
+      "detail": {
+        "edge_id": "e-artifacts-quality",
+        "box_id": "section-quality",
+        "box_type": "text",
+        "box_rect": "60,795 1800×24",
+        "segment": "(1065,800)→(1495,800)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "e-artifacts-quality",
+      "message": "Edge 'e-artifacts-quality' passes through box 'section-quality' (60,795 1800×24)",
+      "detail": {
+        "edge_id": "e-artifacts-quality",
+        "box_id": "section-quality",
+        "box_type": "text",
+        "box_rect": "60,795 1800×24",
+        "segment": "(1495,800)→(1495,925)"
+      }
+    }
+  ],
+  "warns": [
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "pi-host",
+      "message": "Box 'pi-host' is 250px tall with effective fontSize=13.0 (ratio 19.2:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 13.0,
+        "ratio": 19.2
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "pi-extension",
+      "message": "Box 'pi-extension' is 250px tall with effective fontSize=13.0 (ratio 19.2:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 13.0,
+        "ratio": 19.2
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "core",
+      "message": "Box 'core' is 285px tall with effective fontSize=13.0 (ratio 21.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 285.0,
+        "font_size": 13.0,
+        "ratio": 21.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "runner",
+      "message": "Box 'runner' is 250px tall with effective fontSize=13.0 (ratio 19.2:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 13.0,
+        "ratio": 19.2
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "database",
+      "message": "Box 'database' is 250px tall with effective fontSize=13.0 (ratio 19.2:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 13.0,
+        "ratio": 19.2
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "cli-entry",
+      "message": "Box 'cli-entry' is 200px tall with effective fontSize=13.0 (ratio 15.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 200.0,
+        "font_size": 13.0,
+        "ratio": 15.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "contracts",
+      "message": "Box 'contracts' is 200px tall with effective fontSize=13.0 (ratio 15.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 200.0,
+        "font_size": 13.0,
+        "ratio": 15.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "artifacts",
+      "message": "Box 'artifacts' is 200px tall with effective fontSize=13.0 (ratio 15.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 200.0,
+        "font_size": 13.0,
+        "ratio": 15.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "sandbox",
+      "message": "Box 'sandbox' is 200px tall with effective fontSize=13.0 (ratio 15.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 200.0,
+        "font_size": 13.0,
+        "ratio": 15.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "golden",
+      "message": "Box 'golden' is 180px tall with effective fontSize=13.0 (ratio 13.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 180.0,
+        "font_size": 13.0,
+        "ratio": 13.8
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "stages",
+      "message": "Box 'stages' is 180px tall with effective fontSize=13.0 (ratio 13.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 180.0,
+        "font_size": 13.0,
+        "ratio": 13.8
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "quality",
+      "message": "Box 'quality' is 180px tall with effective fontSize=13.0 (ratio 13.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 180.0,
+        "font_size": 13.0,
+        "ratio": 13.8
+      }
+    }
+  ],
+  "vertex_count": 19,
+  "edge_count": 11,
+  "canvas": "1920x1160"
+}

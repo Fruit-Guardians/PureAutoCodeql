@@ -1,0 +1,52 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 2,
+    "fail": 0,
+    "warn": 2,
+    "passed": true,
+    "clean": false
+  },
+  "fails": [],
+  "warns": [
+    {
+      "rule": "spacing-inconsistent-h",
+      "element_id": "input_vuln",
+      "message": "Row at y≈225: horizontal gaps vary (gaps=['1605', '40'], mean=822, cv=0.95). Use uniform spacing.",
+      "detail": {
+        "row_y": 225,
+        "gaps": [
+          1605.0,
+          40.0
+        ],
+        "mean": 822.5,
+        "cv": 0.95,
+        "element_ids": [
+          "input_vuln",
+          "codeql",
+          "pi_extension"
+        ]
+      }
+    },
+    {
+      "rule": "color-too-many-strokes",
+      "element_id": "*",
+      "message": "7 distinct stroke colors used. Use 2-3 consistent stroke colors. Colors: #337ca7, #708a82, #7191aa, #7c918b, #a9ada9, #b89e8f, #c4a897",
+      "detail": {
+        "stroke_count": 7,
+        "colors": [
+          "#337ca7",
+          "#708a82",
+          "#7191aa",
+          "#7c918b",
+          "#a9ada9",
+          "#b89e8f",
+          "#c4a897"
+        ]
+      }
+    }
+  ],
+  "vertex_count": 37,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

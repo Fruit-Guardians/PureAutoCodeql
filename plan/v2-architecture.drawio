@@ -1,0 +1,129 @@
+<mxfile host="app.diagrams.net" modified="2026-08-23T12:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="v2-codeql-architecture" name="V2 Architecture">
+    <mxGraphModel dx="1920" dy="1160" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1160" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="PureAutoCodeQL V2 · Pi-first, but not Pi-only" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#0F172A;fontSize=24;fontStyle=1;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="60" y="32" width="1800" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="漏洞描述 / 补丁 + CodeQL 数据库 → 可验证变体查询包    ·    solid = 调用 / 数据流    dashed = 策略控制    dotted = 回归验证" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#475569;fontSize=13;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="60" y="82" width="1800" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="section-entry" value="ENTRY &amp; HOSTS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#475569;fontSize=14;fontStyle=1;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="60" y="145" width="630" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="section-execution" value="DETERMINISTIC EXECUTION PATH" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#475569;fontSize=14;fontStyle=1;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="780" y="145" width="1080" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pi-host" value="&lt;b&gt;Pi Host&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pi Coding Agent&lt;br&gt;宿主 Session / Model / Agent Loop&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#1D4ED8&quot;&gt;自然语言任务 + 会话上下文&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="185" width="280" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pi-extension" value="&lt;b&gt;Pi Extension&lt;/b&gt;&lt;br&gt;&lt;br&gt;commands / UI / events&lt;br&gt;&lt;font color=&quot;#1D4ED8&quot;&gt;codeql_database&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1D4ED8&quot;&gt;codeql_query&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1D4ED8&quot;&gt;codeql_workflow&lt;/font&gt;&lt;br&gt;&lt;br&gt;复用宿主 Agent Loop&lt;br&gt;不嵌套启动 Agent" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="185" width="310" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="core" value="&lt;b&gt;Core&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6D28D9&quot;&gt;Domain + Application + Ports&lt;/font&gt;&lt;br&gt;&lt;br&gt;Workflow Controller&lt;br&gt;UNDERSTAND → MODEL → GENERATE&lt;br&gt;COMPILE → RUN → VALIDATE → PACKAGE&lt;br&gt;&lt;br&gt;预算 · 重试 · cancel · timeout&lt;br&gt;幂等 run-id · checkpoint · resume&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#6D28D9&quot;&gt;不依赖 Pi / shell / 具体 LLM SDK&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.8;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="780" y="175" width="450" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="runner" value="&lt;b&gt;CodeQL Runner&lt;/b&gt;&lt;br&gt;&lt;br&gt;Process / Filesystem / Artifact adapters&lt;br&gt;&lt;br&gt;CodeQL CLI / LSP&lt;br&gt;compile · run · quick eval&lt;br&gt;partial flow · diagnostics&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#15803D&quot;&gt;typed errors + process cleanup&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="185" width="280" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="database" value="&lt;b&gt;CodeQL DB&lt;/b&gt;&lt;br&gt;+ Source&lt;br&gt;&lt;br&gt;已有数据库&lt;br&gt;或受治理 bootstrap&lt;br&gt;&lt;br&gt;languages / build mode&lt;br&gt;version-aware doctor" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C2410C;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="185" width="220" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-pi-session" value="intent / context" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;fontColor=#1D4ED8;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="pi-host" target="pi-extension">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ext-core" value="aggregate tools / commands" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;fontColor=#1D4ED8;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="pi-extension" target="core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-core-runner" value="typed ports / stages" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.8;fontColor=#6D28D9;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="core" target="runner">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-runner-db" value="isolated CodeQL process" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803D;strokeWidth=1.8;fontColor=#15803D;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="runner" target="database">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="section-governance" value="REUSE &amp; GOVERNANCE" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#475569;fontSize=14;fontStyle=1;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="250" y="520" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cli-entry" value="&lt;b&gt;CLI / CI / Other Agents&lt;/b&gt;&lt;br&gt;&lt;br&gt;standalone entry&lt;br&gt;same Application API&lt;br&gt;&lt;br&gt;headless / scheduled / PR gate&lt;br&gt;&lt;font color=&quot;#1D4ED8&quot;&gt;Pi is optional at this boundary&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="555" width="350" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="contracts" value="&lt;b&gt;Contracts&lt;/b&gt;&lt;br&gt;&lt;br&gt;versioned schemas&lt;br&gt;events / error codes&lt;br&gt;run manifest&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#6D28D9&quot;&gt;no Pi / UI / process deps&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="470" y="555" width="280" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="artifacts" value="&lt;b&gt;Run State &amp;amp; Evidence&lt;/b&gt;&lt;br&gt;&lt;br&gt;runs/&amp;lt;run-id&amp;gt;/manifest.json&lt;br&gt;trace.jsonl · models · diagnostics&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;Query Pack · SARIF · exact / variant / exploratory&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="850" y="555" width="430" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sandbox" value="&lt;b&gt;Sandbox &amp;amp; Policy&lt;/b&gt;&lt;br&gt;&lt;br&gt;read-only doctor first&lt;br&gt;build / network / write approval&lt;br&gt;path boundary + symlink checks&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#B91C1C&quot;&gt;bootstrap is separate from query repair loop&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.5;dashed=1;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="555" width="470" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-cli-core" value="same API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontColor=#1D4ED8;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="cli-entry" target="core">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="235" y="500" />
+              <mxPoint x="810" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-contracts-core" value="schemas / events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontColor=#6D28D9;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="contracts" target="core">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="520" />
+              <mxPoint x="900" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-artifacts" value="checkpoint / trace / package" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontColor=#475569;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="core" target="artifacts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-policy-runner" value="approval / isolation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#B91C1C;strokeWidth=1.6;fontColor=#B91C1C;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="sandbox" target="runner">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1625" y="505" />
+              <mxPoint x="1460" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="section-quality" value="VALIDATION &amp; RELEASE" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#475569;fontSize=14;fontStyle=1;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="60" y="800" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="golden" value="&lt;b&gt;Shared Golden Cases&lt;/b&gt;&lt;br&gt;&lt;br&gt;V1 baseline + V2 fixtures&lt;br&gt;known positive / negative samples&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;迁移期保留 V1，不做机械翻译&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="835" width="450" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="stages" value="&lt;b&gt;Verification Workflow&lt;/b&gt;&lt;br&gt;&lt;br&gt;VERIFY DB → EVIDENCE → MODEL&lt;br&gt;GENERATE → COMPILE → RUN&lt;br&gt;PARTIAL FLOW → REPAIR → VALIDATE&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#6D28D9&quot;&gt;generated → compiled → reproduced&lt;br&gt;→ differential → variant_validated&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="835" width="500" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="quality" value="&lt;b&gt;Quality Gates&lt;/b&gt;&lt;br&gt;&lt;br&gt;QL compile pass · expected hit / miss&lt;br&gt;reproduce vulnerability · differential fix check&lt;br&gt;variant positive / negative samples&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#15803D&quot;&gt;Only variant_validated is a shippable result&lt;/font&gt;&lt;br&gt;CI can consume the same artifacts without Pi" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;spacing=8;overflow=hidden;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="835" width="730" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-golden-stages" value="replay corpus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#475569;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="golden" target="stages">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-stages-quality" value="regression / differential" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#475569;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="stages" target="quality">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-artifacts-quality" value="manifest / SARIF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontColor=#475569;fontSize=11;endArrow=classic;endFill=1;" edge="1" parent="1" source="artifacts" target="quality">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1065" y="800" />
+              <mxPoint x="1495" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="footer" value="Design intent: Pi 负责交互与工具选择；确定性 Core 负责状态、预算、恢复和验收；CodeQL 执行与产物均可由 CLI / CI 复用。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#64748B;fontSize=12;whiteSpace=wrap;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1060" width="1800" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

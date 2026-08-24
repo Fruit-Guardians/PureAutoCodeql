@@ -1,0 +1,147 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 12,
+    "fail": 5,
+    "warn": 7,
+    "passed": false,
+    "clean": false
+  },
+  "fails": [
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "core-queries",
+      "message": "Edge 'core-queries' passes through box 'query_variant' (1665,310 340×45)",
+      "detail": {
+        "edge_id": "core-queries",
+        "box_id": "query_variant",
+        "box_type": "text",
+        "box_rect": "1665,310 340×45",
+        "segment": "(1370,375)→(1835,315)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "queries-codeql",
+      "message": "Edge 'queries-codeql' passes through box 'query_variant' (1665,310 340×45)",
+      "detail": {
+        "edge_id": "queries-codeql",
+        "box_id": "query_variant",
+        "box_type": "text",
+        "box_rect": "1665,310 340×45",
+        "segment": "(1835,315)→(2170,315)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "golden-gates",
+      "message": "Edge 'golden-gates' passes through box 'gate_reproduce' (1395,805 520×38)",
+      "detail": {
+        "edge_id": "golden-gates",
+        "box_id": "gate_reproduce",
+        "box_type": "text",
+        "box_rect": "1395,805 520×38",
+        "segment": "(1095,815)→(1655,815)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "gates-reusers",
+      "message": "Edge 'gates-reusers' passes through box 'gate_reproduce' (1395,805 520×38)",
+      "detail": {
+        "edge_id": "gates-reusers",
+        "box_id": "gate_reproduce",
+        "box_type": "text",
+        "box_rect": "1395,805 520×38",
+        "segment": "(1655,815)→(2200,815)"
+      }
+    },
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "gates-core",
+      "message": "Edge 'gates-core' passes through box 'gate_compile' (1395,750 520×38)",
+      "detail": {
+        "edge_id": "gates-core",
+        "box_id": "gate_compile",
+        "box_type": "text",
+        "box_rect": "1395,750 520×38",
+        "segment": "(1655,815)→(2010,650)"
+      }
+    }
+  ],
+  "warns": [
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_vuln",
+      "message": "Box 'input_vuln' is 230px tall with effective fontSize=16.0 (ratio 14.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 230.0,
+        "font_size": 16.0,
+        "ratio": 14.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_db",
+      "message": "Box 'input_db' is 190px tall with effective fontSize=16.0 (ratio 11.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 190.0,
+        "font_size": 16.0,
+        "ratio": 11.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_pi",
+      "message": "Box 'input_pi' is 190px tall with effective fontSize=16.0 (ratio 11.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 190.0,
+        "font_size": 16.0,
+        "ratio": 11.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "core",
+      "message": "Box 'core' is 210px tall with effective fontSize=17.0 (ratio 12.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 210.0,
+        "font_size": 17.0,
+        "ratio": 12.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "codeql",
+      "message": "Box 'codeql' is 300px tall with effective fontSize=16.0 (ratio 18.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 300.0,
+        "font_size": 16.0,
+        "ratio": 18.8
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "pi_extension",
+      "message": "Box 'pi_extension' is 300px tall with effective fontSize=16.0 (ratio 18.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 300.0,
+        "font_size": 16.0,
+        "ratio": 18.8
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "reusers",
+      "message": "Box 'reusers' is 250px tall with effective fontSize=17.0 (ratio 14.7:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 17.0,
+        "ratio": 14.7
+      }
+    }
+  ],
+  "vertex_count": 37,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

@@ -1,0 +1,66 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 4,
+    "fail": 1,
+    "warn": 3,
+    "passed": false,
+    "clean": false
+  },
+  "fails": [
+    {
+      "rule": "arrow-box-collision",
+      "element_id": "core-queries",
+      "message": "Edge 'core-queries' passes through box 'query_exact' (1580,335 330×36)",
+      "detail": {
+        "edge_id": "core-queries",
+        "box_id": "query_exact",
+        "box_type": "shape",
+        "box_rect": "1580,335 330×36",
+        "segment": "(1295,370)→(1745,315)"
+      }
+    }
+  ],
+  "warns": [
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "codeql",
+      "message": "Box 'codeql' is 220px tall with effective fontSize=19.0 (ratio 11.6:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 220.0,
+        "font_size": 19.0,
+        "ratio": 11.6
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "pi_extension",
+      "message": "Box 'pi_extension' is 220px tall with effective fontSize=19.0 (ratio 11.6:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 220.0,
+        "font_size": 19.0,
+        "ratio": 11.6
+      }
+    },
+    {
+      "rule": "color-too-many-strokes",
+      "element_id": "*",
+      "message": "7 distinct stroke colors used. Use 2-3 consistent stroke colors. Colors: #337ca7, #708a82, #7191aa, #7c918b, #a9ada9, #b89e8f, #c4a897",
+      "detail": {
+        "stroke_count": 7,
+        "colors": [
+          "#337ca7",
+          "#708a82",
+          "#7191aa",
+          "#7c918b",
+          "#a9ada9",
+          "#b89e8f",
+          "#c4a897"
+        ]
+      }
+    }
+  ],
+  "vertex_count": 37,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

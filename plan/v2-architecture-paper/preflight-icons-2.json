@@ -1,0 +1,92 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 4,
+    "fail": 0,
+    "warn": 4,
+    "passed": true,
+    "clean": false
+  },
+  "fails": [],
+  "warns": [
+    {
+      "rule": "spacing-inconsistent-h",
+      "element_id": "queries_icon",
+      "message": "Row at y≈175: horizontal gaps vary (gaps=['529', '175'], mean=352, cv=0.50). Use uniform spacing.",
+      "detail": {
+        "row_y": 175,
+        "gaps": [
+          529.0,
+          175.0
+        ],
+        "mean": 352.0,
+        "cv": 0.5,
+        "element_ids": [
+          "queries_icon",
+          "codeql_icon",
+          "pi_extension_icon"
+        ]
+      }
+    },
+    {
+      "rule": "spacing-inconsistent-h",
+      "element_id": "input_vuln",
+      "message": "Row at y≈225: horizontal gaps vary (gaps=['710', '859', '40'], mean=536, cv=0.66). Use uniform spacing.",
+      "detail": {
+        "row_y": 225,
+        "gaps": [
+          710.0,
+          859.0,
+          40.0
+        ],
+        "mean": 536.3,
+        "cv": 0.66,
+        "element_ids": [
+          "input_vuln",
+          "core_icon",
+          "codeql",
+          "pi_extension"
+        ]
+      }
+    },
+    {
+      "rule": "spacing-inconsistent-v",
+      "element_id": "codeql",
+      "message": "Column at x≈1990: vertical gaps vary (gaps=['270', '14'], mean=142, cv=0.90). Use uniform spacing.",
+      "detail": {
+        "col_x": 1990,
+        "gaps": [
+          270.0,
+          14.0
+        ],
+        "mean": 142.0,
+        "cv": 0.9,
+        "element_ids": [
+          "codeql",
+          "reusers_icon",
+          "reusers"
+        ]
+      }
+    },
+    {
+      "rule": "color-too-many-strokes",
+      "element_id": "*",
+      "message": "7 distinct stroke colors used. Use 2-3 consistent stroke colors. Colors: #337ca7, #708a82, #7191aa, #7c918b, #a9ada9, #b89e8f, #c4a897",
+      "detail": {
+        "stroke_count": 7,
+        "colors": [
+          "#337ca7",
+          "#708a82",
+          "#7191aa",
+          "#7c918b",
+          "#a9ada9",
+          "#b89e8f",
+          "#c4a897"
+        ]
+      }
+    }
+  ],
+  "vertex_count": 44,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

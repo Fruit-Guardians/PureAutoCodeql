@@ -1,0 +1,188 @@
+{
+  "manifest_schema_version": "golden.manifest/v1",
+  "cases": [
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "java_path_traversal",
+      "fixture_root": "java_path_traversal",
+      "language": "java",
+      "cwe": "CWE-022",
+      "vulnerability_category": "path traversal",
+      "description": "Environment-controlled path reaches a java.io.File constructor.",
+      "source": {
+        "vulnerable": "src",
+        "fixed": "src_fixed",
+        "relationship": "parallel_fixture"
+      },
+      "build": {
+        "mode": "none"
+      },
+      "reference": {
+        "query": "query.ql",
+        "qlpack": "qlpack.yml"
+      },
+      "expected": {
+        "vulnerable": {
+          "min_results": 1,
+          "max_results": 1,
+          "min_code_flows": 1,
+          "max_code_flows": 1,
+          "requires_code_flow": true,
+          "rule_id": "pure-auto-codeql/golden-java-path-traversal",
+          "location": {
+            "path": "src/PathTraversal.java",
+            "line": 6
+          },
+          "source": {
+            "path": "src/PathTraversal.java",
+            "line": 5,
+            "semantic_id": "environment-user-file"
+          },
+          "sink": {
+            "path": "src/PathTraversal.java",
+            "line": 5,
+            "semantic_id": "java-file-constructor"
+          }
+        },
+        "fixed": {
+          "min_results": 0,
+          "max_results": 0,
+          "min_code_flows": 0,
+          "max_code_flows": 0,
+          "requires_code_flow": false,
+          "rule_id": "pure-auto-codeql/golden-java-path-traversal"
+        }
+      },
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes java"],
+      "provenance": {
+        "origin": "hand-authored repository fixture",
+        "license": "MIT",
+        "attribution": "Fruit Guardians"
+      }
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "python_command_injection",
+      "fixture_root": "python_command_injection",
+      "language": "python",
+      "cwe": "CWE-078",
+      "vulnerability_category": "command injection",
+      "description": "Environment-controlled command reaches os.system.",
+      "source": {
+        "vulnerable": "src",
+        "fixed": "src_fixed",
+        "relationship": "parallel_fixture"
+      },
+      "build": {
+        "mode": "none"
+      },
+      "reference": {
+        "query": "query.ql",
+        "qlpack": "qlpack.yml"
+      },
+      "expected": {
+        "vulnerable": {
+          "min_results": 1,
+          "max_results": 1,
+          "min_code_flows": 1,
+          "max_code_flows": 1,
+          "requires_code_flow": true,
+          "rule_id": "pure-auto-codeql/golden-python-command-injection",
+          "location": {
+            "path": "src/app.py",
+            "line": 6
+          },
+          "source": {
+            "path": "src/app.py",
+            "line": 5,
+            "semantic_id": "environment-user-command"
+          },
+          "sink": {
+            "path": "src/app.py",
+            "line": 6,
+            "semantic_id": "os-system-call"
+          }
+        },
+        "fixed": {
+          "min_results": 0,
+          "max_results": 0,
+          "min_code_flows": 0,
+          "max_code_flows": 0,
+          "requires_code_flow": false,
+          "rule_id": "pure-auto-codeql/golden-python-command-injection"
+        }
+      },
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes python"],
+      "provenance": {
+        "origin": "hand-authored repository fixture",
+        "license": "MIT",
+        "attribution": "Fruit Guardians"
+      }
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "cpp_buffer_overflow",
+      "fixture_root": "cpp_buffer_overflow",
+      "language": "cpp",
+      "cwe": "CWE-120",
+      "vulnerability_category": "buffer overflow",
+      "description": "Environment-controlled array index reaches a fixed-size buffer.",
+      "source": {
+        "vulnerable": "src",
+        "fixed": "src_fixed",
+        "relationship": "parallel_fixture"
+      },
+      "build": {
+        "mode": "none"
+      },
+      "reference": {
+        "query": "query.ql",
+        "qlpack": "qlpack.yml"
+      },
+      "expected": {
+        "vulnerable": {
+          "min_results": 1,
+          "max_results": 1,
+          "min_code_flows": 1,
+          "max_code_flows": 1,
+          "requires_code_flow": true,
+          "rule_id": "pure-auto-codeql/golden-cpp-buffer-overflow",
+          "location": {
+            "path": "src/app.c",
+            "line": 6
+          },
+          "source": {
+            "path": "src/app.c",
+            "line": 5,
+            "semantic_id": "environment-user-index"
+          },
+          "sink": {
+            "path": "src/app.c",
+            "line": 6,
+            "semantic_id": "buffer-index"
+          }
+        },
+        "fixed": {
+          "min_results": 0,
+          "max_results": 0,
+          "min_code_flows": 0,
+          "max_code_flows": 0,
+          "requires_code_flow": false,
+          "rule_id": "pure-auto-codeql/golden-cpp-buffer-overflow"
+        }
+      },
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes cpp"],
+      "provenance": {
+        "origin": "hand-authored repository fixture",
+        "license": "MIT",
+        "attribution": "Fruit Guardians"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 1,
+    "fail": 0,
+    "warn": 1,
+    "passed": true,
+    "clean": false
+  },
+  "fails": [],
+  "warns": [
+    {
+      "rule": "color-too-many-strokes",
+      "element_id": "*",
+      "message": "7 distinct stroke colors used. Use 2-3 consistent stroke colors. Colors: #337ca7, #708a82, #7191aa, #7c918b, #a9ada9, #b89e8f, #c4a897",
+      "detail": {
+        "stroke_count": 7,
+        "colors": [
+          "#337ca7",
+          "#708a82",
+          "#7191aa",
+          "#7c918b",
+          "#a9ada9",
+          "#b89e8f",
+          "#c4a897"
+        ]
+      }
+    }
+  ],
+  "vertex_count": 43,
+  "edge_count": 11,
+  "canvas": "2500x1100"
+}

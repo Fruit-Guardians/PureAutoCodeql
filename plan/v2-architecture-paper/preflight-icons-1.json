@@ -1,0 +1,228 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 16,
+    "fail": 13,
+    "warn": 3,
+    "passed": false,
+    "clean": false
+  },
+  "fails": [
+    {
+      "rule": "element-overlap",
+      "element_id": "input_vuln",
+      "message": "Element 'input_vuln' (shape) overlaps 'doc_icon' (icon): (105,225 280×160) vs (122,242 44×44)",
+      "detail": {
+        "elem_a": "input_vuln",
+        "elem_b": "doc_icon",
+        "a_type": "shape",
+        "b_type": "icon",
+        "rect_a": "105,225 280×160",
+        "rect_b": "122,242 44×44"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "input_db",
+      "message": "Element 'input_db' (shape) overlaps 'db_input_icon' (icon): (105,470 280×150) vs (122,490 44×44)",
+      "detail": {
+        "elem_a": "input_db",
+        "elem_b": "db_input_icon",
+        "a_type": "shape",
+        "b_type": "icon",
+        "rect_a": "105,470 280×150",
+        "rect_b": "122,490 44×44"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "input_pi",
+      "message": "Element 'input_pi' (shape) overlaps 'pi_input_icon' (icon): (105,690 280×160) vs (122,710 44×44)",
+      "detail": {
+        "elem_a": "input_pi",
+        "elem_b": "pi_input_icon",
+        "a_type": "shape",
+        "b_type": "icon",
+        "rect_a": "105,690 280×160",
+        "rect_b": "122,710 44×44"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "core",
+      "message": "Element 'core' (shape) overlaps 'core_icon' (icon): (1090,280 410×180) vs (1105,295 42×42)",
+      "detail": {
+        "elem_a": "core",
+        "elem_b": "core_icon",
+        "a_type": "shape",
+        "b_type": "icon",
+        "rect_a": "1090,280 410×180",
+        "rect_b": "1105,295 42×42"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "codeql",
+      "message": "Element 'codeql' (shape) overlaps 'codeql_icon' (icon): (1990,220 190×190) vs (2005,235 44×44)",
+      "detail": {
+        "elem_a": "codeql",
+        "elem_b": "codeql_icon",
+        "a_type": "shape",
+        "b_type": "icon",
+        "rect_a": "1990,220 190×190",
+        "rect_b": "2005,235 44×44"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "pi_extension",
+      "message": "Element 'pi_extension' (shape) overlaps 'pi_extension_icon' (icon): (2220,220 160×190) vs (2235,235 44×44)",
+      "detail": {
+        "elem_a": "pi_extension",
+        "elem_b": "pi_extension_icon",
+        "a_type": "shape",
+        "b_type": "icon",
+        "rect_a": "2220,220 160×190",
+        "rect_b": "2235,235 44×44"
+      }
+    },
+    {
+      "rule": "element-overlap",
+      "element_id": "reusers",
+      "message": "Element 'reusers' (shape) overlaps 'reusers_icon' (icon): (1980,730 380×170) vs (1995,745 44×44)",
+      "detail": {
+        "elem_a": "reusers",
+        "elem_b": "reusers_icon",
+        "a_type": "shape",
+        "b_type": "icon",
+        "rect_a": "1980,730 380×170",
+        "rect_b": "1995,745 44×44"
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "input_vuln",
+      "message": "Boxes 'input_vuln' and 'doc_icon' overlap horizontally in row (gap=-263px). Adjust positions.",
+      "detail": {
+        "box_a": "input_vuln",
+        "box_b": "doc_icon",
+        "gap": -263.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "codeql",
+      "message": "Boxes 'codeql' and 'codeql_icon' overlap horizontally in row (gap=-175px). Adjust positions.",
+      "detail": {
+        "box_a": "codeql",
+        "box_b": "codeql_icon",
+        "gap": -175.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "pi_extension",
+      "message": "Boxes 'pi_extension' and 'pi_extension_icon' overlap horizontally in row (gap=-145px). Adjust positions.",
+      "detail": {
+        "box_a": "pi_extension",
+        "box_b": "pi_extension_icon",
+        "gap": -145.0
+      }
+    },
+    {
+      "rule": "element-overlap-row",
+      "element_id": "input_pi",
+      "message": "Boxes 'input_pi' and 'pi_input_icon' overlap horizontally in row (gap=-263px). Adjust positions.",
+      "detail": {
+        "box_a": "input_pi",
+        "box_b": "pi_input_icon",
+        "gap": -263.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "codeql",
+      "message": "Boxes 'codeql' and 'codeql_icon' overlap vertically in column (gap=-175px). Adjust positions.",
+      "detail": {
+        "box_a": "codeql",
+        "box_b": "codeql_icon",
+        "gap": -175.0
+      }
+    },
+    {
+      "rule": "element-overlap-col",
+      "element_id": "reusers",
+      "message": "Boxes 'reusers' and 'reusers_icon' overlap vertically in column (gap=-155px). Adjust positions.",
+      "detail": {
+        "box_a": "reusers",
+        "box_b": "reusers_icon",
+        "gap": -155.0
+      }
+    }
+  ],
+  "warns": [
+    {
+      "rule": "spacing-inconsistent-h",
+      "element_id": "input_vuln",
+      "message": "Row at y≈225: horizontal gaps vary (gaps=['1824', '171'], mean=998, cv=0.83). Use uniform spacing.",
+      "detail": {
+        "row_y": 225,
+        "gaps": [
+          1824.0,
+          171.0
+        ],
+        "mean": 997.5,
+        "cv": 0.83,
+        "element_ids": [
+          "input_vuln",
+          "doc_icon",
+          "codeql",
+          "codeql_icon",
+          "pi_extension",
+          "pi_extension_icon"
+        ]
+      }
+    },
+    {
+      "rule": "spacing-inconsistent-v",
+      "element_id": "queries_icon",
+      "message": "Column at x≈1565: vertical gaps vary (gaps=['111', '10', '10'], mean=44, cv=1.09). Use uniform spacing.",
+      "detail": {
+        "col_x": 1565,
+        "gaps": [
+          111.0,
+          10.0,
+          10.0
+        ],
+        "mean": 43.7,
+        "cv": 1.09,
+        "element_ids": [
+          "queries_icon",
+          "query_exact",
+          "query_variant",
+          "query_exploratory"
+        ]
+      }
+    },
+    {
+      "rule": "color-too-many-strokes",
+      "element_id": "*",
+      "message": "7 distinct stroke colors used. Use 2-3 consistent stroke colors. Colors: #337ca7, #708a82, #7191aa, #7c918b, #a9ada9, #b89e8f, #c4a897",
+      "detail": {
+        "stroke_count": 7,
+        "colors": [
+          "#337ca7",
+          "#708a82",
+          "#7191aa",
+          "#7c918b",
+          "#a9ada9",
+          "#b89e8f",
+          "#c4a897"
+        ]
+      }
+    }
+  ],
+  "vertex_count": 44,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}

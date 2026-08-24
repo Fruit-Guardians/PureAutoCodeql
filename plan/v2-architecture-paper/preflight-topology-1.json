@@ -1,0 +1,44 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 2,
+    "fail": 0,
+    "warn": 2,
+    "passed": true,
+    "clean": false
+  },
+  "fails": [],
+  "warns": [
+    {
+      "rule": "text-overflow-vertical",
+      "element_id": "pi_extension",
+      "message": "Text in 'pi_extension' may overflow vertically (borderline): estimated 69px needed, container is 65px tall. Verify with screenshot — draw.io may fit the text.",
+      "detail": {
+        "estimated_height": 68.9,
+        "container_height": 65.0,
+        "font_size": 17.0,
+        "text_preview": "Pi Extensionhost adaptersession · tools · approval"
+      }
+    },
+    {
+      "rule": "color-too-many-strokes",
+      "element_id": "*",
+      "message": "7 distinct stroke colors used. Use 2-3 consistent stroke colors. Colors: #337ca7, #708a82, #7191aa, #7c918b, #a9ada9, #b89e8f, #c4a897",
+      "detail": {
+        "stroke_count": 7,
+        "colors": [
+          "#337ca7",
+          "#708a82",
+          "#7191aa",
+          "#7c918b",
+          "#a9ada9",
+          "#b89e8f",
+          "#c4a897"
+        ]
+      }
+    }
+  ],
+  "vertex_count": 43,
+  "edge_count": 11,
+  "canvas": "2500x1100"
+}

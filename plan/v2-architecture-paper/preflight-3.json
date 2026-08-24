@@ -1,0 +1,86 @@
+{
+  "file": "plan/v2-architecture-paper/v2-architecture.drawio",
+  "summary": {
+    "total_findings": 7,
+    "fail": 0,
+    "warn": 7,
+    "passed": true,
+    "clean": false
+  },
+  "fails": [],
+  "warns": [
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_vuln",
+      "message": "Box 'input_vuln' is 230px tall with effective fontSize=16.0 (ratio 14.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 230.0,
+        "font_size": 16.0,
+        "ratio": 14.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_db",
+      "message": "Box 'input_db' is 190px tall with effective fontSize=16.0 (ratio 11.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 190.0,
+        "font_size": 16.0,
+        "ratio": 11.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "input_pi",
+      "message": "Box 'input_pi' is 190px tall with effective fontSize=16.0 (ratio 11.9:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 190.0,
+        "font_size": 16.0,
+        "ratio": 11.9
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "core",
+      "message": "Box 'core' is 210px tall with effective fontSize=17.0 (ratio 12.4:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 210.0,
+        "font_size": 17.0,
+        "ratio": 12.4
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "codeql",
+      "message": "Box 'codeql' is 300px tall with effective fontSize=16.0 (ratio 18.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 300.0,
+        "font_size": 16.0,
+        "ratio": 18.8
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "pi_extension",
+      "message": "Box 'pi_extension' is 300px tall with effective fontSize=16.0 (ratio 18.8:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 300.0,
+        "font_size": 16.0,
+        "ratio": 18.8
+      }
+    },
+    {
+      "rule": "font-box-cavernous",
+      "element_id": "reusers",
+      "message": "Box 'reusers' is 250px tall with effective fontSize=17.0 (ratio 14.7:1). Text will look tiny and lost. Either shrink box or increase font.",
+      "detail": {
+        "box_height": 250.0,
+        "font_size": 17.0,
+        "ratio": 14.7
+      }
+    }
+  ],
+  "vertex_count": 37,
+  "edge_count": 12,
+  "canvas": "2500x1100"
+}
