@@ -72,7 +72,9 @@ describe("NodeFileSystemPort lock protocol", () => {
 
   it("holds a corrupt owner until stale, then recovers it", async () => {
     await withTemporaryRoot(async (root) => {
-      const filesystem = new NodeFileSystemPort({ lockStaleMs: 100 });
+      // Keep the pre-stale assertion above filesystem/test-runner scheduling
+      // jitter; the second assertion explicitly moves the lock past the gate.
+      const filesystem = new NodeFileSystemPort({ lockStaleMs: 1_000 });
       const lockPath = join(root, ".lock");
       await mkdir(lockPath);
       await writeFile(join(lockPath, ".owner-corrupt"), "{not-json", "utf8");

@@ -2,10 +2,12 @@ import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 import {
   DomainError,
+  CaseRunSummarySchema,
   parseSchema,
   RunManifestSchema,
   type RunId,
   type RunManifest,
+  type CaseRunSummary,
 } from "@pure-auto-codeql/contracts";
 import type { ArtifactStorePort, FileLock, FileSystemPort } from "@pure-auto-codeql/core";
 import type { CodeqlOperationOptions } from "@pure-auto-codeql/core";
@@ -57,6 +59,37 @@ export class LocalArtifactStore implements ArtifactStorePort {
     const root = this.artifactRoot(parsed.runId);
     await this.filesystem.ensureDirectory(root);
     await this.filesystem.writeTextAtomic(join(root, "manifest.json"), `${JSON.stringify(parsed, null, 2)}\n`);
+  }
+
+  async findCaseSummary(fingerprint: string): Promise<CaseRunSummary | undefined> {
+    const path = this.caseSummaryPath(fingerprint);
+    if (!(await this.filesystem.exists(path))) return undefined;
+    try {
+      return parseSchema(CaseRunSummarySchema, JSON.parse(await this.filesystem.readText(path)) as unknown, "case run summary");
+    } catch (error: unknown) {
+      throw new DomainError("ARTIFACT_CORRUPT", "artifact", `Cannot read case summary for ${fingerprint}`, false, {
+        caseFingerprint: fingerprint,
+        reason: error instanceof Error ? error.message : "invalid case summary",
+      });
+    }
+  }
+
+  async saveCaseSummary(summary: CaseRunSummary): Promise<void> {
+    const parsed = parseSchema(CaseRunSummarySchema, summary, "case run summary");
+    const directory = join(this.root, "cases", parsed.case_fingerprint);
+    await this.filesystem.ensureDirectory(directory);
+    await this.filesystem.writeTextAtomic(this.caseSummaryPath(parsed.case_fingerprint), `${JSON.stringify(parsed, null, 2)}\n`);
+  }
+
+  async withCaseLock<T>(fingerprint: string, operation: () => Promise<T>): Promise<T> {
+    const directory = join(this.root, "cases", fingerprint);
+    await this.filesystem.ensureDirectory(directory);
+    const lock = await this.filesystem.acquireLock(join(directory, ".lock"));
+    try {
+      return await operation();
+    } finally {
+      await lock.release();
+    }
   }
 
   async readArtifact(runId: RunId, relativePath: string): Promise<string | undefined> {
@@ -124,6 +157,10 @@ export class LocalArtifactStore implements ArtifactStorePort {
       });
     }
     return path;
+  }
+
+  private caseSummaryPath(fingerprint: string): string {
+    return join(this.root, "cases", fingerprint, "summary.json");
   }
 }
 

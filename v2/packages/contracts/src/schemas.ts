@@ -10,6 +10,8 @@ export const RunPhaseSchema = Type.Union([
   Type.Literal("inspect"),
   Type.Literal("validate"),
   Type.Literal("workflow_start"),
+  Type.Literal("query_probe"),
+  Type.Literal("query_draft"),
   Type.Literal("query_verify"),
   Type.Literal("workflow_finalize"),
 ]);
@@ -22,6 +24,7 @@ export const RunStatusSchema = Type.Union([
   Type.Literal("completed"),
   Type.Literal("failed"),
   Type.Literal("cancelled"),
+  Type.Literal("budget_exhausted"),
 ]);
 export type RunStatus = Static<typeof RunStatusSchema>;
 
@@ -64,6 +67,7 @@ export const DatabaseManifestSchema = Type.Object({
   valid: Type.Boolean(),
   language: Type.Optional(Type.String({ minLength: 1 })),
   codeqlVersion: Type.Optional(Type.String({ minLength: 1 })),
+  fingerprint: Type.Optional(Type.String({ pattern: "^[a-f0-9]{16}$" })),
   checkedAt: Type.String({ minLength: 1 }),
   diagnostics: Type.Array(CodeqlDiagnosticSchema),
 });

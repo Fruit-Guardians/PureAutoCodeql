@@ -16,6 +16,23 @@ def test_golden_manifest_is_the_authoritative_case_index():
         "java_path_traversal",
         "python_command_injection",
         "cpp_buffer_overflow",
+        "javascript_command_injection",
+        "python_sql_injection",
+        "java_command_injection",
+        "cpp_command_injection",
+        "javascript_path_traversal",
+        "python_path_traversal",
+        "python_ssrf",
+        "python_unsafe_deserialization",
+        "javascript_eval_injection",
+        "javascript_file_write",
+        "javascript_ssrf",
+        "java_sql_injection",
+        "java_ssrf",
+        "java_file_write",
+        "cpp_popen_command_injection",
+        "cpp_path_traversal",
+        "cpp_allocation_size",
     ]
     for case in manifest["cases"]:
         fixture = MANIFEST.parent / case["fixture_root"]

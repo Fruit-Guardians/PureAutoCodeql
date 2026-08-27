@@ -80,6 +80,21 @@ describe("CodeQL runner error mapping", () => {
         await rm(outsideRoot, { recursive: true, force: true });
       }
 
+      const workflowBound = new CodeqlRunner({
+        process,
+        filesystem: new NodeFileSystemPort(),
+      });
+      workflowBound.setTrustedRoots?.([database]);
+      expect((await workflowBound.inspectDatabase(database, { timeoutMs: 1000 })).valid).toBe(true);
+
+      const staticBound = new CodeqlRunner({
+        process,
+        filesystem: new NodeFileSystemPort(),
+        workspaceRoot: root,
+      });
+      staticBound.setTrustedRoots?.(["/tmp"]);
+      expect((await staticBound.inspectDatabase(database, { timeoutMs: 1000 })).valid).toBe(true);
+
       const invalid = new ScriptedProcessPort(() => processResult({ exitCode: 2, stderr: "password=top-secret" }));
       const error = await new CodeqlRunner({ process: invalid }).inspectDatabase(database, { timeoutMs: 1000 }).catch((value: unknown) => value);
       expect(error).toBeInstanceOf(DomainError);

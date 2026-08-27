@@ -122,8 +122,20 @@ try {
   if (!state.success || state.data.model?.provider !== "pure-auto-codeql-test") {
     throw new Error(`Pi RPC provider setup failed: ${JSON.stringify(state)}`);
   }
+  await success.waitFor((value) => value.type === "extension_ui_request"
+    && value.method === "setStatus"
+    && value.statusKey === "pure-auto-codeql"
+    && value.statusText === "CodeQL ready");
+  await success.waitFor((value) => value.type === "extension_ui_request"
+    && value.method === "setWidget"
+    && value.widgetKey === "pure-auto-codeql"
+    && value.widgetLines === undefined);
   await success.request({ id: "doctor-prompt", type: "prompt", message: "run the CodeQL doctor tool" });
   await success.waitFor((value) => value.type === "agent_settled");
+  await success.waitFor((value) => value.type === "extension_ui_request"
+    && value.method === "setStatus"
+    && value.statusKey === "pure-auto-codeql"
+    && value.statusText?.includes("CodeQL ✓"));
   const messages = await success.request({ type: "get_messages" });
   const toolResult = messages.data.messages.find((message) => message.role === "toolResult" && message.toolName === "codeql_database");
   if (!toolResult || toolResult.isError) {
@@ -202,7 +214,20 @@ const m2 = startRpc("m2", { PURE_AUTO_CODEQL_PI_M2_DB_ROOT: m2DbRoot });
 let m2Run;
 try {
   await m2.request({ id: "m2-prompt", type: "prompt", message: "run the Python CodeQL workflow" });
+  await m2.waitFor((value) => value.type === "extension_ui_request"
+    && value.method === "setWidget"
+    && value.widgetKey === "pure-auto-codeql"
+    && value.widgetLines?.some((line) => line.includes("checking compile")));
+  await m2.waitFor((value) => value.type === "extension_ui_request"
+    && value.method === "setWidget"
+    && value.widgetKey === "pure-auto-codeql"
+    && value.widgetLines?.length === 1
+    && value.widgetLines[0].includes("pack ready"));
   await m2.waitFor((value) => value.type === "agent_settled");
+  await m2.waitFor((value) => value.type === "extension_ui_request"
+    && value.method === "setWidget"
+    && value.widgetKey === "pure-auto-codeql"
+    && value.widgetLines === undefined);
   const m2Messages = await m2.request({ type: "get_messages" });
   const m2Tools = m2Messages.data.messages.filter((message) =>
     message.role === "toolResult" && ["codeql_workflow", "codeql_query"].includes(message.toolName));

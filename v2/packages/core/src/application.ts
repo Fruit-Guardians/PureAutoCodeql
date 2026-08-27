@@ -4,12 +4,14 @@ import type {
   ArtifactStorePort,
   ClockPort,
   QueryExecutionPort,
+  QueryProbeExecutionPort,
+  QueryDraftExecutionPort,
   IdGeneratorPort,
 } from "./ports.js";
 import { DoctorService } from "./doctor-service.js";
 import { RunStatusService } from "./status-service.js";
 import { WorkflowController } from "./workflow-controller.js";
-import { DomainError, type DatabaseResult, type DoctorResult, type QueryCandidate, type QueryPackManifest, type QueryVerification, type QueryWorkflowStatus, type RunManifest, type VulnerabilitySpec } from "@pure-auto-codeql/contracts";
+import { DomainError, type DatabaseResult, type DoctorResult, type ProbeEvidence, type QueryDraftReport, type QueryPackManifest, type QueryVerification, type QueryWorkflowStatus, type RunManifest } from "@pure-auto-codeql/contracts";
 import { QueryWorkflowService } from "./query-workflow.js";
 
 export interface ApplicationApi {
@@ -21,6 +23,8 @@ export interface ApplicationApi {
   workflowStart(spec: unknown, options?: Partial<CodeqlOperationOptions>): Promise<QueryWorkflowStatus>;
   workflowStatus(runId: unknown): Promise<QueryWorkflowStatus>;
   queryVerify(runId: unknown, candidate: unknown, options?: Partial<CodeqlOperationOptions>): Promise<QueryVerification>;
+  queryProbe(runId: unknown, intent: unknown, options?: Partial<CodeqlOperationOptions>): Promise<ProbeEvidence>;
+  queryDraft(runId: unknown, candidate: unknown, options?: Partial<CodeqlOperationOptions>): Promise<QueryDraftReport>;
   workflowFinalize(runId: unknown, options?: Partial<CodeqlOperationOptions>): Promise<QueryPackManifest>;
   close(): Promise<void>;
 }
@@ -31,6 +35,8 @@ export interface ApplicationDependencies {
   readonly clock: ClockPort;
   readonly ids: IdGeneratorPort;
   readonly queries?: QueryExecutionPort;
+  readonly probes?: QueryProbeExecutionPort;
+  readonly drafts?: QueryDraftExecutionPort;
   readonly defaultTimeoutMs?: number;
 }
 
@@ -47,6 +53,8 @@ export class Application implements ApplicationApi {
       status,
       dependencies.codeql,
       dependencies.queries ?? unavailableQueryExecutionPort(),
+      dependencies.probes ?? unavailableProbeExecutionPort(),
+      dependencies.drafts ?? unavailableDraftExecutionPort(),
       dependencies.artifacts,
       dependencies.clock,
     );
@@ -84,12 +92,20 @@ export class Application implements ApplicationApi {
     return this.queryWorkflow.verify(runId, candidate, this.options(options));
   }
 
+  queryProbe(runId: unknown, intent: unknown, options: Partial<CodeqlOperationOptions> = {}): Promise<ProbeEvidence> {
+    return this.queryWorkflow.probe(runId, intent, this.options(options));
+  }
+
+  queryDraft(runId: unknown, candidate: unknown, options: Partial<CodeqlOperationOptions> = {}): Promise<QueryDraftReport> {
+    return this.queryWorkflow.draft(runId, candidate, this.options(options));
+  }
+
   workflowFinalize(runId: unknown, options: Partial<CodeqlOperationOptions> = {}): Promise<QueryPackManifest> {
     return this.queryWorkflow.finalize(runId, this.options(options));
   }
 
   async close(): Promise<void> {
-    return Promise.resolve();
+    await this.queryWorkflow.close();
   }
 
   private options(options: Partial<CodeqlOperationOptions>): CodeqlOperationOptions {
@@ -107,6 +123,37 @@ function unavailableQueryExecutionPort(): QueryExecutionPort {
   return {
     async execute(): Promise<never> {
       throw new DomainError("INVALID_STATE_TRANSITION", "state", "The query execution adapter is not configured", false);
+    },
+  };
+}
+
+function unavailableProbeExecutionPort(): QueryProbeExecutionPort {
+  return {
+    async executeProbe(): Promise<never> {
+      throw new DomainError("INVALID_STATE_TRANSITION", "state", "The query probe adapter is not configured", false);
+    },
+  };
+}
+
+function unavailableDraftExecutionPort(): QueryDraftExecutionPort {
+  return {
+    async executeDraft(request): Promise<QueryDraftReport> {
+      return {
+        schema_version: "v2.contracts/1",
+        draft_id: `${request.runId}-${request.candidate.candidate_id}`,
+        run_id: request.runId,
+        candidate_id: request.candidate.candidate_id,
+        revision: request.revision,
+        draft_revision_budget: request.draftRevisionBudget,
+        status: "degraded",
+        lsp_available: false,
+        diagnostics: [],
+        definition_locations: [],
+        hover_text: [],
+        completion_labels: [],
+        fallback_reason: "LSP draft adapter is not configured; continue to the authoritative CLI compile/analyze step",
+        elapsed_ms: 0,
+      };
     },
   };
 }

@@ -168,6 +168,169 @@ describe("M2 Python query workflow", () => {
     expect((await app.workflowStatus("run_m2diag")).run.status).toBe("running");
   });
 
+  it("returns language-neutral compile repair guidance for non-Python candidates", async () => {
+    const codeql = new FakeCodeqlPort();
+    codeql.database = { ...codeql.database, language: "javascript" };
+    const javascriptSpec: VulnerabilitySpec = {
+      ...spec,
+      spec_id: "javascript-command-injection",
+      language: "javascript",
+      vulnerable_database: { ...spec.vulnerable_database, language: "javascript" },
+      fixed_database: { ...spec.fixed_database!, language: "javascript" },
+    };
+    const app = new Application({
+      codeql,
+      queries: new FakeQueryExecution(),
+      artifacts: new MemoryArtifactStore(),
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2language_hint"),
+    });
+    await app.workflowStart(javascriptSpec);
+    const failed = await app.queryVerify("run_m2language_hint", {
+      ...parseSchema(QueryCandidateSchema, candidate("candidate-javascript-fail"), "candidate"),
+      spec_id: javascriptSpec.spec_id,
+      language: "javascript",
+      ql_text: "FAIL",
+    });
+    expect(failed.status).toBe("failed");
+    expect(failed.repair_brief?.hints).toEqual([
+      "Revise the structured javascript candidate; the language pack owns metadata, imports, module, PathGraph and select.",
+    ]);
+  });
+
+  it("rejects a candidate whose language does not match the workflow before CodeQL", async () => {
+    const codeql = new FakeCodeqlPort();
+    codeql.database = { ...codeql.database, language: "javascript" };
+    const queries = new FakeQueryExecution();
+    const javascriptSpec: VulnerabilitySpec = {
+      ...spec,
+      spec_id: "javascript-language-admission",
+      language: "javascript",
+      vulnerable_database: { ...spec.vulnerable_database, language: "javascript" },
+      fixed_database: { ...spec.fixed_database!, language: "javascript" },
+    };
+    const app = new Application({
+      codeql,
+      queries,
+      artifacts: new MemoryArtifactStore(),
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2language_admission"),
+    });
+    await app.workflowStart(javascriptSpec);
+    await expect(app.queryVerify("run_m2language_admission", {
+      ...parseSchema(QueryCandidateSchema, candidate("candidate-language-mismatch"), "candidate"),
+      spec_id: javascriptSpec.spec_id,
+    })).rejects.toMatchObject({ code: "INVALID_INPUT" });
+    expect(queries.requests).toHaveLength(0);
+  });
+
+  it("requires the authoritative flow to connect the probed Source and Sink for user cases", async () => {
+    const artifacts = new MemoryArtifactStore();
+    const app = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts,
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2probe-flow-gate"),
+    });
+    const userSpec: VulnerabilitySpec = {
+      ...spec,
+      project_root: "/project",
+      fixed_database: undefined,
+      input_provenance: "user_provided",
+      validation: {
+        ...spec.validation,
+        source: { label: "source", description: "os.getenv", file: "app.py", line: 5 },
+        sink: { label: "sink", description: "os.system", file: "app.py", line: 6 },
+      },
+    };
+    await app.workflowStart(userSpec);
+    const candidateInput = {
+      schema_version: CONTRACTS_VERSION,
+      candidate_id: "candidate-probe-flow-gate",
+      query_id: "candidate-probe-flow-gate",
+      spec_id: spec.spec_id,
+      language: "python",
+      intent: {
+        schema_version: CONTRACTS_VERSION,
+        intent_id: "probe-flow-gate-intent",
+        language: "python",
+        cwe: "CWE-078",
+        query_kind: "path-problem",
+        flow_mode: "taint",
+        source: { kind: "environment", name: "getenv" },
+        sink: { kind: "call", module: "os", member: "system", argument_index: 0 },
+        message: "Environment-controlled input reaches os.system.",
+      },
+      probe_evidence: {
+        schema_version: CONTRACTS_VERSION,
+        probe_id: "probe-flow-gate",
+        language: "python",
+        intent_id: "probe-flow-gate-intent",
+        status: "passed",
+        source: { role: "source", locations: [{ file: "app.py", start_line: 50 }] },
+        sink: { role: "sink", locations: [{ file: "app.py", start_line: 51 }] },
+        diagnostics: ["probe passed"],
+        elapsed_ms: 1,
+      },
+      round: 1,
+      origin: "pi_generated",
+    } as const;
+    const verification = await app.queryVerify("run_m2probe-flow-gate", candidateInput);
+    expect(verification.passed).toBe(false);
+    expect(verification.diagnostics.filter((item) => item.code === "QUERY_SEMANTIC_MISMATCH")).toHaveLength(1);
+    expect(verification.repair_brief?.next_action).toBe("revise_candidate");
+
+    const passingApp = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts: new MemoryArtifactStore(),
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2probe-flow-pass"),
+    });
+    await passingApp.workflowStart(userSpec);
+    const passing = await passingApp.queryVerify("run_m2probe-flow-pass", {
+      ...candidateInput,
+      candidate_id: "candidate-probe-flow-pass",
+      query_id: "candidate-probe-flow-pass",
+      probe_evidence: {
+        ...candidateInput.probe_evidence,
+        probe_id: "probe-flow-pass",
+        source: { role: "source", locations: [{ file: "app.py", start_line: 5 }] },
+        sink: { role: "sink", locations: [{ file: "app.py", start_line: 6 }] },
+      },
+    });
+    expect(passing.passed).toBe(true);
+    expect(passing.fixed.status).toBe("not_run");
+    expect(passing.diagnostics.some((item) => item.code === "QUERY_DIFFERENTIAL_NOT_RUN")).toBe(true);
+  });
+
+  it("requires exact Source/Sink locations for user cases even without a fixed database", async () => {
+    const app = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts: new MemoryArtifactStore(),
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2single-location-gate"),
+    });
+    const userSpec: VulnerabilitySpec = {
+      ...spec,
+      project_root: "/project",
+      fixed_database: undefined,
+      input_provenance: "user_provided",
+      validation: {
+        ...spec.validation,
+        source: undefined,
+        sink: undefined,
+      },
+    };
+
+    await expect(app.workflowStart(userSpec)).rejects.toMatchObject({
+      code: "SPEC_SEMANTIC_LOCATION_REQUIRED",
+      details: { missing: ["source.file/source.line", "sink.file/sink.line"] },
+    });
+  });
+
   it("persists cancellation and does not finalize it as a successful pack", async () => {
     const artifacts = new MemoryArtifactStore();
     const queries = new FakeQueryExecution();
@@ -241,6 +404,13 @@ describe("M2 Python query workflow", () => {
     expect(verification.verification_level).toBe("reproduced");
     expect(verification.fixed.status).toBe("not_run");
     expect(verification.diagnostics.some((item) => item.code === "QUERY_DIFFERENTIAL_NOT_RUN")).toBe(true);
+    expect(verification.terminal_reason).toBe("candidate_passed");
+    expect(verification.case_summary).toMatchObject({
+      status: "active",
+      total_candidates: 1,
+      budget_used: 1,
+      budget_remaining: 2,
+    });
   });
 
   it("rejects a fourth candidate deterministically after the three-round budget", async () => {
@@ -256,6 +426,98 @@ describe("M2 Python query workflow", () => {
     await app.queryVerify("run_m2budget", candidate("candidate-budget-2", 2));
     await app.queryVerify("run_m2budget", candidate("candidate-budget-3", 3));
     await expect(app.queryVerify("run_m2budget", candidate("candidate-budget-4", 3))).rejects.toMatchObject({
+      code: "QUERY_BUDGET_EXCEEDED",
+    });
+  });
+
+  it("binds the candidate budget to a case fingerprint instead of model-controlled spec_id", async () => {
+    const artifacts = new MemoryArtifactStore();
+    const first = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts,
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2case_a"),
+    });
+    const second = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts,
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2case_b"),
+    });
+    const started = await first.workflowStart(spec);
+    const replay = await second.workflowStart({ ...spec, spec_id: "python-command-injection-retry" });
+    expect(replay.run.runId).toBe(started.run.runId);
+    expect(replay.case_summary.case_fingerprint).toBe(started.case_summary.case_fingerprint);
+    expect(replay.case_summary.run_ids).toEqual([started.run.runId]);
+    expect(artifacts.manifests.has("run_m2case_b")).toBe(false);
+  });
+
+  it("uses inspected canonical database identity so path aliases cannot reopen the case budget", async () => {
+    const artifacts = new MemoryArtifactStore();
+    const first = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts,
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2canonical_a"),
+    });
+    const second = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts,
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2canonical_b"),
+    });
+    const started = await first.workflowStart({
+      ...spec,
+      vulnerable_database: { ...spec.vulnerable_database, path: "/alias/vulnerable-a" },
+      fixed_database: { ...spec.fixed_database!, path: "/alias/fixed-a" },
+    });
+    const replay = await second.workflowStart({
+      ...spec,
+      vulnerable_database: { ...spec.vulnerable_database, path: "/alias/vulnerable-b" },
+      fixed_database: { ...spec.fixed_database!, path: "/alias/fixed-b" },
+    });
+    expect(replay.run.runId).toBe(started.run.runId);
+    expect(replay.case_summary.case_fingerprint).toBe(started.case_summary.case_fingerprint);
+    expect(artifacts.manifests.has("run_m2canonical_b")).toBe(false);
+  });
+
+  it("terminates a case after three failed candidates and exposes a deterministic summary", async () => {
+    const artifacts = new MemoryArtifactStore();
+    const app = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts,
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2exhaust"),
+    });
+    await app.workflowStart(spec);
+    let lastVerification: QueryVerification | undefined;
+    for (const [id, round] of [["candidate-exhaust-1", 1], ["candidate-exhaust-2", 2], ["candidate-exhaust-3", 3]] as const) {
+      lastVerification = await app.queryVerify("run_m2exhaust", {
+        ...parseSchema(QueryCandidateSchema, candidate(id, round), "candidate"),
+        ql_text: "FAIL",
+      });
+      expect(lastVerification.passed).toBe(false);
+    }
+    expect(lastVerification).toMatchObject({
+      terminal_reason: "budget_exhausted",
+      case_summary: {
+        status: "budget_exhausted",
+        total_candidates: 3,
+        budget_used: 3,
+        budget_remaining: 0,
+      },
+    });
+    const status = await app.workflowStatus("run_m2exhaust");
+    expect(status.run.status).toBe("budget_exhausted");
+    expect(status.case_summary.status).toBe("budget_exhausted");
+    expect(status.case_summary.total_candidates).toBe(3);
+    expect(status.case_summary.budget_remaining).toBe(0);
+    await expect(app.queryVerify("run_m2exhaust", candidate("candidate-exhaust-4", 3))).rejects.toMatchObject({
       code: "QUERY_BUDGET_EXCEEDED",
     });
   });
@@ -304,6 +566,37 @@ describe("M2 Python query workflow", () => {
     expect(queries.requests).toHaveLength(1);
   });
 
+  it("does not reopen the same case when only operational policy changes", async () => {
+    const artifacts = new MemoryArtifactStore();
+    const first = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts,
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2identity_a"),
+    });
+    const second = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts,
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2identity_b"),
+    });
+    const started = await first.workflowStart(spec);
+    const changedPolicy = {
+      ...spec,
+      spec_id: "same-visible-label-but-not-case-identity",
+      max_rounds: 1,
+      timeout_ms: spec.timeout_ms + 60_000,
+      created_at: "2099-01-01T00:00:00.000Z",
+      validation: { ...spec.validation, vulnerable_max_results: 9 },
+      provenance: { ...spec.provenance, source: "changed run policy text" },
+    };
+    const resumed = await second.workflowStart(changedPolicy);
+    expect(resumed.run.runId).toBe(started.run.runId);
+    expect(resumed.case_summary.budget_used).toBe(0);
+  });
+
   it("rejects a result whose flow endpoints do not match the declared Source/Sink", async () => {
     const queries = new FakeQueryExecution();
     queries.flowSinkLine = 99;
@@ -324,6 +617,28 @@ describe("M2 Python query workflow", () => {
     });
     await app.workflowStart(strictSpec);
     const verification = await app.queryVerify("run_m2semantic", candidate("candidate-semantic"));
+    expect(verification.passed).toBe(false);
+    expect(verification.diagnostics.some((item) => item.code === "QUERY_SEMANTIC_MISMATCH")).toBe(true);
+  });
+
+  it("does not accept a basename when strict Source/Sink paths differ", async () => {
+    const strictSpec = {
+      ...spec,
+      validation: {
+        ...spec.validation,
+        source: { label: "source", description: "os.getenv", file: "src/app.py", line: 5 },
+        sink: { label: "sink", description: "os.system", file: "src/app.py", line: 6 },
+      },
+    };
+    const app = new Application({
+      codeql: new FakeCodeqlPort(),
+      queries: new FakeQueryExecution(),
+      artifacts: new MemoryArtifactStore(),
+      clock: new FixedClock(),
+      ids: new FixedIdGenerator("run_m2basename"),
+    });
+    await app.workflowStart(strictSpec);
+    const verification = await app.queryVerify("run_m2basename", candidate("candidate-basename"));
     expect(verification.passed).toBe(false);
     expect(verification.diagnostics.some((item) => item.code === "QUERY_SEMANTIC_MISMATCH")).toBe(true);
   });

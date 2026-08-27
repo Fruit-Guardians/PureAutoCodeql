@@ -15,7 +15,7 @@ const candidate: QueryCandidate = {
   query_id: "query-runner",
   spec_id: "python-command-injection",
   language: "python",
-  ql_text: "import python\nselect 1, \"candidate\"",
+  ql_text: "/** @kind path-problem @id test/query-runner */\nimport python\nselect 1, \"candidate\"",
   round: 1,
   origin: "test",
 };
@@ -93,7 +93,7 @@ describe("M2 CodeQL query adapter", () => {
       expect(result.vulnerable.flow_evidence[0]?.sink?.start_line).toBe(6);
       expect(result.vulnerable.semantic_matches.map((item) => item.label)).toEqual(["sink", "source"]);
       expect(result.fixed.result_count).toBe(0);
-      expect(process.calls).toHaveLength(5);
+      expect(process.calls).toHaveLength(6);
       expect(process.calls.every((call) => call.command.shell === false)).toBe(true);
       expect(await readFile(join(root, "candidates", candidate.candidate_id, "vulnerable.sarif"), "utf8")).toContain("test/rule");
     } finally {
@@ -115,6 +115,47 @@ describe("M2 CodeQL query adapter", () => {
       expect(result.diagnostics[0]?.code).toBe("QUERY_COMPILE_FAILED");
       expect(result.diagnostics[0]?.details.stderr).toBe("syntax error");
       expect(process.calls).toHaveLength(3);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("stops at metadata preflight before spawning CodeQL processes", async () => {
+    const root = await mkdtemp(join(tmpdir(), "pure-auto-codeql-query-metadata-preflight-"));
+    try {
+      const process = new ScriptedProcessPort(() => processResult({ exitCode: 99, stderr: "must not run" }));
+      const result = await new CodeqlQueryRunner({ process, filesystem: new NodeFileSystemPort() }).execute({
+        ...request(root),
+        candidate: { ...candidate, ql_text: "import python\nselect 1, \"missing metadata\"" },
+      }, { timeoutMs: 1000 });
+      expect(result.compile.status).toBe("failed");
+      expect(result.vulnerable.status).toBe("not_run");
+      expect(result.fixed.status).toBe("not_run");
+      expect(result.diagnostics.map((item) => item.code)).toEqual([
+        "QUERY_METADATA_KIND_REQUIRED",
+        "QUERY_METADATA_ID_REQUIRED",
+      ]);
+      expect(process.calls).toHaveLength(0);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("does not run the fixed database when vulnerable analysis fails", async () => {
+    const root = await mkdtemp(join(tmpdir(), "pure-auto-codeql-query-vulnerable-fail-"));
+    try {
+      const process = new ScriptedProcessPort((command) => {
+        if (command.args[0] === "version") return processResult({ stdout: "CodeQL CLI version 2.26.1\n" });
+        if (command.args[0] === "resolve") return processResult({ stdout: "python (/fake/python)\n" });
+        if (command.args[0] === "query") return processResult();
+        if (command.args[0] === "database" && command.args[2] === "/db/vulnerable") return processResult({ exitCode: 1, stderr: "database failed" });
+        throw new Error("fixed database should not run");
+      });
+      const result = await new CodeqlQueryRunner({ process, filesystem: new NodeFileSystemPort() }).execute(request(root), { timeoutMs: 1000 });
+      expect(result.vulnerable.status).toBe("failed");
+      expect(result.fixed.status).toBe("not_run");
+      expect(result.diagnostics.map((item) => item.code)).toEqual(["QUERY_ANALYZE_FAILED"]);
+      expect(process.calls).toHaveLength(5);
     } finally {
       await rm(root, { recursive: true, force: true });
     }

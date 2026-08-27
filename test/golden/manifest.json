@@ -40,7 +40,7 @@
           },
           "sink": {
             "path": "src/PathTraversal.java",
-            "line": 5,
+            "line": 6,
             "semantic_id": "java-file-constructor"
           }
         },
@@ -183,6 +183,375 @@
         "license": "MIT",
         "attribution": "Fruit Guardians"
       }
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "javascript_command_injection",
+      "fixture_root": "javascript_command_injection",
+      "language": "javascript",
+      "cwe": "CWE-078",
+      "vulnerability_category": "command injection",
+      "description": "Environment-controlled command reaches child_process.exec.",
+      "source": {
+        "vulnerable": "src",
+        "fixed": "src_fixed",
+        "relationship": "parallel_fixture"
+      },
+      "build": {
+        "mode": "none"
+      },
+      "reference": {
+        "query": "query.ql",
+        "qlpack": "qlpack.yml"
+      },
+      "expected": {
+        "vulnerable": {
+          "min_results": 1,
+          "max_results": 1,
+          "min_code_flows": 1,
+          "max_code_flows": 1,
+          "requires_code_flow": true,
+          "rule_id": "pure-auto-codeql/golden-javascript-command-injection",
+          "location": {
+            "path": "src/app.js",
+            "line": 5
+          },
+          "source": {
+            "path": "src/app.js",
+            "line": 4,
+            "semantic_id": "environment-user-command"
+          },
+          "sink": {
+            "path": "src/app.js",
+            "line": 5,
+            "semantic_id": "child-process-exec-call"
+          }
+        },
+        "fixed": {
+          "min_results": 0,
+          "max_results": 0,
+          "min_code_flows": 0,
+          "max_code_flows": 0,
+          "requires_code_flow": false,
+          "rule_id": "pure-auto-codeql/golden-javascript-command-injection"
+        }
+      },
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes javascript"],
+      "provenance": {
+        "origin": "hand-authored repository fixture",
+        "license": "MIT",
+        "attribution": "PureAutoCodeQL"
+      }
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "python_sql_injection",
+      "fixture_root": "python_sql_injection",
+      "language": "python",
+      "cwe": "CWE-089",
+      "vulnerability_category": "SQL injection",
+      "description": "Environment-controlled database path reaches sqlite3.connect.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {
+        "vulnerable": {
+          "min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true,
+          "rule_id": "pure-auto-codeql/golden-python-sql-injection",
+          "location": {"path": "src/app.py", "line": 7},
+          "source": {"path": "src/app.py", "line": 6, "semantic_id": "environment-user-database"},
+          "sink": {"path": "src/app.py", "line": 7, "semantic_id": "sqlite-connect-call"}
+        },
+        "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-python-sql-injection"}
+      },
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes python"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "java_command_injection",
+      "fixture_root": "java_command_injection",
+      "language": "java",
+      "cwe": "CWE-078",
+      "vulnerability_category": "command injection",
+      "description": "Environment-controlled command reaches Runtime.exec.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {
+        "vulnerable": {
+          "min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true,
+          "rule_id": "pure-auto-codeql/golden-java-command-injection",
+          "location": {"path": "src/CommandInjection.java", "line": 4},
+          "source": {"path": "src/CommandInjection.java", "line": 3, "semantic_id": "environment-user-command"},
+          "sink": {"path": "src/CommandInjection.java", "line": 4, "semantic_id": "runtime-exec-call"}
+        },
+        "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-java-command-injection"}
+      },
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes java"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "cpp_command_injection",
+      "fixture_root": "cpp_command_injection",
+      "language": "cpp",
+      "cwe": "CWE-078",
+      "vulnerability_category": "command injection",
+      "description": "Environment-controlled command reaches system.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {
+        "vulnerable": {
+          "min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true,
+          "rule_id": "pure-auto-codeql/golden-cpp-command-injection",
+          "location": {"path": "src/app.c", "line": 5},
+          "source": {"path": "src/app.c", "line": 4, "semantic_id": "environment-user-command"},
+          "sink": {"path": "src/app.c", "line": 5, "semantic_id": "system-call"}
+        },
+        "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-cpp-command-injection"}
+      },
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes cpp"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "javascript_path_traversal",
+      "fixture_root": "javascript_path_traversal",
+      "language": "javascript",
+      "cwe": "CWE-022",
+      "vulnerability_category": "path traversal",
+      "description": "Environment-controlled path reaches fs.readFileSync.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {
+        "vulnerable": {
+          "min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true,
+          "rule_id": "pure-auto-codeql/golden-javascript-path-traversal",
+          "location": {"path": "src/app.js", "line": 5},
+          "source": {"path": "src/app.js", "line": 4, "semantic_id": "environment-user-file"},
+          "sink": {"path": "src/app.js", "line": 5, "semantic_id": "fs-read-file-call"}
+        },
+        "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-javascript-path-traversal"}
+      },
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes javascript"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "python_path_traversal",
+      "fixture_root": "python_path_traversal",
+      "language": "python",
+      "cwe": "CWE-022",
+      "vulnerability_category": "path traversal",
+      "description": "Environment-controlled path reaches os.open.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-python-path-traversal", "location": {"path": "src/app.py", "line": 6}, "source": {"path": "src/app.py", "line": 5, "semantic_id": "environment-user-file"}, "sink": {"path": "src/app.py", "line": 6, "semantic_id": "os-open-call"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-python-path-traversal"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes python"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "python_ssrf",
+      "fixture_root": "python_ssrf",
+      "language": "python",
+      "cwe": "CWE-918",
+      "vulnerability_category": "SSRF",
+      "description": "Environment-controlled URL reaches requests.get.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-python-ssrf", "location": {"path": "src/app.py", "line": 7}, "source": {"path": "src/app.py", "line": 6, "semantic_id": "environment-user-url"}, "sink": {"path": "src/app.py", "line": 7, "semantic_id": "requests-get-call"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-python-ssrf"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes python"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "python_unsafe_deserialization",
+      "fixture_root": "python_unsafe_deserialization",
+      "language": "python",
+      "cwe": "CWE-502",
+      "vulnerability_category": "unsafe deserialization",
+      "description": "Environment-controlled payload reaches pickle.loads.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-python-unsafe-deserialization", "location": {"path": "src/app.py", "line": 7}, "source": {"path": "src/app.py", "line": 6, "semantic_id": "environment-user-payload"}, "sink": {"path": "src/app.py", "line": 7, "semantic_id": "pickle-loads-call"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-python-unsafe-deserialization"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes python"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "javascript_eval_injection",
+      "fixture_root": "javascript_eval_injection",
+      "language": "javascript",
+      "cwe": "CWE-094",
+      "vulnerability_category": "code injection",
+      "description": "Environment-controlled code reaches vm.runInNewContext.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-javascript-eval-injection", "location": {"path": "src/app.js", "line": 5}, "source": {"path": "src/app.js", "line": 4, "semantic_id": "environment-user-code"}, "sink": {"path": "src/app.js", "line": 5, "semantic_id": "vm-run-in-new-context"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-javascript-eval-injection"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes javascript"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "javascript_file_write",
+      "fixture_root": "javascript_file_write",
+      "language": "javascript",
+      "cwe": "CWE-022",
+      "vulnerability_category": "path traversal",
+      "description": "Environment-controlled path reaches fs.writeFileSync.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-javascript-file-write", "location": {"path": "src/app.js", "line": 5}, "source": {"path": "src/app.js", "line": 4, "semantic_id": "environment-user-file"}, "sink": {"path": "src/app.js", "line": 5, "semantic_id": "fs-write-file-call"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-javascript-file-write"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes javascript"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "javascript_ssrf",
+      "fixture_root": "javascript_ssrf",
+      "language": "javascript",
+      "cwe": "CWE-918",
+      "vulnerability_category": "SSRF",
+      "description": "Environment-controlled URL reaches http.request.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-javascript-ssrf", "location": {"path": "src/app.js", "line": 5}, "source": {"path": "src/app.js", "line": 4, "semantic_id": "environment-user-url"}, "sink": {"path": "src/app.js", "line": 5, "semantic_id": "http-request-call"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-javascript-ssrf"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes javascript"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "java_sql_injection",
+      "fixture_root": "java_sql_injection",
+      "language": "java",
+      "cwe": "CWE-089",
+      "vulnerability_category": "SQL injection",
+      "description": "Environment-controlled query reaches Statement.executeQuery.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-java-sql-injection", "location": {"path": "src/SqlInjection.java", "line": 6}, "source": {"path": "src/SqlInjection.java", "line": 5, "semantic_id": "environment-user-query"}, "sink": {"path": "src/SqlInjection.java", "line": 6, "semantic_id": "statement-execute-query"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-java-sql-injection"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes java"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "java_ssrf",
+      "fixture_root": "java_ssrf",
+      "language": "java",
+      "cwe": "CWE-918",
+      "vulnerability_category": "SSRF",
+      "description": "Environment-controlled URL reaches java.net.URL.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-java-ssrf", "location": {"path": "src/UrlFetch.java", "line": 6}, "source": {"path": "src/UrlFetch.java", "line": 5, "semantic_id": "environment-user-url"}, "sink": {"path": "src/UrlFetch.java", "line": 6, "semantic_id": "java-url-constructor"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-java-ssrf"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes java"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "java_file_write",
+      "fixture_root": "java_file_write",
+      "language": "java",
+      "cwe": "CWE-022",
+      "vulnerability_category": "path traversal",
+      "description": "Environment-controlled path reaches FileOutputStream.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-java-file-write", "location": {"path": "src/FileWrite.java", "line": 6}, "source": {"path": "src/FileWrite.java", "line": 5, "semantic_id": "environment-user-file"}, "sink": {"path": "src/FileWrite.java", "line": 6, "semantic_id": "file-output-stream-constructor"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-java-file-write"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes java"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "cpp_popen_command_injection",
+      "fixture_root": "cpp_popen_command_injection",
+      "language": "cpp",
+      "cwe": "CWE-078",
+      "vulnerability_category": "command injection",
+      "description": "Environment-controlled command reaches popen.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-cpp-popen-command-injection", "location": {"path": "src/app.c", "line": 6}, "source": {"path": "src/app.c", "line": 5, "semantic_id": "environment-user-command"}, "sink": {"path": "src/app.c", "line": 6, "semantic_id": "popen-call"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-cpp-popen-command-injection"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes cpp"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "cpp_path_traversal",
+      "fixture_root": "cpp_path_traversal",
+      "language": "cpp",
+      "cwe": "CWE-022",
+      "vulnerability_category": "path traversal",
+      "description": "Environment-controlled path reaches fopen.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-cpp-path-traversal", "location": {"path": "src/app.c", "line": 6}, "source": {"path": "src/app.c", "line": 5, "semantic_id": "environment-user-file"}, "sink": {"path": "src/app.c", "line": 6, "semantic_id": "fopen-call"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-cpp-path-traversal"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes cpp"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
+    },
+    {
+      "case_schema_version": "golden.case/v1",
+      "case_id": "cpp_allocation_size",
+      "fixture_root": "cpp_allocation_size",
+      "language": "cpp",
+      "cwe": "CWE-789",
+      "vulnerability_category": "allocation size error",
+      "description": "Environment-controlled size reaches malloc.",
+      "source": {"vulnerable": "src", "fixed": "src_fixed", "relationship": "parallel_fixture"},
+      "build": {"mode": "none"},
+      "reference": {"query": "query.ql", "qlpack": "qlpack.yml"},
+      "expected": {"vulnerable": {"min_results": 1, "max_results": 1, "min_code_flows": 1, "max_code_flows": 1, "requires_code_flow": true, "rule_id": "pure-auto-codeql/golden-cpp-allocation-size", "location": {"path": "src/app.c", "line": 6}, "source": {"path": "src/app.c", "line": 4, "semantic_id": "environment-user-size"}, "sink": {"path": "src/app.c", "line": 6, "semantic_id": "malloc-call"}}, "fixed": {"min_results": 0, "max_results": 0, "min_code_flows": 0, "max_code_flows": 0, "requires_code_flow": false, "rule_id": "pure-auto-codeql/golden-cpp-allocation-size"}},
+      "timeout_seconds": 300,
+      "platforms": ["posix", "macos", "linux"],
+      "extractor_preconditions": ["codeql resolve languages includes cpp"],
+      "provenance": {"origin": "hand-authored repository fixture", "license": "MIT", "attribution": "PureAutoCodeQL"}
     }
   ]
 }

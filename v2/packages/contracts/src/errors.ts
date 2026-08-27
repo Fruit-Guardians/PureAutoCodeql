@@ -32,8 +32,16 @@ export const DomainErrorCodeSchema = Type.Union([
   Type.Literal("PROCESS_CRASHED"),
   Type.Literal("PROCESS_OUTPUT_LIMIT"),
   Type.Literal("QUERY_BUDGET_EXCEEDED"),
+  Type.Literal("QUERY_CASE_EXISTS"),
   Type.Literal("QUERY_INVALID_CANDIDATE"),
   Type.Literal("QUERY_RESULT_MISMATCH"),
+  Type.Literal("SPEC_SEMANTIC_LOCATION_REQUIRED"),
+  Type.Literal("QUERY_METADATA_INVALID"),
+  Type.Literal("QUERY_DRAFT_INVALID"),
+  Type.Literal("LANGUAGE_UNSUPPORTED"),
+  Type.Literal("INTENT_INVALID"),
+  Type.Literal("PROBE_FAILED"),
+  Type.Literal("CAPABILITY_MISMATCH"),
 ]);
 export type DomainErrorCode = Static<typeof DomainErrorCodeSchema>;
 

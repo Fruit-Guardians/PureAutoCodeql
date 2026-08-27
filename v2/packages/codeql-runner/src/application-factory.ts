@@ -11,6 +11,7 @@ import { LocalArtifactStore } from "./artifact-store.js";
 import { CodeqlRunner } from "./codeql-runner.js";
 import { NodeFileSystemPort } from "./node-filesystem.js";
 import { CodeqlQueryRunner } from "./query-runner.js";
+import { CodeqlLspDraftRunner } from "./lsp/draft-runner.js";
 
 export interface LocalApplicationOptions {
   readonly cwd?: string;
@@ -24,15 +25,21 @@ export function createLocalApplication(options: LocalApplicationOptions = {}): A
   const cwd = resolve(options.cwd ?? process.cwd());
   const filesystem = new NodeFileSystemPort();
   const runsDir = resolve(options.runsDir ?? `${cwd}/runs`);
+  const executable = options.codeqlPath ?? process.env.CODEQL_PATH ?? "codeql";
   const codeql = options.codeqlPath === undefined
-    ? new CodeqlRunner({ cwd, workspaceRoot: options.workspaceRoot ?? cwd })
-    : new CodeqlRunner({ cwd, workspaceRoot: options.workspaceRoot ?? cwd, executable: options.codeqlPath });
-  const queries = options.codeqlPath === undefined
-    ? new CodeqlQueryRunner({ filesystem })
-    : new CodeqlQueryRunner({ filesystem, executable: options.codeqlPath });
+    ? new CodeqlRunner({ cwd, ...(options.workspaceRoot === undefined ? {} : { workspaceRoot: options.workspaceRoot }) })
+    : new CodeqlRunner({ cwd, ...(options.workspaceRoot === undefined ? {} : { workspaceRoot: options.workspaceRoot }), executable: options.codeqlPath });
+  const queries = new CodeqlQueryRunner({ filesystem, executable, cwd });
+  const drafts = new CodeqlLspDraftRunner({
+    executable,
+    cwd,
+    ...(process.env.CODEQL_DISTRIBUTION_ROOT === undefined ? {} : { distributionRoot: process.env.CODEQL_DISTRIBUTION_ROOT }),
+  });
   const dependencies = {
     codeql,
     queries,
+    probes: queries,
+    drafts,
     artifacts: new LocalArtifactStore(runsDir, filesystem),
     clock: new SystemClock(),
     ids: new RandomIdGenerator(),

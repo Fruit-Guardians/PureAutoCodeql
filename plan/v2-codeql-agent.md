@@ -1,12 +1,12 @@
 # V2 CodeQL Agent 计划
 
 - 状态：`in_progress`
-- 最后更新：2026-08-24
-- 当前阶段：M2.1 Python 验收可信化
+- 最后更新：2026-08-25
+- 当前产品主线：让 Pi 接收真实项目、漏洞和 CodeQL 数据库后，稳定跑出验证通过的 QL Source→Sink 链子
 
 ## 一句话目标
 
-用户提供漏洞描述或补丁以及 CodeQL 数据库，系统生成经过编译、执行、断流诊断和样本验证的可复用变体查询包。
+用户提供项目、漏洞描述或补丁以及 CodeQL 数据库，Pi 生成经过真实编译和执行验证的 QL Source→Sink 链子，并交付可重放 Query Pack。
 
 ## 已接受的设计原则
 
@@ -15,6 +15,7 @@
 3. 首要契约是“漏洞描述或补丁 + CodeQL 数据库 -> 可验证的变体查询包”。
 4. 强壮性和解耦属于架构准入条件，不允许在完成业务功能后再补。
 5. V2 在当前仓库的隔离 workspace 开发，与 V1 共用 Golden Cases；达标前不删除 V1。
+6. 路线图以真实 QL 的 compile、漏洞命中、修复版差分和独立 replay 为进度，不以新增接口、语言枚举或 fake 测试数量代替生成能力。
 
 ## 待原型验证的技术方向
 
@@ -328,24 +329,53 @@ runs/<run-id>/
 - Golden evaluator 能检测 reference-query 泄漏、fixed 误报、空结果、超预算和不可复现产物。
 - 真实结果与仅 fake/模拟验证明确分开记录。
 
-本轮实现与验证记录（2026-08-24）：M2 Core/Application、Node CodeQL query adapter、Pi `codeql_query`/`codeql_workflow`、CLI candidate replay 和完整 Query Pack 已实现；`npm run check` 为 49 tests passed，`npm run test:m2-golden-fake` 为 8 tests passed，Pi RPC E2E 已覆盖 M2 start/verify/finalize、取消、reload、退出恢复和工具错误。使用隔离临时 Python vulnerable/fixed 数据库和 CodeQL CLI 2.26.1 的手工候选真实验证为 vulnerable 1 result/1 flow、fixed 0、differential passed，CLI replay 也通过。真实 LLM 五次 Golden 尚未执行：当前未配置 `PURE_AUTO_CODEQL_M2_GENERATOR`，`npm run test:m2-golden-real` 明确返回 `BLOCKED`，不计入 4/5。
+本轮实现与验证记录（2026-08-24）：M2 Core/Application、Node CodeQL query adapter、Pi `codeql_query`/`codeql_workflow`、CLI candidate replay 和完整 Query Pack 已实现；当前 `npm run check` 为 14 个测试文件、65 tests passed，Pi RPC E2E 已覆盖结构化 draft 工具调用、取消、reload、退出恢复和工具错误。使用隔离临时 Python vulnerable/fixed 数据库和 CodeQL CLI 2.26.1 的真实候选验证为 vulnerable 1 result/1 flow、fixed 0、differential passed，CLI replay 也通过。真实 LLM 五次 Golden 尚未执行：当前未配置 `PURE_AUTO_CODEQL_M2_GENERATOR`，`npm run test:m2-golden-real` 明确返回 `BLOCKED`，不计入 4/5。
 
 ### M2.1 下一轮：验收可信化
 
 - 状态：`in_progress`
 - 详细计划：[M2.1 验收可信化迭代计划](./m2-1-acceptance-hardening.md)。
-- 范围：修复同一 run 并发丢状态、candidate id 错误复用、Source/Sink 未验真、reference query 未隔离、Query Pack 复现命令无效、Golden token/参数缺失和 workflow start 不可取消。
+- 当前收口：[M2.1 R8 Case Admission 与验收语义](./m2-1-r8-admission-hardening.md)。R1-R7 主体已实现，但 case identity、第三次失败响应、strict path 和 metadata/compile 诊断未通过对抗验收。
+- 范围：修复同一 run 并发丢状态、candidate id 错误复用、Source/Sink 未验真、reference query 未隔离、Query Pack 复现命令无效、Golden token/参数缺失和 workflow start 不可取消；并补齐 Pi native 失败暴露的 case 级预算、结构化 Python draft、metadata preflight、阶段化 Repair Brief 与 CaseRunSummary。
 - 顺序：先完成状态一致性、语义证据、Golden 隔离、pack relocation replay 与 Pi 取消五个工程闸门，再执行 counted 真实模型五次 Golden。
-- 约束：本轮不扩第二门语言；JavaScript/TypeScript 仍在 M2 完成后决策。
+- 约束：M2 本身仍不扩第二门语言；第二门语言已由 M3 明确为 JavaScript/TypeScript，不再等待额外方向决策。
 
 ### M2.2 无模型依赖的新功能：Case Bootstrap
 
 - 状态：`proposed`
+- 优先级：`deferred`，先完成 M3 多语言 QL 合成；当前继续要求用户提供 CodeQL 数据库。
 - 详细计划：[M2.2 Case Bootstrap 新功能计划](./m2-2-case-bootstrap.md)。
 - 目标：用户直接提供漏洞描述/补丁和源码目录；系统生成结构化 PreparedCase，已有数据库时检查绑定，缺失数据库时进入“检测—计划—审批—建库—验证”。
 - 首版自动执行只支持 CodeQL CLI 明确声明的 `build-mode=none`，不运行目标项目构建脚本；autobuild/manual 只生成高风险计划。
 - 工具边界：扩展现有 `codeql_database` 与 `codeql_workflow` action，不增加第四个公开工具，CLI 复用同一 Application API。
-- 与 M2.1 的关系：无需 API/key，可在 M2.1 工程闸门期间实施；真实模型五次 counted Golden 仍等待获准凭据，Case Bootstrap 不能替代 4/5 门槛。
+- 与 M2.1 的关系：无需 API/key，但仅在 R8 admission 收口完成后进入 `in_progress`；真实模型五次 counted Golden 仍等待获准凭据，Case Bootstrap 不能替代 4/5 门槛。
+
+### M3 下一版：多语言 QL 合成
+
+- 状态：`in_progress`
+- 详细计划：[M3 多语言 CodeQL 查询合成](./m3-multilanguage-query-synthesis.md)。
+- 产品目标：不是让 contracts 接受多个 language string，而是让系统为 Python、JavaScript/TypeScript、Java/Kotlin、C/C++ 写出通过 compile、真实 vulnerable/fixed 差分和 Query Pack replay 的 QL。
+- 技术主线：统一 `TaintQueryIntent` + 独立 `QueryLanguagePack`；先用 probe query 确认 Source/Sink/节点 API，再由确定性 renderer 生成固定 QL 骨架，模型只负责安全语义和变体范围。
+- 语言顺序：Python 成功率引擎与 JavaScript/TypeScript 为批次 A，Java/Kotlin 与 C/C++ 为批次 B，Go/C# 为 M3.1 候选。
+- 验收：四语言 20 个 vulnerable/fixed cases，三候选内总计至少 16/20 differential success，且每门至少 4/5；所有成功 pack 必须 model-free relocated replay。
+- LSP：按 [M3 CodeQL QL Language Server 集成](./m3-codeql-lsp-integration.md) 实现 headless TypeScript service；由 SessionRouter 按 L0.1 实测选择 shared/sharded topology，提供 diagnostics/definition/hover/completion 与独立 draft revision loop；CLI compile 保持权威，故障自动降级且不新增 Pi 公共工具。
+- R8 中直接影响生成循环的 case budget、终态 stop 和 strict path 修复并入 M3 G0；其余基础设施不再抢占多语言生成主线。
+
+### M4：Pi 真实 QL 链路成功
+
+- 状态：`accepted`
+- 详细计划：[M4 Pi 真实 QL 链路成功](./m4-evidence-driven-autonomous-query-synthesis.md)。
+- 唯一目标：项目、漏洞信息和 CodeQL 数据库交给 Pi 后，由 Pi 自己确定 Source/Sink、生成和修订 QL，并通过真实 compile/analyze 得到正确 code flow，最后交付可重放 Query Pack。
+- 实现范围：只做直接服务成功率的 project/vulnerability 输入、Source/Sink probe、LSP draft loop、三候选 CLI 验证与修复反馈。
+- 明确延后：semantic variant、hard negative、自动建库、新语言、复杂 evidence/知识图谱、共享 LSP 拓扑优化和 TUI 重做。
+
+### Pi Native 真实失败基线与优先修复
+
+- 真实 `gpt-5.6-luna` + kohya_ss 测试没有 finalize；验证器正确拒绝了错误查询。
+- 实际启动 2 个 workflow、提交 6 个候选，突破了用户要求的 3 候选 case 总预算；两个耗尽 run 仍保持 `running`，最终回答又错误报告为 3 个候选。
+- 主要失败不是 Source/Sink 推理，而是 Python new DataFlow module/import/type、分号和 `@kind` 等确定性样板。
+- M3 G0 只收口直接影响生成循环的 case identity、终态响应和 strict path；随后立即进入 Python probe/intent 与 JavaScript/TypeScript Language Pack，不再把完整 R8 当作独立产品版本。
+- 完整证据与回归门：[Pi Native kohya_ss 真实失败基线](./m2-pi-native-real-failure-kohya.md)。
 
 ## 阶段计划
 
@@ -356,8 +386,10 @@ runs/<run-id>/
 | 设计 TypeScript 模块与数据契约 | `completed` | 模块图、TypeBox Schema、事件协议 |
 | 实现 M0 工程基座 | `completed` | 原子 owner-token 锁目录、失效接管、非所有者释放保护及多进程压力验收完成；本轮 POSIX/macOS 验证通过，Windows process-tree cleanup/CI 未纳入支持声明 |
 | 建立 Golden Cases 与 V1 基线 | `completed` | 共享 manifest/schema、vulnerable/fixed 对照和 reference-query truth baseline 已通过真实 CodeQL 验收 |
-| 实现最小 V2 原型 | `in_progress` | M2.1 加固并发一致性、Source/Sink 验真、Golden 隔离和 Query Pack 独立 replay；随后完成 Python 五次 counted Golden，JavaScript/TypeScript 留待后续第二门语言 |
-| 实现 Case Bootstrap | `pending` | 漏洞描述/补丁 intake、PreparedCase、数据库检测/计划/审批、无构建建库、验证与 workflow handoff |
+| 实现最小 V2 原型 | `in_progress` | M2 Python compile/analyze/differential/Query Pack 基线；真实生成 benchmark 并入 M3 G1 |
+| 实现多语言 QL 合成 | `in_progress` | Python、JavaScript/TypeScript、Java/Kotlin、C/C++ Language Pack，probe→intent→render→compile→差分→Query Pack 闭环 |
+| 实现 Pi 真实 QL 链路 | `pending` | 项目 + 漏洞 + CodeQL DB → Source/Sink probe → LSP draft repair → CLI 验证 → 可重放 Query Pack |
+| 实现 Case Bootstrap | `pending` | 暂缓；漏洞描述/补丁 intake、PreparedCase、数据库检测/计划/审批、无构建建库、验证与 workflow handoff |
 | 与 V1 对跑并作出迁移决策 | `pending` | 对比报告和 Go/No-Go 决策 |
 
 ## 主要风险
@@ -368,6 +400,7 @@ runs/<run-id>/
 4. 如果只优化“生成”，而缺少双版本和正负样本验证，V2 不会形成真正壁垒。
 5. Pi 项目与包名仍在快速演进，需要锁定版本并建立适配层，避免业务代码直接依赖不稳定 API。
 6. `autobuild` 或手工构建可能执行不受信任脚本、访问网络并修改工作区，必须有审批、隔离和执行记录。
+7. CodeQL QL Language Server 使用长驻 stdio 和异步 diagnostics；若不严格关联 URI/version、限制输出并在 Application close 时清理，会产生跨候选串线、进程泄漏或假成功。LSP 必须可降级，不能取代 CLI 权威验收。
 
 ## 待深入讨论
 
@@ -403,3 +436,39 @@ runs/<run-id>/
 - 2026-08-24：M2.1 C1-C5 自动闸门收尾：V2 `npm run check` 为 59 tests passed，integration 18、lock 11、Pi RPC E2E 通过；V1 非 real 为 142 passed、2 skipped、4 deselected，V1 real CodeQL 为 3 passed。真实 CodeQL 2.26.1 strict Source/Sink 与 relocated Query Pack replay 均为 differential passed（1 vulnerable result/flow、fixed 0）。C6 五次 counted Golden 仍因没有获准 generator/key 保持未执行，不改变 M2 `in_progress`。
 - 2026-08-24：为真实项目验收补充外部 case/database/workspace-root 模式和 OpenAI-compatible wrapper；选用 `bmaltais/kohya_ss` 的修复前后真实 commit，使用 CodeQL 2.26.1 `--build-mode=none` 建立隔离数据库。内置宽泛 command-injection 查询在两版均产生 18 个结果，未作为通过；严格限定 `basic_caption_gui.py`、`images_dir` 参数和 `shell=True` 的候选在 vulnerable 得到 1 result/1 flow、fixed 为 0，外部 diagnostic evaluator 5/5 成功且 Query Pack replay 5/5 通过。所有 diagnostic 结果不计入 C6 的 4/5；真实 API wrapper 和凭据仍待用户配置。
 - 2026-08-24：真实模型 API/key 等待用户后续提供；提出不依赖模型的 M2.2 Case Bootstrap，新增长文本/patch intake、PreparedCase 和数据库“检测—计划—审批—建库—验证”闭环，首版不执行 autobuild/manual 或任意项目构建命令。
+- 2026-08-24：Pi Native kohya_ss 真实模型 diagnostic 失败：两个 workflow 共 6 个候选均未通过，最终候选因缺少 `@kind` 在 analyze 阶段失败；同时发现 case 总预算可通过新建 run 绕过、耗尽 run 不进入终态、compile/analyze 诊断级联和最终摘要少报候选。新增真实失败基线，查询合成可靠性修复优先于增加 token、重复运行或扩语言。
+- 2026-08-24：按用户反馈补齐 Pi 原生可见性：新增 `/codeql` 帮助、`/codeql-generate` 自然语言入口和无参数 `/codeql-status` 的友好行为；Extension 使用宿主 Pi 的 status/widget/working UI 持续展示阶段、run-id、候选轮次、编译、vulnerable/fixed 结果、Code Flow、diagnostics 与 Query Pack 路径；工具 transcript 改为可展开的结构化 JSON。该改动不引入第二 Agent，状态事实仍来自 Core/Application。
+- 2026-08-24：根据 Pi 原生视觉反馈收敛信息密度：idle 只保留 `CodeQL ready` footer，widget 仅在运行时出现且最多两行，完成/失败短暂显示一行后在 `agent_settled` 收起；隐藏常驻命令、绝对路径和空占位符，`/codeql-status`/doctor 默认输出人类摘要，`--json` 才输出原始 JSON。
+- 2026-08-24：完成 R1-R7 Pi native 失败修复主体：case ledger/`budget_exhausted`、`PythonPathQueryDraft` renderer、metadata preflight、两阶段 compile、阶段 Repair Brief 和 `CaseRunSummary` 已落地；真实 kohya_ss 候选为 1 result/1 flow、fixed 0，Query Pack replay 通过，V2 check 为 65 passed。随后对抗复核发现只改 `timeout_ms` 可获得新 case 预算、第三次失败响应仍要求 revise、strict path 可被 basename 满足、伪 metadata 注释可放行，因此 R1/R3/R4/R6/R7 验收重开，进入 R8 收口；C6 继续等待。
+- 2026-08-24：用户明确下一版必须以“成功写出 QL、支持更多语言”为中心，纠正继续扩展验收基础设施的优先级。新增 M3 多语言查询合成计划：Python + JavaScript/TypeScript 为批次 A，Java/Kotlin + C/C++ 为批次 B；以 probe evidence、统一 intent、独立 Language Pack 和确定性 renderer 提升生成成功率，并以四语言 20-case differential benchmark 验收。R8 降为 M3 G0 的最小支撑，M2.2 Case Bootstrap 暂缓。
+- 2026-08-24：M3 G0/G1 开始：新增 `TaintQueryIntent`、`ProbeEvidence`、`LanguageCapability` 和 `TaintQueryCandidate` 契约；Core 实现独立 Python、JavaScript/TypeScript、Java/Kotlin、C/C++ Language Pack，并将 workflow/CLI 的 qlpack 选择改为按语言。CodeQL 2.26.1 对四个隔离 renderer fixture 的真实 compile 全部通过；当前仅标记四语言 `generated`，尚未把 compile 结果冒充 differential/20-case 完成。
+- 2026-08-24：M3 probe 主链路接通：`codeql_query action=probe` 通过 Core/runner 为 Source、Sink 分别生成 `@kind problem` 查询，在 vulnerable DB 上执行并持久化 `ProbeEvidence`；CLI 提供 `query probe <run-id> --intent <file>`。四语言 path/source/sink renderer compile 全部通过，且 kohya_ss 外部 Python DB 的真实 Source/Sink probe analyze 返回 `passed`。M3 仍保持 `in_progress`，未声明四语言 differential 或 20-case 完成。
+- 2026-08-24：新增 M3 real Golden gate：复用 V1 manifest 但禁止读取 reference query，四门语言各执行一次结构化 intent 的真实 vulnerable/fixed differential；Python、JavaScript、Java、C/C++ 均为 1 result/1 flow、fixed 0，严格 Source/Sink 位置通过。新增 JavaScript Golden，并修正 Java Golden 的真实 sink 行号。当前仅完成 4/20，未进入语言 `differential` 支持等级，也未运行 LLM 生成率 benchmark。
+- 2026-08-24：M3 real Golden gate 扩展至 8/20：新增 Python SQL injection、Java command injection、C/C++ command injection、JavaScript path traversal；8 个 case 均通过真实 probe、renderer compile、vulnerable/fixed differential（1 result/1 flow 对 fixed 0）、严格 endpoint 语义和 relocation 后 CLI replay。V1 8-case reference baseline 重建并通过，V1 real 为 8 passed；V2 `check` 为 74/74、integration 18/18、Pi RPC E2E 通过。M3 仍为 `in_progress`/全局 `generated`，剩余 12 case、variant/hard-negative 和真实模型生成率 benchmark 未完成。
+- 2026-08-24：M3 deterministic 20-case gate 完成：manifest 与 reference baseline 扩展至 20 个 case，四门语言各 5/5；Python、JavaScript/TypeScript、Java/Kotlin、C/C++ 全部通过真实 Source/Sink probe、renderer compile、vulnerable/fixed differential（1 result/1 flow 对 fixed 0）、strict endpoint 和 relocated Query Pack CLI replay。旧的 C/C++ unsafe-copy 实验因 build-mode=none 不产生跨 helper flow，改为真实可验证的 `cpp_popen_command_injection`，没有放宽 gate。M3 仍保持 `in_progress`：LLM 生成率、三候选预算统计、hard-negative/variant validation 尚未执行。
+- 2026-08-24：接受 V2 集成 CodeQL QL Language Server。依据官方当前 TypeScript client/workspace 语义，设计无 VS Code runtime 依赖的 headless service：单个长驻 server 服务四语言、多 pack workspace，支持 diagnostics/definition/hover/completion；LSP draft revision 不占用三次 CLI candidate budget，CLI compile/analyze 保持权威，transport/configuration 故障自动降级。
+- 2026-08-25：L0 protocol discovery 完成：CodeQL 2.26.1 实测支持 definition、hover、completion 和动态 workspace capability，TypeScript headless spike/依赖方向/clean shutdown 通过；组合四 workspace 时 C/C++ 合法 diagnostics 无通知，单 workspace 正常。复核确认 synchronous、visible set、workspace layout 和 search path 等变量尚未隔离，因此新增 L0.1 compatibility matrix 与 D-017 proposed；在实测前不把 timeout 归因于 C++，也不冻结单 session topology。
+- 2026-08-25：L0.1 基座完成：protocol runner 支持 async/synchronous、active visible set、one-by-one dynamic workspace、cold/warm common cache、三种 search-path、真实 definition/hover/completion 结果、diagnostics quiet window、完整时间线和进程清理；`test:l0-lsp:snapshot` 与 `test:lsp:conformance` 分离。13-cell full snapshot 为 13/13 clean shutdown；workspace add 与 qlpack watched update 的 20 秒语义复跑证明实际解析图刷新，all-visible 全量预标记和短窗口 qlpack update 仍有负观察，D-017 shared/sharded topology 尚未冻结，M3 LSP 保持 `in_progress`。
+- 2026-08-25：用户收缩并接受 M4 唯一目标：给 Pi 真实项目、漏洞信息和 CodeQL 数据库，让 Pi 稳定跑出验证通过的 QL Source→Sink 链子并交付可重放 Query Pack。semantic variant、hard negative、自动建库、新语言、复杂 evidence 系统、共享 LSP 拓扑优化和 TUI 重做全部移出本轮；只保留 Source/Sink probe、隔离 LSP draft loop、三候选 CLI 修复验证及其必要的预算/诊断正确性。
+- 2026-08-25：M4 Gate B/C 开始落地：新增不消耗正式候选预算的 `QueryDraftExecutionPort`、隔离 headless CodeQL LSP draft session、文件/行/列 diagnostics、definition/hover/completion 观察、LSP error gate 与 degraded CLI fallback；Pi/CLI 暴露 `codeql_query draft` / `query draft`。真实 Python Golden 已通过 invalid→clean draft、probe、1 result/1 flow、fixed 0 和 relocated Query Pack replay；真实模型 Gate D 与自主 Source/Sink 成功率仍未执行，M4 不标记完成。
+- 2026-08-25：补齐独立 draft revision budget：默认 6 次、硬上限 10 次，持久化 revision 计数且不影响三候选 case budget；第 7 次默认 draft 返回 `QUERY_BUDGET_EXCEEDED`。CLI timeout/cancel 会关闭 LSP session，避免草稿阶段泄漏进程。
+- 2026-08-25：正式 verify 现在返回并落盘 compact case outcome；`terminal_reason` 明确区分通过、普通候选失败、取消和三候选耗尽，第三次失败后 Core 原子保存 `budget_exhausted` 摘要。真实 Python/JavaScript command-injection fixture 均通过 probe、LSP invalid→clean、CLI vulnerable `1 result/1 flow`、fixed `0` 与 Query Pack relocation replay；V2 `lint` 及全量 83 tests 通过。M4 仍为 `in_progress`，未执行真实模型成功率门槛。
+- 2026-08-25：强化 LSP 进程生命周期：关闭不再只等待 shell wrapper，而是校验 detached process group，必要时 TERM/KILL；L0 13-cell snapshot 为 13/13 clean shutdown，回归后无残留 Language Server/JVM。M3 LSP 仍保持 `in_progress`。
+- 2026-08-26：修复跨语言 candidate admission 与 compile repair guidance：Core 在 probe evidence hydration 后拒绝与 workflow Language Pack 不一致的候选，并按目标语言生成结构化修复提示；Pi guidance 调整为先确定 Source/Sink 严格位置、再启动 workflow，避免 fixed database 的 strict semantic admission 被错误顺序阻塞。相关 M2 workflow、Pi guidance 回归通过。
+- 2026-08-26：新增 `test/m4-golden-real.mjs`/`test:m4-golden-real` 作为真实模型 Gate D 执行器：外部 wrapper 必须返回 provider/model/adapter/usage metadata 和结构化 intent，真实 probe、LSP draft、CLI compile/analyze、fixed optional differential 与 relocated Query Pack replay 才能计数；本地 5-run deterministic wrapper smoke 仅为 diagnostic。当前无真实模型 wrapper/API key，Gate D 未执行，M4 仍为 `in_progress`。
+- 2026-08-26：M3 deterministic 20-case 真实 CodeQL 回归已在分段运行中完成 20/20；fixed 缺失模式已单独验证为 non-blocking `not_run` 并可 replay。该证据不替代 M4 真实模型成功率，也不改变 LSP 及 M4 的未完成状态。
+- 2026-08-26：为提高 Pi 真实 Source/Sink 推断成功率，M4 evaluator 新增有界 vulnerable source context（确定性排序、语言扩展筛选、忽略构建/依赖目录、文件与总字节限制），并新增 `m4-pi-host-wrapper.mjs` 复用宿主 Pi CLI JSONL，不接入特定模型 SDK。外部 wrapper 环境改为显式白名单，包含必要的宿主 provider/base URL 与 `PI_CODING_AGENT_DIR`，不转发任意密钥环境。
+- 2026-08-26：实际尝试宿主模型时 Anthropic 返回 403、openai-codex 返回 WebSocket transport failure；无有效模型输出，未计入 Gate D。真实模型门槛仍为 `in_progress`，不能用 deterministic wrapper smoke 替代。
+- 2026-08-26：修复 fixed optional 与语义验真的边界：所有 `user_provided` case（包括无 fixed database）在 workflow start 前都必须给出 exact Source/Sink 文件与行；fixed 缺失只跳过 fixed=0 differential，不允许任意 probe flow 代替漏洞定位。新增回归测试并通过。
+- 2026-08-26：将生产 `CodeqlLspDraftRunner` 从“每个 draft 一个 server”改为 Application 级 shared stdio session：四个 stable scratch pack roots、唯一 URI/revision、active visible 清理、串行 draft、workspace watched update、三次 circuit breaker 和 Application close 资源回收均接通。单 Application 四语言 20-case real harness 通过，L0 conformance 13/13 通过；L0.1 重复压力、故障注入、真实模型 LSP A/B 仍未完成。
+- 2026-08-26：使用 piagent 内置 OpenAI channel `openai-codex/gpt-5.6-luna` 完成真实 Python Gate D counted 5-run，4/5 成功；成功样本均通过真实 Source/Sink probe、LSP draft、CLI vulnerable/fixed differential 和 relocated Query Pack replay。host wrapper 增加直接 `.mjs` 执行入口、schema issue feedback 与 `PURE_AUTO_CODEQL_M4_PI_NO_EXTENSIONS` provider 隔离开关；JavaScript/TypeScript 5-run、Java/Kotlin 与 C/C++ 真实模型 case 仍待执行，因此 M4 继续 `in_progress`。
+- 2026-08-26：按真实产品路径直接启动 piagent OpenAI native loop 分析 `bmaltais/kohya_ss` command-injection 项目。首轮发现仅用 `subprocess.run` 参数作为 sink 会在 fixed DB 产生误报；补充结构化 Python call-site keyword constraint 后重跑成功：单 workflow、1/3 正式候选、1 次 clean LSP draft，CLI vulnerable `1 result/1 flow`、fixed `0`，workflow finalized 为 `differential`，独立 Query Pack replay 通过。该结果确认 native Pi→probe→LSP→CLI→pack 链路可用；M4 仍需其他语言的真实模型成功率验收。
+- 2026-08-26：按真实产品路径使用 `openai-codex/gpt-5.6-luna` 分析公开 GHSA-vf9j-h32g-2764 的真实 TypeScript 项目 `mcp-package-docs`。真实模型先经历 sink matcher、候选 schema 和 `DataFlow`/`TaintTracking` 失败反馈；修复 JavaScript/TypeScript 的对象解构 `PropRead`、文件/行约束、本地包装函数调用 matcher，以及 taint intent 使用 `TaintTracking::Global` 后，单 workflow 以 1/3 候选通过：probe Source `src/package-docs-server.ts:676`、Sink `:763`，LSP draft clean，CLI vulnerable `1 result/1 flow`、fixed `0/0`，workflow finalized 为 `differential`。独立 CLI relocated Query Pack replay 同样通过；该真实案例证明了 JS/TS 本地 wrapper 与字符串拼接传播已接入主链路，但 M4/M3 LSP 仍未整体完成。
+- 2026-08-26：继续使用 `openai-codex/gpt-5.6-luna` 直接分析公开 GHSA-3p24-9x7v-7789 的真实 Java 项目 Emissary 8.42.0/8.43.0。首个 candidate 的 probe/LSP 均通过但 CLI 无 flow，暴露跨对象字段传播缺口；随后新增 `additional_flow_steps` 有向 contract、Java fully-qualified property matcher 与 sanitizer-aware parameter bridge，并同步修正 Java constructor guidance。native Pi 第二个 candidate 在同一 workflow 内依据失败反馈通过：vulnerable `1 result/1 flow`、fixed `0`、differential finalize；独立 relocated Query Pack replay 通过。当前已有 Python、JS/TS、Java 三个真实项目链路成功证据，C/C++ 真实模型 case、LSP A/B 和整体 Gate D 仍未完成。
+- 2026-08-26：继续使用 `openai-codex/gpt-5.6-luna` 直接分析公开 GHSA-4927-23jw-rq62 的真实 C/C++ 项目 moonlight-common-c。native Pi 在同一 workflow 内经历 1 个被真实 CLI 拒绝的 source 行候选后，第二个候选通过 field property→fortified `strcpy` source argument 的 LSP draft、CLI compile/analyze 差分和 finalize：vulnerable `1 result/1 flow`、fixed `0`、verification level `differential`，正式预算 `2/3`。native 独立 replay 与产品 `query-pack verify` relocated replay 均通过，且 Pi 退出后无残留 LSP/CodeQL 进程。当前已具备 Python、JS/TS、Java、C/C++ 四类真实成功样本；M4 仍保持 `in_progress`，因为 JS/TS 5-run 4/5 统计、真实模型 LSP A/B 及整体 Gate D 收口尚未完成。
+- 2026-08-26：完成 JS/TS 第 5 次真实 OpenAI native Pi 独立运行，`mcp-package-docs` candidate `1/3` 经 LSP draft、CLI differential 和产品 relocated Query Pack replay 均通过（vulnerable `1 result/1 flow`、fixed `0`），对应 replay run `run_mta7iq59_hnprwemi71`。JS/TS Gate D 子门槛达到 `4/5`；四语言真实端到端样本均已有，但 M4 与 M3 LSP 仍不能标记完成，LSP A/B、故障注入和整体准入仍待执行。
+- 2026-08-26：继续用真实 OpenAI native Pi 分析 upstream `materialsproject/pymatgen` CVE-2024-23346，首次运行暴露 Python 无 keyword call sink 渲染非法 `and true` 的通用缺口；修复 renderer 后第二次运行以 `1/3` candidate 通过 Source/Sink probe、clean LSP draft、CLI vulnerable `1 result/1 flow`、fixed `0/0` 和 finalize。产品 `query-pack verify` relocated replay run `run_mtaa2g5t_6flald9oou` 通过，Pi 退出后无残留进程。该样本将真实模型覆盖从命令注入扩展到 `eval` 代码执行；M4/M3 LSP 仍保持 `in_progress`，继续换项目验证通用性。
+- 2026-08-26：继续用真实 OpenAI native Pi 分析 `tomas/network` GHSA-vvh2-82c7-ppfg。首轮候选被真实 CLI 拒绝为跨平台误报，暴露 JS/TS renderer 在 module alias 与 file/symbol/line location 组合下的通用缺口；修复为 location-aware AST call anchor，并补齐 parameter 声明约束后，第二次 native run 在 `1/3` candidate 下通过 LSP draft、CLI vulnerable `1 result/1 flow`、fixed `0`、differential finalize 和 relocated replay。该结果不是项目特例，M4/M3 LSP 仍保持 `in_progress`，继续以新真实漏洞项目验证跨语言通用性。
+- 2026-08-26：继续用真实 OpenAI native Pi 分析 `@akoskm/create-mcp-server-stdio` GHSA-3ch2-jxxc-v4xf。首轮 native 回合暴露模型对 TypeScript destructured `PropRead`、匿名 callback `symbol` 和 endpoint 行号的理解缺口；补充通用 JS/TS guidance 后，Pi 在同一真实项目重跑中自主完成 `PropRead port`→匿名回调 `exec` 的 Source/Sink probe、clean LSP draft、CLI vulnerable `1 result/1 flow`、fixed `0`、differential finalize 和产品 relocated replay（`run_mtacrwar_8vt50qt663`）。该成功不是项目特例，M4/M3 LSP 仍保持 `in_progress`，继续换项目验证通用性。
+- 2026-08-27：继续用真实 OpenAI native Pi 分析 `alfonsograziano/node-code-sandbox-mcp` GHSA-5w57-2ccq-8w95。首轮真实 CLI 已得到 `1 result/1 flow`，但严格语义门禁发现 typed destructuring 的 Source 应为属性绑定行 `10`，而初始 manifest 错写成类型注解行 `12`；新增通用 JS/TS endpoint guidance 后，第二轮以 `1/3` candidate 完成 probe、clean LSP draft、CLI vulnerable `1/1`、fixed `0/0`、differential finalize。产品 relocated replay run `run_mtadl57i_ou9btz9zul` 通过且进程清理完成；该修复没有放宽语义门禁或添加项目特例，M4/M3 LSP 继续保持 `in_progress`。
+- 2026-08-27：继续用 `openai-codex/gpt-5.6-luna` 直接分析公开 [GHSA-3q26-f695-pp76](https://github.com/advisories/GHSA-3q26-f695-pp76) 的 `cyanheads/git-mcp-server`。首轮真实 probe/CLI 已命中 `1 result/1 flow`，但 workflow start 冻结了近似 Source/Sink `logic.ts:108/164`，而 CodeQL 实际 endpoint 为参数绑定 `:49` 与本地 promisified `execAsync(command)` 调用 `:169`；严格语义门禁拒绝该候选。随后把“注释/import/type-only/try/assignment/wrapper definition/nearby argument 不是端点，本地 wrapper 用 invocation，probe endpoint 覆盖 validation 和 intent”固化为通用 Pi guidance。第二轮 native run `run_mtaejpvq_mmqjscv0z7` 以 `1/3` candidate 通过 clean LSP draft、CLI vulnerable `1 result/1 flow`、fixed `0/0` 和 workflow finalize；产品 relocated `query-pack verify` run `run_mtaes5i9_ryh4e0wssw` 为 `differential/passed`，compile `5373ms`，无残留进程。该真实反馈闭环没有项目特例或门禁放宽，继续证明跨项目通用性；M4/M3 LSP 仍为 `in_progress`，真实模型 LSP A/B、故障注入和重复压力尚未完成。

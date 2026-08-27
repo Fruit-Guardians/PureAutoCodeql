@@ -1,0 +1,4 @@
+name: pure-auto-codeql/golden-python-path-traversal
+version: 0.0.1
+dependencies:
+  codeql/python-all: "*"

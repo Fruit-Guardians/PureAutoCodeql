@@ -2,9 +2,13 @@ import type {
   CodeqlEnvironment,
   DatabaseManifest,
   QueryCandidate,
+  CaseRunSummary,
   QueryCompileObservation,
   QueryDatabaseObservation,
   QueryDiagnostic,
+  QueryDraftReport,
+  ProbeEvidence,
+  TaintQueryIntent,
   RunId,
   RunManifest,
   RunPhase,
@@ -69,6 +73,9 @@ export interface ArtifactStorePort {
    * remain short atomic transactions.
    */
   withRunOperation<T>(runId: RunId, options: CodeqlOperationOptions, operation: () => Promise<T>): Promise<T>;
+  findCaseSummary(fingerprint: string): Promise<CaseRunSummary | undefined>;
+  saveCaseSummary(summary: CaseRunSummary): Promise<void>;
+  withCaseLock<T>(fingerprint: string, operation: () => Promise<T>): Promise<T>;
 }
 
 export interface ClockPort {
@@ -88,6 +95,8 @@ export interface CodeqlPort {
   doctor(options: CodeqlOperationOptions): Promise<CodeqlEnvironment>;
   inspectDatabase(path: string, options: CodeqlOperationOptions): Promise<DatabaseManifest>;
   validateDatabase(path: string, options: CodeqlOperationOptions): Promise<DatabaseManifest>;
+  /** Allow a host workflow to bind user-supplied database paths when no static root was configured. */
+  setTrustedRoots?(roots: readonly string[]): void;
 }
 
 export interface QueryExecutionRequest {
@@ -116,6 +125,36 @@ export interface QueryExecutionResult {
  */
 export interface QueryExecutionPort {
   execute(request: QueryExecutionRequest, options: CodeqlOperationOptions): Promise<QueryExecutionResult>;
+}
+
+export interface QueryProbeRequest {
+  readonly runId: RunId;
+  readonly intent: TaintQueryIntent;
+  readonly spec: VulnerabilitySpec;
+  readonly artifactRoot: string;
+}
+
+export interface QueryProbeExecutionPort {
+  executeProbe(request: QueryProbeRequest, options: CodeqlOperationOptions): Promise<ProbeEvidence>;
+}
+
+export interface QueryDraftRequest {
+  readonly runId: RunId;
+  readonly candidate: QueryCandidate;
+  readonly spec: VulnerabilitySpec;
+  readonly artifactRoot: string;
+  readonly revision: number;
+  readonly draftRevisionBudget: number;
+}
+
+/**
+ * Draft validation is advisory and must not mutate the formal candidate budget.
+ * The CLI query execution port remains the final authority.
+ */
+export interface QueryDraftExecutionPort {
+  executeDraft(request: QueryDraftRequest, options: CodeqlOperationOptions): Promise<QueryDraftReport>;
+  /** Close a long-lived language-service session owned by the adapter. */
+  close?(): Promise<void>;
 }
 
 export interface RunMutation {

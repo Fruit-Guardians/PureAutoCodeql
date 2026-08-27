@@ -2,6 +2,13 @@ import { Type, type Static } from "typebox";
 
 import { CONTRACTS_VERSION, DomainErrorSchema } from "./errors.js";
 import { RunIdSchema, VerificationLevelSchema } from "./schemas.js";
+import {
+  LanguageFamilySchema,
+  ProbeEvidenceSchema,
+  TaintMatcherKindSchema,
+  TaintQueryCandidateSchema,
+  TaintQueryIntentSchema,
+} from "./m3.js";
 
 export const PythonLanguageSchema = Type.Literal("python");
 export type PythonLanguage = Static<typeof PythonLanguageSchema>;
@@ -22,6 +29,8 @@ export const QuerySemanticExpectationSchema = Type.Object(
   {
     label: Type.String({ minLength: 1 }),
     description: Type.String({ minLength: 1 }),
+    /** Freezes the Source/Sink endpoint shape so call and call_argument cannot drift. */
+    kind: Type.Optional(TaintMatcherKindSchema),
     file: Type.Optional(Type.String({ minLength: 1 })),
     line: Type.Optional(Type.Integer({ minimum: 1 })),
     symbol: Type.Optional(Type.String({ minLength: 1 })),
@@ -40,6 +49,7 @@ export const QueryValidationPolicySchema = Type.Object(
     expected_rule_ids: Type.Optional(Type.Array(Type.String({ minLength: 1 }))),
     source: Type.Optional(QuerySemanticExpectationSchema),
     sink: Type.Optional(QuerySemanticExpectationSchema),
+    strict_semantics: Type.Optional(Type.Boolean()),
   },
   { additionalProperties: false },
 );
@@ -49,14 +59,17 @@ export const VulnerabilitySpecSchema = Type.Object(
   {
     schema_version: Type.Literal(CONTRACTS_VERSION),
     spec_id: Type.String({ pattern: "^[a-z0-9][a-z0-9._-]{2,127}$" }),
-    language: PythonLanguageSchema,
+    language: LanguageFamilySchema,
     cwe: Type.String({ minLength: 1 }),
+    /** Project source root supplied by the user; it is context for Pi and LSP, never a database input. */
+    project_root: Type.Optional(Type.String({ minLength: 1 })),
     vulnerability_description: Type.Optional(Type.String({ minLength: 1 })),
     patch_description: Type.Optional(Type.String({ minLength: 1 })),
     vulnerable_database: QueryDatabaseRefSchema,
     fixed_database: Type.Optional(QueryDatabaseRefSchema),
     validation: QueryValidationPolicySchema,
     max_rounds: Type.Integer({ minimum: 1, maximum: 3 }),
+    draft_revision_budget: Type.Optional(Type.Integer({ minimum: 1, maximum: 10 })),
     timeout_ms: Type.Integer({ minimum: 1 }),
     created_at: Type.String({ minLength: 1 }),
     input_provenance: Type.Union([Type.Literal("user_provided"), Type.Literal("golden_fixture")]),
@@ -76,6 +89,20 @@ export const VulnerabilitySpecSchema = Type.Object(
 );
 export type VulnerabilitySpec = Static<typeof VulnerabilitySpecSchema>;
 
+export const PythonPathQueryDraftSchema = Type.Object(
+  {
+    schema_version: Type.Literal(CONTRACTS_VERSION),
+    source_predicate: Type.String({ minLength: 1 }),
+    sink_predicate: Type.String({ minLength: 1 }),
+    additional_flow_step: Type.Optional(Type.String({ minLength: 1 })),
+    sanitizer_predicate: Type.Optional(Type.String({ minLength: 1 })),
+    message: Type.String({ minLength: 1 }),
+    description: Type.Optional(Type.String({ minLength: 1 })),
+  },
+  { additionalProperties: false },
+);
+export type PythonPathQueryDraft = Static<typeof PythonPathQueryDraftSchema>;
+
 export const QueryCandidateOriginSchema = Type.Union([
   Type.Literal("pi_generated"),
   Type.Literal("pi_revised"),
@@ -90,8 +117,12 @@ export const QueryCandidateSchema = Type.Object(
     candidate_id: Type.String({ pattern: "^[a-z0-9][a-z0-9._-]{2,127}$" }),
     query_id: Type.String({ pattern: "^[a-z0-9][a-z0-9._-]{2,127}$" }),
     spec_id: Type.String({ pattern: "^[a-z0-9][a-z0-9._-]{2,127}$" }),
-    language: PythonLanguageSchema,
+    language: LanguageFamilySchema,
     ql_text: Type.String({ minLength: 1 }),
+    draft: Type.Optional(PythonPathQueryDraftSchema),
+    intent: Type.Optional(TaintQueryIntentSchema),
+    probe_evidence: Type.Optional(ProbeEvidenceSchema),
+    qlpack_yml: Type.Optional(Type.String({ minLength: 1 })),
     round: Type.Integer({ minimum: 1, maximum: 3 }),
     origin: QueryCandidateOriginSchema,
     candidate_digest: Type.Optional(Type.String({ pattern: "^[a-f0-9]{16}$" })),
@@ -101,6 +132,29 @@ export const QueryCandidateSchema = Type.Object(
   { additionalProperties: false },
 );
 export type QueryCandidate = Static<typeof QueryCandidateSchema>;
+
+export const PythonPathQueryCandidateSchema = Type.Object(
+  {
+    schema_version: Type.Literal(CONTRACTS_VERSION),
+    candidate_id: Type.String({ pattern: "^[a-z0-9][a-z0-9._-]{2,127}$" }),
+    query_id: Type.String({ pattern: "^[a-z0-9][a-z0-9._-]{2,127}$" }),
+    spec_id: Type.String({ pattern: "^[a-z0-9][a-z0-9._-]{2,127}$" }),
+    language: PythonLanguageSchema,
+    draft: PythonPathQueryDraftSchema,
+    round: Type.Integer({ minimum: 1, maximum: 3 }),
+    origin: QueryCandidateOriginSchema,
+    parent_candidate_id: Type.Optional(Type.String({ minLength: 1 })),
+    rationale: Type.Optional(Type.String({ minLength: 1 })),
+  },
+  { additionalProperties: false },
+);
+export type PythonPathQueryCandidate = Static<typeof PythonPathQueryCandidateSchema>;
+export const QueryCandidateInputSchema = Type.Union([QueryCandidateSchema, PythonPathQueryCandidateSchema, TaintQueryCandidateSchema]);
+export type QueryCandidateInput = Static<typeof QueryCandidateInputSchema>;
+
+/** Candidate shape exposed to Pi: the renderer owns raw QL boilerplate. */
+export const PiQueryCandidateInputSchema = Type.Union([PythonPathQueryCandidateSchema, TaintQueryCandidateSchema]);
+export type PiQueryCandidateInput = Static<typeof PiQueryCandidateInputSchema>;
 
 export const QueryDiagnosticCodeSchema = Type.Union([
   Type.Literal("QUERY_INPUT_INVALID"),
@@ -121,6 +175,10 @@ export const QueryDiagnosticCodeSchema = Type.Union([
   Type.Literal("QUERY_PROCESS_TIMEOUT"),
   Type.Literal("QUERY_PROCESS_CANCELLED"),
   Type.Literal("QUERY_PROCESS_CRASHED"),
+  Type.Literal("QUERY_METADATA_KIND_REQUIRED"),
+  Type.Literal("QUERY_METADATA_ID_REQUIRED"),
+  Type.Literal("QUERY_METADATA_INVALID"),
+  Type.Literal("QUERY_DRAFT_INVALID"),
 ]);
 export type QueryDiagnosticCode = Static<typeof QueryDiagnosticCodeSchema>;
 
@@ -133,7 +191,7 @@ export const QueryDiagnosticSchema = Type.Object(
     retryable: Type.Boolean(),
     candidate_id: Type.Optional(Type.String({ minLength: 1 })),
     run_id: Type.Optional(RunIdSchema),
-    stage: Type.Optional(Type.Union([Type.Literal("compile"), Type.Literal("vulnerable"), Type.Literal("fixed"), Type.Literal("finalize")])),
+    stage: Type.Optional(Type.Union([Type.Literal("preflight"), Type.Literal("compile"), Type.Literal("vulnerable"), Type.Literal("fixed"), Type.Literal("finalize")])),
     details: Type.Record(Type.String(), Type.Unknown()),
   },
   { additionalProperties: false },
@@ -152,6 +210,45 @@ export const QueryLocationSchema = Type.Object(
 );
 export type QueryLocation = Static<typeof QueryLocationSchema>;
 
+export const QueryDraftDiagnosticSchema = Type.Object(
+  {
+    schema_version: Type.Literal(CONTRACTS_VERSION),
+    severity: Type.Union([Type.Literal("info"), Type.Literal("warning"), Type.Literal("error")]),
+    message: Type.String({ minLength: 1 }),
+    code: Type.Optional(Type.String({ minLength: 1 })),
+    source: Type.Optional(Type.String({ minLength: 1 })),
+    file: Type.Optional(Type.String({ minLength: 1 })),
+    start_line: Type.Optional(Type.Integer({ minimum: 1 })),
+    start_column: Type.Optional(Type.Integer({ minimum: 1 })),
+    end_line: Type.Optional(Type.Integer({ minimum: 1 })),
+    end_column: Type.Optional(Type.Integer({ minimum: 1 })),
+    related_locations: Type.Array(QueryLocationSchema, { maxItems: 32 }),
+  },
+  { additionalProperties: false },
+);
+export type QueryDraftDiagnostic = Static<typeof QueryDraftDiagnosticSchema>;
+
+export const QueryDraftReportSchema = Type.Object(
+  {
+    schema_version: Type.Literal(CONTRACTS_VERSION),
+    draft_id: Type.String({ minLength: 1 }),
+    run_id: RunIdSchema,
+    candidate_id: Type.String({ minLength: 1 }),
+    revision: Type.Integer({ minimum: 1, maximum: 10 }),
+    draft_revision_budget: Type.Integer({ minimum: 1, maximum: 10 }),
+    status: Type.Union([Type.Literal("clean"), Type.Literal("errors"), Type.Literal("degraded"), Type.Literal("cancelled")]),
+    lsp_available: Type.Boolean(),
+    diagnostics: Type.Array(QueryDraftDiagnosticSchema),
+    definition_locations: Type.Array(QueryLocationSchema, { maxItems: 32 }),
+    hover_text: Type.Array(Type.String({ minLength: 1 }), { maxItems: 16 }),
+    completion_labels: Type.Array(Type.String({ minLength: 1 }), { maxItems: 64 }),
+    fallback_reason: Type.Optional(Type.String({ minLength: 1 })),
+    elapsed_ms: Type.Integer({ minimum: 0 }),
+  },
+  { additionalProperties: false },
+);
+export type QueryDraftReport = Static<typeof QueryDraftReportSchema>;
+
 export const QuerySemanticMatchSchema = Type.Object(
   {
     role: Type.Union([Type.Literal("source"), Type.Literal("sink"), Type.Literal("message")]),
@@ -165,6 +262,8 @@ export type QuerySemanticMatch = Static<typeof QuerySemanticMatchSchema>;
 export const QueryFlowEvidenceSchema = Type.Object(
   {
     path: Type.Array(QueryLocationSchema, { maxItems: 128 }),
+    /** A direct source/sink match can have no serialized SARIF path steps. */
+    path_kind: Type.Optional(Type.Literal("direct")),
     source: Type.Optional(QueryLocationSchema),
     sink: Type.Optional(QueryLocationSchema),
     result_location: Type.Optional(QueryLocationSchema),
@@ -200,6 +299,48 @@ export const QueryCompileObservationSchema = Type.Object(
 );
 export type QueryCompileObservation = Static<typeof QueryCompileObservationSchema>;
 
+export const QueryRepairBriefSchema = Type.Object(
+  {
+    stage: Type.Union([
+      Type.Literal("preflight"),
+      Type.Literal("compile"),
+      Type.Literal("vulnerable"),
+      Type.Literal("fixed"),
+      Type.Literal("policy"),
+    ]),
+    root_causes: Type.Array(Type.String({ minLength: 1 })),
+    hints: Type.Array(Type.String({ minLength: 1 })),
+    next_action: Type.Union([
+      Type.Literal("revise_candidate"),
+      Type.Literal("retry_operation"),
+      Type.Literal("stop"),
+    ]),
+  },
+  { additionalProperties: false },
+);
+export type QueryRepairBrief = Static<typeof QueryRepairBriefSchema>;
+
+/** Atomic, Pi-facing admission state returned with every formal verification. */
+export const QueryCaseOutcomeSummarySchema = Type.Object(
+  {
+    case_fingerprint: Type.String({ pattern: "^[a-f0-9]{16}$" }),
+    status: Type.Union([
+      Type.Literal("active"),
+      Type.Literal("completed"),
+      Type.Literal("budget_exhausted"),
+      Type.Literal("failed"),
+      Type.Literal("cancelled"),
+    ]),
+    total_candidates: Type.Integer({ minimum: 0 }),
+    max_candidates: Type.Integer({ minimum: 1, maximum: 3 }),
+    budget_used: Type.Integer({ minimum: 0 }),
+    budget_remaining: Type.Integer({ minimum: 0 }),
+    finalized: Type.Boolean(),
+  },
+  { additionalProperties: false },
+);
+export type QueryCaseOutcomeSummary = Static<typeof QueryCaseOutcomeSummarySchema>;
+
 export const QueryVerificationSchema = Type.Object(
   {
     schema_version: Type.Literal(CONTRACTS_VERSION),
@@ -215,6 +356,14 @@ export const QueryVerificationSchema = Type.Object(
     vulnerable: QueryDatabaseObservationSchema,
     fixed: QueryDatabaseObservationSchema,
     diagnostics: Type.Array(QueryDiagnosticSchema),
+    repair_brief: Type.Optional(QueryRepairBriefSchema),
+    case_summary: Type.Optional(QueryCaseOutcomeSummarySchema),
+    terminal_reason: Type.Optional(Type.Union([
+      Type.Literal("candidate_passed"),
+      Type.Literal("candidate_failed"),
+      Type.Literal("budget_exhausted"),
+      Type.Literal("cancelled"),
+    ])),
     elapsed_ms: Type.Integer({ minimum: 0 }),
     codeql_cli_version: Type.Optional(Type.String({ minLength: 1 })),
     extractor_info: Type.Optional(Type.String({ minLength: 1 })),
@@ -225,6 +374,42 @@ export const QueryVerificationSchema = Type.Object(
 );
 export type QueryVerification = Static<typeof QueryVerificationSchema>;
 
+export const CaseRunSummarySchema = Type.Object(
+  {
+    schema_version: Type.Literal(CONTRACTS_VERSION),
+    case_fingerprint: Type.String({ pattern: "^[a-f0-9]{16}$" }),
+    run_ids: Type.Array(RunIdSchema),
+    active_run_id: Type.Optional(RunIdSchema),
+    total_candidates: Type.Integer({ minimum: 0 }),
+    max_candidates: Type.Integer({ minimum: 1, maximum: 3 }),
+    budget_used: Type.Integer({ minimum: 0 }),
+    budget_remaining: Type.Integer({ minimum: 0 }),
+    status: Type.Union([
+      Type.Literal("active"),
+      Type.Literal("completed"),
+      Type.Literal("budget_exhausted"),
+      Type.Literal("failed"),
+      Type.Literal("cancelled"),
+    ]),
+    final_run_id: Type.Optional(RunIdSchema),
+    final_phase: Type.Optional(Type.String({ minLength: 1 })),
+    finalized: Type.Boolean(),
+    pack_id: Type.Optional(Type.String({ minLength: 1 })),
+    candidates: Type.Array(Type.Object(
+      {
+        candidate_id: Type.String({ minLength: 1 }),
+        round: Type.Integer({ minimum: 1, maximum: 3 }),
+        status: Type.Union([Type.Literal("passed"), Type.Literal("failed"), Type.Literal("cancelled")]),
+        diagnostics: Type.Array(Type.String({ minLength: 1 })),
+      },
+      { additionalProperties: false },
+    )),
+    updated_at: Type.String({ minLength: 1 }),
+  },
+  { additionalProperties: false },
+);
+export type CaseRunSummary = Static<typeof CaseRunSummarySchema>;
+
 export const QueryPackManifestSchema = Type.Object(
   {
     schema_version: Type.Literal(CONTRACTS_VERSION),
@@ -232,7 +417,7 @@ export const QueryPackManifestSchema = Type.Object(
     run_id: RunIdSchema,
     spec_id: Type.String({ minLength: 1 }),
     query_id: Type.String({ minLength: 1 }),
-    language: PythonLanguageSchema,
+    language: LanguageFamilySchema,
     cwe: Type.String({ minLength: 1 }),
     provenance: Type.String({ minLength: 1 }),
     files: Type.Object(
@@ -244,7 +429,11 @@ export const QueryPackManifestSchema = Type.Object(
         qlpack: Type.String({ minLength: 1 }),
         evidence: Type.String({ minLength: 1 }),
         reproduce: Type.String({ minLength: 1 }),
-        manifest: Type.String({ minLength: 1 }),
+          manifest: Type.String({ minLength: 1 }),
+          exact: Type.Optional(Type.String({ minLength: 1 })),
+          variant: Type.Optional(Type.String({ minLength: 1 })),
+          intent: Type.Optional(Type.String({ minLength: 1 })),
+          probe_evidence: Type.Optional(Type.String({ minLength: 1 })),
       },
       { additionalProperties: false },
     ),
@@ -284,7 +473,7 @@ export type QueryPackManifest = Static<typeof QueryPackManifestSchema>;
 export const QueryWorkflowStatusSchema = Type.Object(
   {
     schema_version: Type.Literal(CONTRACTS_VERSION),
-    run: Type.Object(
+      run: Type.Object(
       {
         runId: RunIdSchema,
         status: Type.String({ minLength: 1 }),
@@ -292,7 +481,8 @@ export const QueryWorkflowStatusSchema = Type.Object(
         verificationLevel: Type.String({ minLength: 1 }),
       },
       { additionalProperties: false },
-    ),
+      ),
+    case_summary: CaseRunSummarySchema,
     spec: VulnerabilitySpecSchema,
     candidates: Type.Array(QueryCandidateSchema),
     verifications: Type.Array(QueryVerificationSchema),
@@ -306,7 +496,9 @@ export type QueryWorkflowStatus = Static<typeof QueryWorkflowStatusSchema>;
 export const QueryWorkflowStateSchema = Type.Object(
   {
     schema_version: Type.Literal(CONTRACTS_VERSION),
+    case_fingerprint: Type.String({ pattern: "^[a-f0-9]{16}$" }),
     spec: VulnerabilitySpecSchema,
+    draft_revisions: Type.Optional(Type.Integer({ minimum: 0, maximum: 10 })),
     candidates: Type.Array(QueryCandidateSchema),
     verifications: Type.Array(QueryVerificationSchema),
     pack: Type.Optional(QueryPackManifestSchema),
@@ -324,9 +516,10 @@ export const QueryWorkflowFinalizeInputSchema = Type.Object(
 
 export const CodeqlQueryToolInputSchema = Type.Object(
   {
-    action: Type.Literal("verify"),
+    action: Type.Union([Type.Literal("verify"), Type.Literal("probe"), Type.Literal("draft")]),
     run_id: RunIdSchema,
-    candidate: QueryCandidateSchema,
+    candidate: Type.Optional(PiQueryCandidateInputSchema),
+    intent: Type.Optional(TaintQueryIntentSchema),
   },
   { additionalProperties: false },
 );

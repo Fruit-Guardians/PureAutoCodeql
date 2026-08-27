@@ -1,4 +1,4 @@
-import { DomainError, type CodeqlEnvironment, type DatabaseManifest, type RunId, type RunManifest } from "@pure-auto-codeql/contracts";
+import { DomainError, type CaseRunSummary, type CodeqlEnvironment, type DatabaseManifest, type RunId, type RunManifest } from "@pure-auto-codeql/contracts";
 import type {
   ArtifactStorePort,
   ClockPort,
@@ -16,6 +16,8 @@ export class MemoryArtifactStore implements ArtifactStorePort {
   readonly artifacts = new Map<string, string>();
   private readonly locks = new Set<RunId>();
   private readonly operationLocks = new Set<RunId>();
+  readonly caseSummaries = new Map<string, CaseRunSummary>();
+  private readonly caseLocks = new Set<string>();
 
   artifactRoot(runId: RunId): string {
     return `/isolated/runs/${runId}`;
@@ -65,6 +67,27 @@ export class MemoryArtifactStore implements ArtifactStorePort {
       return await operation();
     } finally {
       this.operationLocks.delete(runId);
+    }
+  }
+
+  async findCaseSummary(fingerprint: string): Promise<CaseRunSummary | undefined> {
+    const value = this.caseSummaries.get(fingerprint);
+    return value === undefined ? undefined : structuredClone(value);
+  }
+
+  async saveCaseSummary(summary: CaseRunSummary): Promise<void> {
+    this.caseSummaries.set(summary.case_fingerprint, structuredClone(summary));
+  }
+
+  async withCaseLock<T>(fingerprint: string, operation: () => Promise<T>): Promise<T> {
+    if (this.caseLocks.has(fingerprint)) {
+      throw new DomainError("RUN_LOCKED", "artifact", `Case ${fingerprint} is locked`, true, { caseFingerprint: fingerprint });
+    }
+    this.caseLocks.add(fingerprint);
+    try {
+      return await operation();
+    } finally {
+      this.caseLocks.delete(fingerprint);
     }
   }
 }

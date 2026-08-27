@@ -121,7 +121,7 @@ export class NodeFileSystemPort implements FileSystemPort {
           try {
             await rename(existing.removablePath, tombstone);
           } catch (renameError: unknown) {
-            if (isNotFound(renameError) || isAlreadyExists(renameError)) {
+            if (isNotFound(renameError) || isAlreadyExists(renameError) || isConcurrentRenameRace(renameError)) {
               continue;
             }
             throw renameError;
@@ -165,7 +165,7 @@ export class NodeFileSystemPort implements FileSystemPort {
       try {
         await rename(path, tombstone);
       } catch (renameError: unknown) {
-        if (isNotFound(renameError) || isAlreadyExists(renameError)) {
+        if (isNotFound(renameError) || isAlreadyExists(renameError) || isConcurrentRenameRace(renameError)) {
           return;
         }
         throw renameError;
@@ -379,6 +379,14 @@ function isNotDirectory(error: unknown): boolean {
 
 function isDirectoryNotEmpty(error: unknown): boolean {
   return typeof error === "object" && error !== null && "code" in error && (error.code === "ENOTEMPTY" || error.code === "EEXIST");
+}
+
+function isConcurrentRenameRace(error: unknown): boolean {
+  // macOS can report EINVAL when another contender has renamed the exact
+  // owner entry between our inspection and rename. The path is private to
+  // this lock protocol, so this is a namespace state change to retry rather
+  // than a fatal adapter error.
+  return typeof error === "object" && error !== null && "code" in error && error.code === "EINVAL";
 }
 
 /*

@@ -7,7 +7,7 @@
         "case_id": "java_path_traversal",
         "compile": {
           "diagnostic": "",
-          "duration_ms": 984,
+          "duration_ms": 987,
           "exit_code": 0,
           "status": "passed"
         },
@@ -16,13 +16,13 @@
           "fixed": {
             "analysis": {
               "diagnostic": "",
-              "duration_ms": 4347,
+              "duration_ms": 4300,
               "exit_code": 0,
               "status": "passed"
             },
             "database_create": {
               "diagnostic": "",
-              "duration_ms": 6132,
+              "duration_ms": 6199,
               "exit_code": 0,
               "status": "passed"
             }
@@ -30,13 +30,13 @@
           "vulnerable": {
             "analysis": {
               "diagnostic": "",
-              "duration_ms": 4305,
+              "duration_ms": 4329,
               "exit_code": 0,
               "status": "passed"
             },
             "database_create": {
               "diagnostic": "",
-              "duration_ms": 6166,
+              "duration_ms": 6067,
               "exit_code": 0,
               "status": "passed"
             }
@@ -47,7 +47,7 @@
         "case_id": "python_command_injection",
         "compile": {
           "diagnostic": "",
-          "duration_ms": 967,
+          "duration_ms": 987,
           "exit_code": 0,
           "status": "passed"
         },
@@ -56,13 +56,13 @@
           "fixed": {
             "analysis": {
               "diagnostic": "",
-              "duration_ms": 3400,
+              "duration_ms": 3640,
               "exit_code": 0,
               "status": "passed"
             },
             "database_create": {
               "diagnostic": "",
-              "duration_ms": 1851,
+              "duration_ms": 1978,
               "exit_code": 0,
               "status": "passed"
             }
@@ -70,13 +70,13 @@
           "vulnerable": {
             "analysis": {
               "diagnostic": "",
-              "duration_ms": 3492,
+              "duration_ms": 3458,
               "exit_code": 0,
               "status": "passed"
             },
             "database_create": {
               "diagnostic": "",
-              "duration_ms": 1920,
+              "duration_ms": 1913,
               "exit_code": 0,
               "status": "passed"
             }
@@ -87,7 +87,7 @@
         "case_id": "cpp_buffer_overflow",
         "compile": {
           "diagnostic": "",
-          "duration_ms": 1019,
+          "duration_ms": 1006,
           "exit_code": 0,
           "status": "passed"
         },
@@ -96,7 +96,21 @@
           "fixed": {
             "analysis": {
               "diagnostic": "",
-              "duration_ms": 4100,
+              "duration_ms": 4092,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1568,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 4149,
               "exit_code": 0,
               "status": "passed"
             },
@@ -106,17 +120,683 @@
               "exit_code": 0,
               "status": "passed"
             }
-          },
-          "vulnerable": {
+          }
+        }
+      },
+      {
+        "case_id": "javascript_command_injection",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1123,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
             "analysis": {
               "diagnostic": "",
-              "duration_ms": 4141,
+              "duration_ms": 4620,
               "exit_code": 0,
               "status": "passed"
             },
             "database_create": {
               "diagnostic": "",
-              "duration_ms": 1584,
+              "duration_ms": 3291,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 4702,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3258,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "python_sql_injection",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 976,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 3741,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1933,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 3689,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1908,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "java_command_injection",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1104,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5638,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 6714,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5463,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 6561,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "cpp_command_injection",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1335,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5234,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1876,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5494,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1819,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "javascript_path_traversal",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1272,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 6154,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3914,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 6201,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3891,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "python_path_traversal",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1165,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 4497,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 2330,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 4656,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 2323,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "python_ssrf",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1196,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 4489,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 2336,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 4650,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 2301,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "python_unsafe_deserialization",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1239,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 4332,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 2289,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 4554,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 2270,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "javascript_eval_injection",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1302,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5815,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3751,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 6043,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3830,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "javascript_file_write",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1259,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5798,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3871,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5931,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3771,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "javascript_ssrf",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1247,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5821,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3671,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5893,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 3736,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "java_sql_injection",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1192,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5644,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 6989,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5710,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 6878,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "java_ssrf",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1212,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5575,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 6997,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5739,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 7117,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "java_file_write",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1222,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5596,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 6949,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5840,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 6982,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "cpp_popen_command_injection",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 11462,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5631,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1650,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5747,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1817,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "cpp_path_traversal",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1123,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5503,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1641,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5575,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1772,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          }
+        }
+      },
+      {
+        "case_id": "cpp_allocation_size",
+        "compile": {
+          "diagnostic": "",
+          "duration_ms": 1127,
+          "exit_code": 0,
+          "status": "passed"
+        },
+        "failure_classification": null,
+        "variants": {
+          "fixed": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5007,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1715,
+              "exit_code": 0,
+              "status": "passed"
+            }
+          },
+          "vulnerable": {
+            "analysis": {
+              "diagnostic": "",
+              "duration_ms": 5130,
+              "exit_code": 0,
+              "status": "passed"
+            },
+            "database_create": {
+              "diagnostic": "",
+              "duration_ms": 1731,
               "exit_code": 0,
               "status": "passed"
             }
@@ -124,10 +804,10 @@
         }
       }
     ],
-    "duration_ms": 46808,
+    "duration_ms": 383643,
     "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
     "python": "3.13.14",
-    "started_at": "2026-08-23T13:52:57.736299+00:00"
+    "started_at": "2026-08-24T10:24:27.701979+00:00"
   },
   "semantic": {
     "all_passed": true,
@@ -158,7 +838,7 @@
             "requires_code_flow": true,
             "rule_id": "pure-auto-codeql/golden-java-path-traversal",
             "sink": {
-              "line": 5,
+              "line": 6,
               "path": "src/PathTraversal.java",
               "semantic_id": "java-file-constructor"
             },
@@ -278,6 +958,958 @@
               "line": 5,
               "path": "src/app.c",
               "semantic_id": "environment-user-index"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "cpp",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "javascript_command_injection",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-078",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-javascript-command-injection"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 5,
+              "path": "src/app.js"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-javascript-command-injection",
+            "sink": {
+              "line": 5,
+              "path": "src/app.js",
+              "semantic_id": "child-process-exec-call"
+            },
+            "source": {
+              "line": 4,
+              "path": "src/app.js",
+              "semantic_id": "environment-user-command"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "javascript",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "python_sql_injection",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-089",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-python-sql-injection"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 7,
+              "path": "src/app.py"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-python-sql-injection",
+            "sink": {
+              "line": 7,
+              "path": "src/app.py",
+              "semantic_id": "sqlite-connect-call"
+            },
+            "source": {
+              "line": 6,
+              "path": "src/app.py",
+              "semantic_id": "environment-user-database"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "python",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "java_command_injection",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-078",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-java-command-injection"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 4,
+              "path": "src/CommandInjection.java"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-java-command-injection",
+            "sink": {
+              "line": 4,
+              "path": "src/CommandInjection.java",
+              "semantic_id": "runtime-exec-call"
+            },
+            "source": {
+              "line": 3,
+              "path": "src/CommandInjection.java",
+              "semantic_id": "environment-user-command"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "java",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "cpp_command_injection",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-078",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-cpp-command-injection"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 5,
+              "path": "src/app.c"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-cpp-command-injection",
+            "sink": {
+              "line": 5,
+              "path": "src/app.c",
+              "semantic_id": "system-call"
+            },
+            "source": {
+              "line": 4,
+              "path": "src/app.c",
+              "semantic_id": "environment-user-command"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "cpp",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "javascript_path_traversal",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-022",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-javascript-path-traversal"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 5,
+              "path": "src/app.js"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-javascript-path-traversal",
+            "sink": {
+              "line": 5,
+              "path": "src/app.js",
+              "semantic_id": "fs-read-file-call"
+            },
+            "source": {
+              "line": 4,
+              "path": "src/app.js",
+              "semantic_id": "environment-user-file"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "javascript",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "python_path_traversal",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-022",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-python-path-traversal"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 6,
+              "path": "src/app.py"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-python-path-traversal",
+            "sink": {
+              "line": 6,
+              "path": "src/app.py",
+              "semantic_id": "os-open-call"
+            },
+            "source": {
+              "line": 5,
+              "path": "src/app.py",
+              "semantic_id": "environment-user-file"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "python",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "python_ssrf",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-918",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-python-ssrf"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 7,
+              "path": "src/app.py"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-python-ssrf",
+            "sink": {
+              "line": 7,
+              "path": "src/app.py",
+              "semantic_id": "requests-get-call"
+            },
+            "source": {
+              "line": 6,
+              "path": "src/app.py",
+              "semantic_id": "environment-user-url"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "python",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "python_unsafe_deserialization",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-502",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-python-unsafe-deserialization"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 7,
+              "path": "src/app.py"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-python-unsafe-deserialization",
+            "sink": {
+              "line": 7,
+              "path": "src/app.py",
+              "semantic_id": "pickle-loads-call"
+            },
+            "source": {
+              "line": 6,
+              "path": "src/app.py",
+              "semantic_id": "environment-user-payload"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "python",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "javascript_eval_injection",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-094",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-javascript-eval-injection"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 5,
+              "path": "src/app.js"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-javascript-eval-injection",
+            "sink": {
+              "line": 5,
+              "path": "src/app.js",
+              "semantic_id": "vm-run-in-new-context"
+            },
+            "source": {
+              "line": 4,
+              "path": "src/app.js",
+              "semantic_id": "environment-user-code"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "javascript",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "javascript_file_write",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-022",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-javascript-file-write"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 5,
+              "path": "src/app.js"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-javascript-file-write",
+            "sink": {
+              "line": 5,
+              "path": "src/app.js",
+              "semantic_id": "fs-write-file-call"
+            },
+            "source": {
+              "line": 4,
+              "path": "src/app.js",
+              "semantic_id": "environment-user-file"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "javascript",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "javascript_ssrf",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-918",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-javascript-ssrf"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 5,
+              "path": "src/app.js"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-javascript-ssrf",
+            "sink": {
+              "line": 5,
+              "path": "src/app.js",
+              "semantic_id": "http-request-call"
+            },
+            "source": {
+              "line": 4,
+              "path": "src/app.js",
+              "semantic_id": "environment-user-url"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "javascript",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "java_sql_injection",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-089",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-java-sql-injection"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 6,
+              "path": "src/SqlInjection.java"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-java-sql-injection",
+            "sink": {
+              "line": 6,
+              "path": "src/SqlInjection.java",
+              "semantic_id": "statement-execute-query"
+            },
+            "source": {
+              "line": 5,
+              "path": "src/SqlInjection.java",
+              "semantic_id": "environment-user-query"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "java",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "java_ssrf",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-918",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-java-ssrf"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 6,
+              "path": "src/UrlFetch.java"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-java-ssrf",
+            "sink": {
+              "line": 6,
+              "path": "src/UrlFetch.java",
+              "semantic_id": "java-url-constructor"
+            },
+            "source": {
+              "line": 5,
+              "path": "src/UrlFetch.java",
+              "semantic_id": "environment-user-url"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "java",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "java_file_write",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-022",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-java-file-write"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 6,
+              "path": "src/FileWrite.java"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-java-file-write",
+            "sink": {
+              "line": 6,
+              "path": "src/FileWrite.java",
+              "semantic_id": "file-output-stream-constructor"
+            },
+            "source": {
+              "line": 5,
+              "path": "src/FileWrite.java",
+              "semantic_id": "environment-user-file"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "java",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "cpp_popen_command_injection",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-078",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-cpp-popen-command-injection"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 6,
+              "path": "src/app.c"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-cpp-popen-command-injection",
+            "sink": {
+              "line": 6,
+              "path": "src/app.c",
+              "semantic_id": "popen-call"
+            },
+            "source": {
+              "line": 5,
+              "path": "src/app.c",
+              "semantic_id": "environment-user-command"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "cpp",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "cpp_path_traversal",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-022",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-cpp-path-traversal"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 6,
+              "path": "src/app.c"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-cpp-path-traversal",
+            "sink": {
+              "line": 6,
+              "path": "src/app.c",
+              "semantic_id": "fopen-call"
+            },
+            "source": {
+              "line": 5,
+              "path": "src/app.c",
+              "semantic_id": "environment-user-file"
+            }
+          }
+        },
+        "fixed": {
+          "code_flow_count": 0,
+          "errors": [],
+          "matched": true,
+          "result_count": 0
+        },
+        "language": "cpp",
+        "passed": true,
+        "reference_qlpack": "qlpack.yml",
+        "reference_query": "query.ql",
+        "timeout_seconds": 300,
+        "tool_version": "CodeQL command-line toolchain release 2.26.1.",
+        "vulnerable": {
+          "code_flow_count": 1,
+          "errors": [],
+          "matched": true,
+          "result_count": 1
+        }
+      },
+      {
+        "build_mode": "none",
+        "case_id": "cpp_allocation_size",
+        "case_schema_version": "golden.case/v1",
+        "cwe": "CWE-789",
+        "expected": {
+          "fixed": {
+            "max_code_flows": 0,
+            "max_results": 0,
+            "min_code_flows": 0,
+            "min_results": 0,
+            "requires_code_flow": false,
+            "rule_id": "pure-auto-codeql/golden-cpp-allocation-size"
+          },
+          "vulnerable": {
+            "location": {
+              "line": 6,
+              "path": "src/app.c"
+            },
+            "max_code_flows": 1,
+            "max_results": 1,
+            "min_code_flows": 1,
+            "min_results": 1,
+            "requires_code_flow": true,
+            "rule_id": "pure-auto-codeql/golden-cpp-allocation-size",
+            "sink": {
+              "line": 6,
+              "path": "src/app.c",
+              "semantic_id": "malloc-call"
+            },
+            "source": {
+              "line": 4,
+              "path": "src/app.c",
+              "semantic_id": "environment-user-size"
             }
           }
         },

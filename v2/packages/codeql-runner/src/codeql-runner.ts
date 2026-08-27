@@ -1,4 +1,4 @@
-import { DomainError, type CodeqlEnvironment, type CodeqlDiagnostic, type DatabaseManifest } from "@pure-auto-codeql/contracts";
+import { DomainError, stableDigest, type CodeqlEnvironment, type CodeqlDiagnostic, type DatabaseManifest } from "@pure-auto-codeql/contracts";
 import type { FileSystemPort, ProcessPort, ProcessResult, CodeqlOperationOptions, CodeqlPort } from "@pure-auto-codeql/core";
 import { isAbsolute, relative } from "node:path";
 
@@ -21,6 +21,7 @@ export class CodeqlRunner implements CodeqlPort {
   private readonly executable: string;
   private readonly cwd: string | undefined;
   private readonly workspaceRoot: string | undefined;
+  private trustedRoots: readonly string[] | undefined;
   private readonly process: ProcessPort;
   private readonly filesystem: FileSystemPort;
   private readonly maxOutputBytes: number;
@@ -29,6 +30,7 @@ export class CodeqlRunner implements CodeqlPort {
     this.executable = options.executable ?? process.env.CODEQL_PATH ?? "codeql";
     this.cwd = options.cwd;
     this.workspaceRoot = options.workspaceRoot;
+    this.trustedRoots = options.workspaceRoot === undefined ? undefined : [options.workspaceRoot];
     this.process = options.process ?? new NodeProcessPort();
     this.filesystem = options.filesystem ?? new NodeFileSystemPort();
     this.maxOutputBytes = options.maxOutputBytes ?? DEFAULT_MAX_OUTPUT_BYTES;
@@ -64,6 +66,14 @@ export class CodeqlRunner implements CodeqlPort {
     return this.inspect(path, options);
   }
 
+  setTrustedRoots(roots: readonly string[]): void {
+    // An explicit CLI/test root is an operator decision and cannot be widened
+    // by a workflow payload. The Pi host leaves it unset and binds the paths
+    // supplied in the current workflow instead.
+    if (this.workspaceRoot !== undefined) return;
+    this.trustedRoots = [...roots];
+  }
+
   private async inspect(path: string, options: CodeqlOperationOptions): Promise<DatabaseManifest> {
     const stat = await this.filesystem.stat(path);
     if (!stat.exists) {
@@ -79,21 +89,22 @@ export class CodeqlRunner implements CodeqlPort {
       const message = error instanceof Error ? error.message : "Database path cannot be canonicalized";
       throw new DomainError("DATABASE_INVALID", "database", message, false, { path });
     }
-    if (this.workspaceRoot !== undefined) {
-      const canonicalWorkspace = await this.filesystem.canonicalize(this.workspaceRoot).catch(() => undefined);
-      if (canonicalWorkspace === undefined) {
-        throw new DomainError("DATABASE_INVALID", "database", "Workspace root cannot be canonicalized", false, {
-          workspaceRoot: this.workspaceRoot,
-        });
-      }
-      const relativePath = relative(canonicalWorkspace, canonicalPath);
-      if (relativePath === ".." || relativePath.startsWith(`..${process.platform === "win32" ? "\\" : "/"}`) || isAbsolute(relativePath)) {
+    if (this.trustedRoots !== undefined) {
+      const canonicalRoots = (await Promise.all(this.trustedRoots.map(async (root) =>
+        this.filesystem.canonicalize(root).catch(() => undefined),
+      ))).filter((root): root is string => root !== undefined);
+      const withinTrustedRoot = canonicalRoots.some((root) => {
+        const relativePath = relative(root, canonicalPath);
+        return relativePath === ""
+          || (!relativePath.startsWith("..") && !isAbsolute(relativePath));
+      });
+      if (!withinTrustedRoot) {
         throw new DomainError(
           "DATABASE_PATH_OUTSIDE_WORKSPACE",
           "database",
           "Database path is outside the trusted workspace",
           false,
-          { path, workspaceRoot: this.workspaceRoot },
+          { path, workspaceRoot: this.workspaceRoot, trustedRoots: this.trustedRoots },
         );
       }
     }
@@ -116,6 +127,13 @@ export class CodeqlRunner implements CodeqlPort {
       valid: true,
       ...(metadata.language === undefined ? {} : { language: metadata.language }),
       ...(metadata.codeqlVersion === undefined ? {} : { codeqlVersion: metadata.codeqlVersion }),
+      fingerprint: stableDigest(JSON.stringify({
+        canonicalPath,
+        language: metadata.language,
+        codeqlVersion: metadata.codeqlVersion,
+        sourceLocationPrefix: metadata.sourceLocationPrefix,
+        modifiedAtMs: stat.modifiedAtMs,
+      })),
       checkedAt: new Date().toISOString(),
       diagnostics,
     };
@@ -211,7 +229,7 @@ function diagnosticsFor(result: ProcessResult): CodeqlDiagnostic[] {
   return diagnostics;
 }
 
-function parseDatabaseMetadata(output: string): { language?: string; codeqlVersion?: string } {
+function parseDatabaseMetadata(output: string): { language?: string; codeqlVersion?: string; sourceLocationPrefix?: string } {
   if (output.trim().length === 0) {
     return {};
   }
@@ -238,9 +256,11 @@ function parseDatabaseMetadata(output: string): { language?: string; codeqlVersi
     ?? readNestedLanguage(record, "language")
     ?? readNestedLanguage(record, "primaryLanguage");
   const codeqlVersion = readString(record, "codeqlVersion") ?? readString(record, "version");
+  const sourceLocationPrefix = readString(record, "sourceLocationPrefix") ?? readString(record, "source_location_prefix");
   return {
     ...(language === undefined ? {} : { language }),
     ...(codeqlVersion === undefined ? {} : { codeqlVersion }),
+    ...(sourceLocationPrefix === undefined ? {} : { sourceLocationPrefix }),
   };
 }
 

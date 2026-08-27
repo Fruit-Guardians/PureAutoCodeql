@@ -74,12 +74,24 @@ describe("M2 CLI replay", () => {
       await mkdir(join(root, "fixed"));
       const specPath = join(root, "spec.json");
       const queryPath = join(root, "candidate.ql");
+      const intentPath = join(root, "intent.json");
       await writeFile(specPath, `${JSON.stringify({
         ...spec,
         vulnerable_database: { path: join(root, "vulnerable"), language: "python" },
         fixed_database: { path: join(root, "fixed"), language: "python" },
       })}\n`, "utf8");
-      await writeFile(queryPath, "import python\nselect 1, \"candidate\"\n", "utf8");
+      await writeFile(queryPath, "/** @kind path-problem @id test/query-cli */\nimport python\nselect 1, \"candidate\"\n", "utf8");
+      await writeFile(intentPath, `${JSON.stringify({
+        schema_version: "v2.contracts/1",
+        intent_id: "python-cli-probe",
+        language: "python",
+        cwe: "CWE-078",
+        query_kind: "path-problem",
+        flow_mode: "taint",
+        source: { kind: "environment", name: "env" },
+        sink: { kind: "call", module: "os", member: "system", argument_index: 0 },
+        message: "Environment input reaches os.system.",
+      })}\n`, "utf8");
       const startOutput = buffer();
       const startCode = await runCli(["workflow", "start", "--spec", specPath, "--json", "--runs-dir", root, "--workspace-root", root, "--codeql", codeql], {
         stdout: (value) => startOutput.stdout.push(value),
@@ -88,6 +100,16 @@ describe("M2 CLI replay", () => {
       expect(startCode).toBe(0);
       const started = JSON.parse(startOutput.stdout.join("")) as { result: { run: { runId: string } } };
       const runId = started.result.run.runId;
+
+      const probeOutput = buffer();
+      expect(await runCli([
+        "query", "probe", runId, "--intent", intentPath,
+        "--json", "--runs-dir", root, "--workspace-root", root, "--codeql", codeql,
+      ], {
+        stdout: (value) => probeOutput.stdout.push(value),
+        stderr: (value) => probeOutput.stderr.push(value),
+      })).toBe(0);
+      expect(JSON.parse(probeOutput.stdout.join("")).result.status).toBe("passed");
 
       const verifyOutput = buffer();
       expect(await runCli([
@@ -115,7 +137,7 @@ describe("M2 CLI replay", () => {
         "query-pack", "verify", outputPack,
         "--vulnerable-db", join(root, "vulnerable"),
         "--fixed-db", join(root, "fixed"),
-        "--json", "--runs-dir", join(root, "replay-runs"), "--workspace-root", root, "--codeql", codeql,
+        "--json", "--runs-dir", join(root, "replay-runs"), "--codeql", codeql,
       ], {
         stdout: (value) => replayOutput.stdout.push(value),
         stderr: (value) => replayOutput.stderr.push(value),

@@ -2,11 +2,12 @@ import { DomainError, type RunPhase, type RunStatus } from "@pure-auto-codeql/co
 
 const TRANSITIONS: Readonly<Record<RunStatus, readonly RunStatus[]>> = {
   created: ["running", "failed", "cancelled"],
-  running: ["checkpointed", "completed", "failed", "cancelled"],
-  checkpointed: ["running", "completed", "failed", "cancelled"],
+  running: ["checkpointed", "completed", "failed", "cancelled", "budget_exhausted"],
+  checkpointed: ["running", "completed", "failed", "cancelled", "budget_exhausted"],
   completed: [],
   failed: [],
   cancelled: [],
+  budget_exhausted: [],
 };
 
 export function canTransition(from: RunStatus, to: RunStatus): boolean {

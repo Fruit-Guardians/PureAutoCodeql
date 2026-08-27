@@ -56,7 +56,7 @@ export class RunStatusService {
       if (manifest.status === "running") {
         return manifest;
       }
-      if (manifest.status === "completed" || manifest.status === "failed" || manifest.status === "cancelled") {
+      if (manifest.status === "completed" || manifest.status === "failed" || manifest.status === "cancelled" || manifest.status === "budget_exhausted") {
         return manifest;
       }
       assertTransition(manifest.status, "running");
@@ -85,7 +85,7 @@ export class RunStatusService {
 
   async complete(runId: RunId, verificationLevel: VerificationLevel = "generated", phase?: RunPhase): Promise<RunManifest> {
     return this.mutate(runId, (manifest) => {
-      if (manifest.status === "completed" || manifest.status === "failed" || manifest.status === "cancelled") {
+      if (manifest.status === "completed" || manifest.status === "failed" || manifest.status === "cancelled" || manifest.status === "budget_exhausted") {
         return manifest;
       }
       assertTransition(manifest.status, "completed");
@@ -99,7 +99,7 @@ export class RunStatusService {
 
   async fail(runId: RunId, error: DomainErrorRecord): Promise<RunManifest> {
     return this.mutate(runId, (manifest) => {
-      if (manifest.status === "failed" || manifest.status === "completed" || manifest.status === "cancelled") {
+      if (manifest.status === "failed" || manifest.status === "completed" || manifest.status === "cancelled" || manifest.status === "budget_exhausted") {
         return manifest;
       }
       assertTransition(manifest.status, "failed");
@@ -109,11 +109,21 @@ export class RunStatusService {
 
   async cancel(runId: RunId, error?: DomainErrorRecord): Promise<RunManifest> {
     return this.mutate(runId, (manifest) => {
-      if (manifest.status === "cancelled" || manifest.status === "completed" || manifest.status === "failed") {
+      if (manifest.status === "cancelled" || manifest.status === "completed" || manifest.status === "failed" || manifest.status === "budget_exhausted") {
         return manifest;
       }
       assertTransition(manifest.status, "cancelled");
       return this.updated(manifest, { status: "cancelled", ...(error === undefined ? {} : { error }) });
+    });
+  }
+
+  async exhaust(runId: RunId, error: DomainErrorRecord): Promise<RunManifest> {
+    return this.mutate(runId, (manifest) => {
+      if (manifest.status === "budget_exhausted" || manifest.status === "completed" || manifest.status === "failed" || manifest.status === "cancelled") {
+        return manifest;
+      }
+      assertTransition(manifest.status, "budget_exhausted");
+      return this.updated(manifest, { status: "budget_exhausted", error });
     });
   }
 

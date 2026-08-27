@@ -1,0 +1,4 @@
+name: pure-auto-codeql/golden-javascript-ssrf
+version: 0.0.1
+dependencies:
+  codeql/javascript-all: "*"

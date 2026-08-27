@@ -4,6 +4,17 @@ export { DoctorService } from "./doctor-service.js";
 export { RunStatusService } from "./status-service.js";
 export { WorkflowController } from "./workflow-controller.js";
 export { QueryWorkflowService } from "./query-workflow.js";
+export { normalizePythonQueryCandidate, renderPythonPathQuery } from "./python-query-renderer.js";
+export { normalizeQueryCandidate } from "./query-candidate.js";
+export {
+  allLanguagePacks,
+  languagePackFor,
+  normalizeTaintIntent,
+  qlpackForLanguage,
+  renderTaintProbe,
+  renderTaintQuery,
+} from "./language-packs.js";
+export type { ProbeRole, QueryLanguagePack } from "./language-packs.js";
 export { assertTransition, canTransition } from "./state.js";
 export type {
   ArtifactStorePort,
@@ -20,4 +31,8 @@ export type {
   QueryExecutionPort,
   QueryExecutionRequest,
   QueryExecutionResult,
+  QueryDraftExecutionPort,
+  QueryDraftRequest,
+  QueryProbeExecutionPort,
+  QueryProbeRequest,
 } from "./ports.js";

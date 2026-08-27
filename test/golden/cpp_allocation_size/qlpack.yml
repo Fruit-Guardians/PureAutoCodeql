@@ -1,0 +1,4 @@
+name: pure-auto-codeql/golden-cpp-allocation-size
+version: 0.0.1
+dependencies:
+  codeql/cpp-all: "*"

@@ -13,7 +13,7 @@ describe("shared Golden Case manifest", () => {
     const manifest = parseSchema(GoldenManifestSchema, payload, "golden manifest");
 
     expect(manifest.manifest_schema_version).toBe("golden.manifest/v1");
-    expect(manifest.cases).toHaveLength(3);
+    expect(manifest.cases).toHaveLength(20);
     for (const goldenCase of manifest.cases) {
       expect(goldenCase.source.vulnerable).toBeTruthy();
       expect(goldenCase.source.fixed).toBeTruthy();

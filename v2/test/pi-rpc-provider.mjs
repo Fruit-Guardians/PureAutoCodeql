@@ -39,7 +39,12 @@ if (scenario === "m2" || scenario === "m2-cancel-start") {
     query_id: "pi-query-1",
     spec_id: spec.spec_id,
     language: "python",
-    ql_text: "import python\nselect 1, \\\"fake\\\"",
+    draft: {
+      schema_version: "v2.contracts/1",
+      source_predicate: "true",
+      sink_predicate: "true",
+      message: "fake Python flow",
+    },
     round: 1,
     origin: "pi_generated",
   };

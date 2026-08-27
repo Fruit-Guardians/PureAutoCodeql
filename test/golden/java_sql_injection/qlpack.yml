@@ -1,0 +1,4 @@
+name: pure-auto-codeql/golden-java-sql-injection
+version: 0.0.1
+dependencies:
+  codeql/java-all: "*"

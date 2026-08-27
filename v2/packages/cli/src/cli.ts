@@ -3,6 +3,7 @@ import {
   DomainError,
   parseSchema,
   QueryCandidateSchema,
+  TaintQueryIntentSchema,
   QueryPackManifestSchema,
   VulnerabilitySpecSchema,
   stableDigest,
@@ -16,7 +17,8 @@ import {
 import { createLocalApplication, type LocalApplicationOptions } from "@pure-auto-codeql/codeql-runner";
 import type { ApplicationApi } from "@pure-auto-codeql/core";
 import { cp, readFile } from "node:fs/promises";
-import { isAbsolute, relative, resolve } from "node:path";
+import { realpath } from "node:fs/promises";
+import { dirname, isAbsolute, relative, resolve } from "node:path";
 
 export interface CliIo {
   readonly stdout: (value: string) => void;
@@ -44,10 +46,14 @@ export async function runCli(argv: readonly string[], io: CliIo = defaultIo): Pr
   try {
     const parsed = parseArguments(argv);
     const runsDir = parsed.runsDir ?? process.env.PURE_AUTO_CODEQL_V2_RUNS_DIR;
+    const inferredWorkspaceRoot = parsed.workspaceRoot === undefined
+      ? await inferQueryPackWorkspaceRoot(parsed)
+      : undefined;
+    const workspaceRoot = parsed.workspaceRoot ?? inferredWorkspaceRoot;
     const applicationOptions: LocalApplicationOptions = {
       ...(runsDir === undefined ? {} : { runsDir }),
       ...(parsed.codeqlPath === undefined ? {} : { codeqlPath: parsed.codeqlPath }),
-      ...(parsed.workspaceRoot === undefined ? {} : { workspaceRoot: parsed.workspaceRoot }),
+      ...(workspaceRoot === undefined ? {} : { workspaceRoot }),
       ...(parsed.timeoutMs === undefined ? {} : { timeoutMs: parsed.timeoutMs }),
     };
     application = createLocalApplication(applicationOptions);
@@ -87,7 +93,7 @@ function parseArguments(argv: readonly string[]): ParsedCli {
       || argument === "--spec" || argument === "--candidate" || argument === "--query-file"
       || argument === "--candidate-id" || argument === "--query-id" || argument === "--spec-id"
       || argument === "--round" || argument === "--origin" || argument === "--output"
-      || argument === "--vulnerable-db" || argument === "--fixed-db"
+      || argument === "--vulnerable-db" || argument === "--fixed-db" || argument === "--intent"
     ) {
       const value = argv[index + 1];
       if (value === undefined || value.startsWith("--")) {
@@ -181,6 +187,22 @@ async function execute(parsed: ParsedCli, application: ApplicationApi): Promise<
       return pack;
     }
   }
+  if (parsed.command === "query" && parsed.positional[0] === "probe" && parsed.positional.length === 2) {
+    const runId = parsed.positional[1];
+    const intentPath = parsed.values.intent;
+    if (runId !== undefined && intentPath !== undefined) {
+      return application.queryProbe(runId, parseSchema(TaintQueryIntentSchema, await readJsonFile(intentPath, "taint query intent"), "taint query intent"));
+    }
+    throw new DomainError("INVALID_INPUT", "input", "query probe requires --intent <json-file>", false);
+  }
+  if (parsed.command === "query" && parsed.positional[0] === "draft" && parsed.positional.length === 2) {
+    const runId = parsed.positional[1];
+    const candidatePath = parsed.values.candidate;
+    if (runId !== undefined && candidatePath !== undefined) {
+      return application.queryDraft(runId, await readJsonFile(candidatePath, "query candidate"));
+    }
+    throw new DomainError("INVALID_INPUT", "input", "query draft requires --candidate <json-file>", false);
+  }
   if (parsed.command === "query" && parsed.positional[0] === "verify" && parsed.positional.length === 2) {
     const runId = parsed.positional[1];
     if (runId !== undefined) {
@@ -206,7 +228,7 @@ async function execute(parsed: ParsedCli, application: ApplicationApi): Promise<
         candidate_id: candidateId,
         query_id: queryId,
         spec_id: specId,
-        language: "python",
+        language: workflow.spec.language,
         ql_text: qlText,
         round,
         origin: parsed.values.origin === "pi_generated" || parsed.values.origin === "pi_revised" || parsed.values.origin === "test"
@@ -222,7 +244,7 @@ async function execute(parsed: ParsedCli, application: ApplicationApi): Promise<
     }
     return verifyRelocatedPack(packPath, parsed, application);
   }
-  throw new DomainError("INVALID_INPUT", "input", "Usage: doctor | database inspect <path> | status <run-id> | workflow start --spec <file> | query verify <run-id> --candidate <file> | query-pack verify <pack-dir> --vulnerable-db <path> [--fixed-db <path>] | workflow status <run-id> | workflow finalize <run-id> [--output <dir>]", false);
+  throw new DomainError("INVALID_INPUT", "input", "Usage: doctor | database inspect <path> | status <run-id> | workflow start --spec <file> | query probe <run-id> --intent <file> | query draft <run-id> --candidate <file> | query verify <run-id> --candidate <file> | query-pack verify <pack-dir> --vulnerable-db <path> [--fixed-db <path>] | workflow status <run-id> | workflow finalize <run-id> [--output <dir>]", false);
 }
 
 async function verifyRelocatedPack(packPath: string, parsed: ParsedCli, application: ApplicationApi): Promise<unknown> {
@@ -254,7 +276,7 @@ async function verifyRelocatedPack(packPath: string, parsed: ParsedCli, applicat
     vulnerable_database: { ...originalSpec.vulnerable_database, path: vulnerablePath },
     ...(fixedPath === undefined
       ? {}
-      : { fixed_database: { ...(originalSpec.fixed_database ?? { language: "python" }), path: fixedPath } }),
+      : { fixed_database: { ...(originalSpec.fixed_database ?? { language: originalSpec.language }), path: fixedPath } }),
   };
   const started = await application.workflowStart(spec);
   const verification = await application.queryVerify(started.run.runId, candidate);
@@ -266,6 +288,55 @@ async function verifyRelocatedPack(packPath: string, parsed: ParsedCli, applicat
   }
   const pack = await application.workflowFinalize(started.run.runId);
   return { run_id: started.run.runId, verification, pack, replay: { relocated: true, source_pack: root } };
+}
+
+async function inferQueryPackWorkspaceRoot(parsed: ParsedCli): Promise<string | undefined> {
+  if (parsed.command !== "query-pack" || parsed.positional[0] !== "verify") {
+    return undefined;
+  }
+  const packPath = parsed.positional[1];
+  if (packPath === undefined) {
+    return undefined;
+  }
+  try {
+    const packRoot = resolve(packPath);
+    const originalSpec = JSON.parse(await readFile(joinPath(packRoot, "spec.json"), "utf8")) as {
+      vulnerable_database?: { path?: unknown };
+      fixed_database?: { path?: unknown };
+    };
+    const databasePaths = [
+      parsed.values["vulnerable-db"] ?? originalSpec.vulnerable_database?.path,
+      parsed.values["fixed-db"] ?? originalSpec.fixed_database?.path,
+    ].filter((value): value is string => typeof value === "string" && value.length > 0);
+    const paths = [packRoot, ...databasePaths];
+    const canonicalPaths: string[] = [];
+    for (const path of paths) {
+      canonicalPaths.push(await realpath(path));
+    }
+    const workspaceRoot = canonicalPaths.reduce((ancestor, path) => commonAncestor(ancestor, path));
+    return dirname(workspaceRoot) === workspaceRoot ? undefined : workspaceRoot;
+  } catch {
+    return undefined;
+  }
+}
+
+function commonAncestor(left: string, right: string): string {
+  let ancestor = left;
+  while (!isWithin(ancestor, right)) {
+    const parent = dirname(ancestor);
+    if (parent === ancestor) return ancestor;
+    ancestor = parent;
+  }
+  return ancestor;
+}
+
+function isWithin(root: string, candidate: string): boolean {
+  const child = relative(root, candidate);
+  return child === "" || (!child.startsWith("..") && !isAbsolute(child));
+}
+
+function joinPath(root: string, child: string): string {
+  return resolve(root, child);
 }
 
 function packFile(root: string, relativePath: string): string {
