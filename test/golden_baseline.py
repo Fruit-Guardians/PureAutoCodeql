@@ -20,7 +20,6 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlparse
 
-
 MANIFEST_SCHEMA_VERSION = "golden.manifest/v1"
 CASE_SCHEMA_VERSION = "golden.case/v1"
 REPORT_SCHEMA_VERSION = "golden.baseline/v1"

@@ -5,7 +5,6 @@ import pytest
 
 from test.golden_baseline import collect_tool_info, load_manifest, run_case
 
-
 MANIFEST = Path(__file__).parent / "golden" / "manifest.json"
 CASE_IDS = [case["case_id"] for case in load_manifest(MANIFEST)["cases"]]
 

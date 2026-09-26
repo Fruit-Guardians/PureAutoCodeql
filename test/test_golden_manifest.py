@@ -5,7 +5,6 @@ import pytest
 
 from test.golden_baseline import load_manifest, validate_manifest
 
-
 MANIFEST = Path(__file__).parent / "golden" / "manifest.json"
 
 
