@@ -9,7 +9,9 @@ import {
   type TaintFlowStep,
   type TaintFlowMode,
   type TaintQueryIntent,
-} from "@pure-auto-codeql/contracts";
+} from "@autovul/contracts";
+
+import { qlDoc, qlString } from "./ql-text.js";
 
 export interface QueryLanguagePack {
   readonly language: LanguageFamily;
@@ -536,7 +538,7 @@ function cppMatcherExpression(role: "source" | "sink", value: string, matcher: T
     }
     const constraints = [`access.getTarget().getName() = "${qlString(property)}"`];
     if (matcher.type !== undefined) {
-      constraints.push(cppFieldTypeConstraint(matcher.type, property));
+      constraints.push(cppFieldTypeConstraint(matcher.type));
     }
     if (matcher.file !== undefined) {
       const accessor = matcher.file.startsWith("/") ? "getAbsolutePath()" : "getRelativePath()";
@@ -553,7 +555,7 @@ function cppMatcherExpression(role: "source" | "sink", value: string, matcher: T
   throw new DomainError("CAPABILITY_MISMATCH", "input", `C/C++ matcher kind ${matcher.kind} is not implemented`, false, { role, matcher });
 }
 
-function cppFieldTypeConstraint(typeName: string, property: string): string {
+function cppFieldTypeConstraint(typeName: string): string {
   const declaringType = `access.getTarget().getDeclaringType()`;
   return `(${declaringType}.getName() = "${qlString(typeName)}" or ${declaringType}.getQualifiedName() = "${qlString(typeName)}")`;
 }
@@ -629,7 +631,7 @@ function assertMatcherKinds(intent: TaintQueryIntent, supported: readonly string
 }
 
 function qlpack(dependency: string): string {
-  return `name: pure-auto-codeql/generated\nversion: 0.0.1\ndependencies:\n  ${dependency}: "*"\n`;
+  return `name: autovul/generated\nversion: 0.0.1\ndependencies:\n  ${dependency}: "*"\n`;
 }
 
 function capability(
@@ -650,18 +652,10 @@ function capability(
     flow_modes: [...flowModes],
     verified_at: "2026-08-24T00:00:00.000Z",
     positive_fixture: fixture,
-    provenance: "PureAutoCodeQL M3 renderer compile gate",
+    provenance: "AutoVul M3 renderer compile gate",
   };
 }
 
 function safeId(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9._/-]+/g, "-").replace(/\/+$/g, "");
-}
-
-function qlDoc(value: string): string {
-  return value.replaceAll("\\", "\\\\").replaceAll("\n", " ").replaceAll("*/", "* /");
-}
-
-function qlString(value: string): string {
-  return value.replaceAll("\\", "\\\\").replaceAll('"', '\\"').replaceAll("\n", " ");
 }

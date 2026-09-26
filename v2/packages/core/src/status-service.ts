@@ -1,15 +1,15 @@
 import {
   CONTRACTS_VERSION,
   DomainError,
+  RunIdSchema,
   RunManifestSchema,
   type DomainErrorRecord,
   type RunId,
   type RunManifest,
   type RunPhase,
-  type RunStatus,
   type VerificationLevel,
-} from "@pure-auto-codeql/contracts";
-import { parseSchema } from "@pure-auto-codeql/contracts";
+} from "@autovul/contracts";
+import { parseSchema } from "@autovul/contracts";
 
 import type { ArtifactStorePort, ClockPort, IdGeneratorPort } from "./ports.js";
 import { assertTransition, phaseOrDefault } from "./state.js";
@@ -21,8 +21,8 @@ export class RunStatusService {
     private readonly ids: IdGeneratorPort,
   ) {}
 
-  async create(): Promise<RunManifest> {
-    const runId = this.ids.next();
+  async create(runId = this.ids.next()): Promise<RunManifest> {
+    parseSchema(RunIdSchema, runId, "run id");
     return this.artifacts.withRunLock(runId, async () => {
       const existing = await this.artifacts.findManifest(runId);
       if (existing) {
@@ -125,6 +125,35 @@ export class RunStatusService {
       assertTransition(manifest.status, "budget_exhausted");
       return this.updated(manifest, { status: "budget_exhausted", error });
     });
+  }
+
+  /** Repair a projection from authoritative workflow state, including after a stale terminal projection. */
+  async reconcileCheckpoint(runId: RunId, phase: RunPhase, verificationLevel: VerificationLevel): Promise<RunManifest> {
+    return this.artifacts.withRunLock(runId, async () => this.mutateLocked(runId, (manifest) => {
+      const { error: _error, ...withoutError } = manifest;
+      return this.updated(withoutError, {
+        status: "checkpointed",
+        phase,
+        verificationLevel,
+        checkpoint: { phase, completedAt: this.clock.now(), verificationLevel },
+      });
+    }));
+  }
+
+  /** Repair a completed projection after the authoritative Query Pack commit. */
+  async reconcileComplete(runId: RunId, verificationLevel: VerificationLevel, phase: RunPhase): Promise<RunManifest> {
+    return this.artifacts.withRunLock(runId, async () => this.mutateLocked(runId, (manifest) => {
+      const { error: _error, ...withoutError } = manifest;
+      return this.updated(withoutError, { status: "completed", phase, verificationLevel });
+    }));
+  }
+
+  /** Repair budget exhaustion from committed candidate state. */
+  async reconcileExhausted(runId: RunId, error: DomainErrorRecord): Promise<RunManifest> {
+    return this.artifacts.withRunLock(runId, async () => this.mutateLocked(runId, (manifest) => {
+      const { checkpoint: _checkpoint, ...withoutCheckpoint } = manifest;
+      return this.updated(withoutCheckpoint, { status: "budget_exhausted", error });
+    }));
   }
 
   /** Apply a manifest mutation while the caller owns the workflow lease. */

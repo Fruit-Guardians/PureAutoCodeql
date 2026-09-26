@@ -7,15 +7,9 @@ import {
   QueryPackManifestSchema,
   VulnerabilitySpecSchema,
   stableDigest,
-  type DatabaseResult,
-  type DoctorResult,
-  type QueryPackManifest,
-  type QueryVerification,
-  type QueryWorkflowStatus,
-  type RunManifest,
-} from "@pure-auto-codeql/contracts";
-import { createLocalApplication, type LocalApplicationOptions } from "@pure-auto-codeql/codeql-runner";
-import type { ApplicationApi } from "@pure-auto-codeql/core";
+} from "@autovul/contracts";
+import { createLocalApplication, readAutovulEnv, type LocalApplicationOptions } from "@autovul/codeql-runner";
+import type { ApplicationApi } from "@autovul/core";
 import { cp, readFile } from "node:fs/promises";
 import { realpath } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
@@ -45,7 +39,7 @@ export async function runCli(argv: readonly string[], io: CliIo = defaultIo): Pr
   let application: ApplicationApi | undefined;
   try {
     const parsed = parseArguments(argv);
-    const runsDir = parsed.runsDir ?? process.env.PURE_AUTO_CODEQL_V2_RUNS_DIR;
+    const runsDir = parsed.runsDir ?? readAutovulEnv("RUNS_DIR");
     const inferredWorkspaceRoot = parsed.workspaceRoot === undefined
       ? await inferQueryPackWorkspaceRoot(parsed)
       : undefined;
@@ -93,7 +87,7 @@ function parseArguments(argv: readonly string[]): ParsedCli {
       || argument === "--spec" || argument === "--candidate" || argument === "--query-file"
       || argument === "--candidate-id" || argument === "--query-id" || argument === "--spec-id"
       || argument === "--round" || argument === "--origin" || argument === "--output"
-      || argument === "--vulnerable-db" || argument === "--fixed-db" || argument === "--intent"
+      || argument === "--vulnerable-db" || argument === "--fixed-db" || argument === "--intent" || argument === "--request"
     ) {
       const value = argv[index + 1];
       if (value === undefined || value.startsWith("--")) {
@@ -160,6 +154,21 @@ async function execute(parsed: ParsedCli, application: ApplicationApi): Promise<
     const runId = parsed.positional[0];
     if (runId !== undefined) {
       return application.resume(runId);
+    }
+  }
+  if (parsed.command === "research" && (parsed.positional[0] === "validate" || parsed.positional[0] === "execute") && parsed.positional.length === 1) {
+    const requestPath = parsed.values.request;
+    if (requestPath === undefined) throw new DomainError("INVALID_INPUT", "input", "research requires --request <json-file>", false);
+    const request = await readJsonFile(requestPath, "autovul research request");
+    if (typeof request !== "object" || request === null || Array.isArray(request)) throw new DomainError("INVALID_INPUT", "input", "research request must be a JSON object", false);
+    const action = parsed.positional[0];
+    return application.research({ ...(request as Record<string, unknown>), action });
+  }
+  if (parsed.command === "run" && (parsed.positional[0] === "status" || parsed.positional[0] === "cancel" || parsed.positional[0] === "replay") && parsed.positional.length === 2) {
+    const runId = parsed.positional[1];
+    const action = parsed.positional[0];
+    if (runId !== undefined) {
+      return application.manageRun({ action, run_id: runId });
     }
   }
   if (parsed.command === "workflow" && parsed.positional[0] === "start" && parsed.positional.length === 1) {
@@ -244,7 +253,7 @@ async function execute(parsed: ParsedCli, application: ApplicationApi): Promise<
     }
     return verifyRelocatedPack(packPath, parsed, application);
   }
-  throw new DomainError("INVALID_INPUT", "input", "Usage: doctor | database inspect <path> | status <run-id> | workflow start --spec <file> | query probe <run-id> --intent <file> | query draft <run-id> --candidate <file> | query verify <run-id> --candidate <file> | query-pack verify <pack-dir> --vulnerable-db <path> [--fixed-db <path>] | workflow status <run-id> | workflow finalize <run-id> [--output <dir>]", false);
+  throw new DomainError("INVALID_INPUT", "input", "Usage: doctor | database inspect <path> | status <run-id> | research validate --request <file> | research execute --request <file> (including change_observation and variant_search service requests) | run status <run-id> | run cancel <run-id> | run replay <run-id> | workflow start --spec <file> | query probe <run-id> --intent <file> | query draft <run-id> --candidate <file> | query verify <run-id> --candidate <file> | query-pack verify <pack-dir> --vulnerable-db <path> [--fixed-db <path>] | workflow status <run-id> | workflow finalize <run-id> [--output <dir>]", false);
 }
 
 async function verifyRelocatedPack(packPath: string, parsed: ParsedCli, application: ApplicationApi): Promise<unknown> {

@@ -25,6 +25,8 @@ export const DomainErrorCodeSchema = Type.Union([
   Type.Literal("CODEQL_EXTRACTOR_MISSING"),
   Type.Literal("DATABASE_NOT_FOUND"),
   Type.Literal("DATABASE_INVALID"),
+  Type.Literal("DATABASE_FINGERPRINT_MISMATCH"),
+  Type.Literal("DATABASE_FINGERPRINT_UNAVAILABLE"),
   Type.Literal("DATABASE_PATH_OUTSIDE_WORKSPACE"),
   Type.Literal("PROCESS_EXITED"),
   Type.Literal("PROCESS_TIMEOUT"),
@@ -33,6 +35,7 @@ export const DomainErrorCodeSchema = Type.Union([
   Type.Literal("PROCESS_OUTPUT_LIMIT"),
   Type.Literal("QUERY_BUDGET_EXCEEDED"),
   Type.Literal("QUERY_CASE_EXISTS"),
+  Type.Literal("IDEMPOTENCY_KEY_CONFLICT"),
   Type.Literal("QUERY_INVALID_CANDIDATE"),
   Type.Literal("QUERY_RESULT_MISMATCH"),
   Type.Literal("SPEC_SEMANTIC_LOCATION_REQUIRED"),
@@ -42,6 +45,16 @@ export const DomainErrorCodeSchema = Type.Union([
   Type.Literal("INTENT_INVALID"),
   Type.Literal("PROBE_FAILED"),
   Type.Literal("CAPABILITY_MISMATCH"),
+  Type.Literal("CHANGE_OBSERVATION_REPOSITORY_UNTRUSTED"),
+  Type.Literal("CHANGE_OBSERVATION_REPOSITORY_INVALID"),
+  Type.Literal("REVISION_OBJECT_MISSING"),
+  Type.Literal("CHANGE_OBSERVATION_GIT_FAILED"),
+  Type.Literal("DYN_UNTRUSTED_ROOT"),
+  Type.Literal("DYN_UNSAFE_ENVIRONMENT"),
+  Type.Literal("DYN_TIMEOUT_EXCEEDED"),
+  Type.Literal("DYN_WITNESS_ESCAPE"),
+  Type.Literal("DYN_WITNESS_TOO_LARGE"),
+  Type.Literal("DYN_REPLAY_DIGEST_MISMATCH"),
 ]);
 export type DomainErrorCode = Static<typeof DomainErrorCodeSchema>;
 

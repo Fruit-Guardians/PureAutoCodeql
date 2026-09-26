@@ -7,27 +7,34 @@ const packageRoots = {
   core: "packages/core",
   "codeql-runner": "packages/codeql-runner",
   "pi-extension": "packages/pi-extension",
+  "deepseek-harness": "packages/deepseek-harness",
   cli: "packages/cli",
 };
 
 const forbiddenImports = {
-  contracts: ["@pure-auto-codeql/", "@earendil-works/pi-", "node:"],
+  contracts: ["@autovul/", "@earendil-works/pi-", "node:"],
   core: ["@earendil-works/pi-", "node:"],
   "codeql-runner": ["@earendil-works/pi-"],
+  "deepseek-harness": ["@earendil-works/pi-"],
   cli: ["@earendil-works/pi-"],
 };
 
 const allowedInternal = {
   contracts: [],
-  core: ["@pure-auto-codeql/contracts"],
-  "codeql-runner": ["@pure-auto-codeql/contracts", "@pure-auto-codeql/core"],
+  core: ["@autovul/contracts"],
+  "codeql-runner": ["@autovul/contracts", "@autovul/core"],
   "pi-extension": [
-    "@pure-auto-codeql/contracts",
-    "@pure-auto-codeql/core",
-    "@pure-auto-codeql/codeql-runner",
+    "@autovul/contracts",
+    "@autovul/core",
+    "@autovul/codeql-runner",
     "@earendil-works/pi-coding-agent",
   ],
-  cli: ["@pure-auto-codeql/contracts", "@pure-auto-codeql/core", "@pure-auto-codeql/codeql-runner"],
+  "deepseek-harness": [
+    "@autovul/contracts",
+    "@autovul/core",
+    "@autovul/codeql-runner",
+  ],
+  cli: ["@autovul/contracts", "@autovul/core", "@autovul/codeql-runner"],
 };
 
 for (const [name, relativeRoot] of Object.entries(packageRoots)) {
@@ -38,7 +45,7 @@ for (const [name, relativeRoot] of Object.entries(packageRoots)) {
     ...Object.keys(packageJson.peerDependencies ?? {}),
   ]);
   for (const internal of allowedInternal[name]) {
-    if (internal.startsWith("@pure-auto-codeql/") && !declared.has(internal)) {
+    if (internal.startsWith("@autovul/") && !declared.has(internal)) {
       throw new Error(`${name} uses undeclared internal dependency ${internal}`);
     }
   }
@@ -52,14 +59,25 @@ for (const [name, relativeRoot] of Object.entries(packageRoots)) {
     }
     for (const match of contents.matchAll(/from\s+["']([^"']+)["']/g)) {
       const imported = match[1];
-      if (imported.startsWith("@pure-auto-codeql/") && !(allowedInternal[name] ?? []).includes(imported)) {
+      if (imported.startsWith("@autovul/") && !(allowedInternal[name] ?? []).includes(imported)) {
         throw new Error(`${name} has forbidden reverse dependency ${imported}: ${source}`);
+      }
+      if (!imported.startsWith(".") && !imported.startsWith("node:")) {
+        const dependency = dependencyName(imported);
+        if (!declared.has(dependency)) {
+          throw new Error(`${name} imports undeclared dependency ${dependency}: ${source}`);
+        }
       }
     }
     if (name !== "pi-extension" && /\bany\b/.test(contents)) {
       throw new Error(`${name} contains an explicit any type: ${source}`);
     }
   }
+}
+
+function dependencyName(specifier) {
+  if (!specifier.startsWith("@")) return specifier.split("/", 1)[0];
+  return specifier.split("/", 2).join("/");
 }
 
 async function readSourceFiles(directory) {

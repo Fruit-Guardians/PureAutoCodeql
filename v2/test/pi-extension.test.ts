@@ -4,13 +4,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import extension from "@pure-auto-codeql/pi-extension";
+import extension from "@autovul/pi-extension";
 
 interface RegisteredCommand {
   readonly handler: (args: string, context: unknown) => Promise<void>;
 }
 
 interface RegisteredTool {
+  readonly description: string;
+  readonly promptSnippet: string;
   readonly execute: (...args: unknown[]) => Promise<unknown>;
 }
 
@@ -62,11 +64,11 @@ function fakeExtensionApi(): FakePi & ExtensionAPI {
 
 describe("Pi Extension", () => {
   it("registers thin commands/tool and routes tool calls to the shared Application API", async () => {
-    const root = await mkdtemp(join(tmpdir(), "pure-auto-codeql-pi-"));
-    const previousRunsDir = process.env.PURE_AUTO_CODEQL_V2_RUNS_DIR;
+    const root = await mkdtemp(join(tmpdir(), "autovul-pi-"));
+    const previousRunsDir = process.env.AUTOVUL_RUNS_DIR;
     const previousCodeqlPath = process.env.CODEQL_PATH;
     try {
-      process.env.PURE_AUTO_CODEQL_V2_RUNS_DIR = root;
+      process.env.AUTOVUL_RUNS_DIR = root;
       process.env.CODEQL_PATH = await fakeCodeql(root);
       const pi = fakeExtensionApi();
       extension(pi);
@@ -74,9 +76,15 @@ describe("Pi Extension", () => {
       expect(pi.commands.has("codeql-status")).toBe(true);
       expect(pi.commands.has("codeql")).toBe(true);
       expect(pi.commands.has("codeql-generate")).toBe(true);
+      expect(pi.tools.has("autovul_research")).toBe(true);
+      expect(pi.tools.has("autovul_run")).toBe(true);
       expect(pi.tools.has("codeql_database")).toBe(true);
       expect(pi.tools.has("codeql_workflow")).toBe(true);
       expect(pi.tools.has("codeql_query")).toBe(true);
+      expect(pi.tools.get("autovul_research")?.description).toContain("Flow, MissingCheck, or Typestate");
+      expect(pi.tools.get("autovul_research")?.description).toContain("Change Observation Analyzer");
+      expect(pi.tools.get("autovul_research")?.promptSnippet).toContain("protected operation");
+      expect(pi.tools.get("autovul_research")?.promptSnippet).toContain("change_observation");
       expect(pi.shutdownHandlers).toHaveLength(1);
 
       const notifications: string[] = [];
@@ -96,8 +104,8 @@ describe("Pi Extension", () => {
       for (const handler of pi.eventHandlers.get("session_start") ?? []) {
         await handler({ type: "session_start", reason: "startup" }, context);
       }
-      expect(pi.widgets.get("pure-auto-codeql")).toBeUndefined();
-      expect(pi.statuses.get("pure-auto-codeql")).toBe("CodeQL ready");
+      expect(pi.widgets.get("autovul")).toBeUndefined();
+      expect(pi.statuses.get("autovul")).toBe("CodeQL ready");
 
       const beforeAgentStart = pi.eventHandlers.get("before_agent_start") ?? [];
       const automaticGuidance = await beforeAgentStart[0]?.({
@@ -106,12 +114,14 @@ describe("Pi Extension", () => {
         systemPrompt: "BASE SYSTEM",
       }, context);
       expect(automaticGuidance).toMatchObject({ systemPrompt: expect.any(String) });
-      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain(
-        "Use PureAutoCodeQL M4 inside the host Pi Agent Loop.",
-      );
-      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain("codeql_workflow");
-      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain(
-        "populate validation.source and validation.sink file/line before workflow start for every user-provided case",
+      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain("autovul_research");
+      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain("autovul_run");
+      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain("not a third primary research interface");
+      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain("source-to-sink value propagation");
+      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain("protected operation is reachable");
+      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).toContain("do not encode a missing check as fake taint flow");
+      expect((automaticGuidance as { systemPrompt: string }).systemPrompt).not.toContain(
+        "Use AutoVul M4 inside the host Pi Agent Loop.",
       );
 
       const discoveryGuidance = await beforeAgentStart[0]?.({
@@ -124,8 +134,84 @@ describe("Pi Extension", () => {
         "Do not require the user to type /codeql-generate.",
       );
       expect((discoveryGuidance as { systemPrompt: string }).systemPrompt).not.toContain(
-        "Use PureAutoCodeQL M4 inside the host Pi Agent Loop.",
+        "Use AutoVul M4 inside the host Pi Agent Loop.",
       );
+
+      for (const handler of pi.eventHandlers.get("tool_execution_start") ?? []) {
+        await handler({ type: "tool_execution_start", toolName: "autovul_research", toolCallId: "tool-validate", args: { action: "validate", capability: "missing_check" } }, context);
+      }
+      for (const handler of pi.eventHandlers.get("tool_result") ?? []) {
+        await handler({ type: "tool_result", toolName: "autovul_research", toolCallId: "tool-validate", input: {}, content: [], isError: false, details: { valid: true, hypothesis: {}, issues: [], allowed_next_actions: ["execute", "stop"] } }, context);
+      }
+      expect(pi.statuses.get("autovul")).toContain("AutoVul ✓ missing_check · valid");
+      expect(pi.statuses.get("autovul")).not.toContain("◐");
+      expect(pi.widgets.get("autovul")?.join("\n")).toContain("missing_check · valid");
+
+      for (const handler of pi.eventHandlers.get("tool_execution_start") ?? []) {
+        await handler({
+          type: "tool_execution_start",
+          toolName: "autovul_research",
+          toolCallId: "tool-missing-check",
+          args: { action: "execute", hypothesis: { capability: "missing_check" } },
+        }, context);
+      }
+      for (const handler of pi.eventHandlers.get("tool_result") ?? []) {
+        await handler({
+          type: "tool_result",
+          toolName: "autovul_research",
+          toolCallId: "tool-missing-check",
+          input: {},
+          content: [],
+          isError: false,
+          details: {
+            schema_version: "v2.contracts/1",
+            run_id: "run_mcheck",
+            operation_status: "completed",
+            capability: "missing_check",
+            decision: { capability: "missing_check", outcome: "check_missing" },
+            verification_level: "reproduced",
+            observations: [{ code: "MCHECK_RELATION_UNCHECKED_WITNESS" }],
+            revision_hints: [],
+            allowed_next_actions: ["replay", "stop"],
+            artifact_ref: "research/missing-check/result.json",
+          },
+        }, context);
+      }
+      expect(pi.statuses.get("autovul")).toContain("AutoVul ✓ missing_check · check_missing · reproduced");
+      expect(pi.widgets.get("autovul")?.join("\n")).toContain("research/missing-check/result.json");
+
+      for (const handler of pi.eventHandlers.get("tool_execution_start") ?? []) {
+        await handler({
+          type: "tool_execution_start",
+          toolName: "autovul_research",
+          toolCallId: "tool-typestate",
+          args: { action: "execute", capability: "typestate" },
+        }, context);
+      }
+      for (const handler of pi.eventHandlers.get("tool_result") ?? []) {
+        await handler({
+          type: "tool_result",
+          toolName: "autovul_research",
+          toolCallId: "tool-typestate",
+          input: {},
+          content: [],
+          isError: false,
+          details: {
+            schema_version: "v2.contracts/1",
+            run_id: "run_typestate",
+            operation_status: "completed",
+            capability: "typestate",
+            decision: { capability: "typestate", outcome: "violation_observed" },
+            verification_level: "reproduced",
+            observations: [{ code: "TSTATE_TRACE_VIOLATING_WITNESS" }],
+            revision_hints: [],
+            allowed_next_actions: ["replay", "stop"],
+            artifact_ref: "research/typestate/result.json",
+          },
+        }, context);
+      }
+      expect(pi.statuses.get("autovul")).toContain("AutoVul ✓ typestate · violation_observed · reproduced");
+      expect(pi.widgets.get("autovul")?.join("\n")).toContain("research/typestate/result.json");
 
       for (const handler of pi.eventHandlers.get("tool_execution_start") ?? []) {
         await handler({
@@ -135,8 +221,8 @@ describe("Pi Extension", () => {
           args: { candidate: { candidate_id: "candidate-1", round: 1, ql_text: "import python\nselect 1" } },
         }, context);
       }
-      expect(pi.statuses.get("pure-auto-codeql")).toContain("CodeQL ◐ verify");
-      const runningWidget = pi.widgets.get("pure-auto-codeql") ?? [];
+      expect(pi.statuses.get("autovul")).toContain("CodeQL ◐ verify");
+      const runningWidget = pi.widgets.get("autovul") ?? [];
       expect(runningWidget).toHaveLength(1);
       expect(runningWidget.join("\n")).toContain("checking compile");
       expect(runningWidget.join("\n")).not.toContain("commands:");
@@ -163,16 +249,16 @@ describe("Pi Extension", () => {
           },
         }, context);
       }
-      expect(pi.widgets.get("pure-auto-codeql")).toBeUndefined();
-      expect(pi.statuses.get("pure-auto-codeql")).toContain("CodeQL ✓ differential");
-      expect(pi.statuses.get("pure-auto-codeql")).toContain("vulnerable 1 flow");
-      expect(pi.statuses.get("pure-auto-codeql")).toContain("fixed 0 flow");
+      expect(pi.widgets.get("autovul")).toBeUndefined();
+      expect(pi.statuses.get("autovul")).toContain("CodeQL ✓ differential");
+      expect(pi.statuses.get("autovul")).toContain("vulnerable 1 flow");
+      expect(pi.statuses.get("autovul")).toContain("fixed 0 flow");
 
       for (const handler of pi.eventHandlers.get("agent_settled") ?? []) {
         await handler({ type: "agent_settled" }, context);
       }
-      expect(pi.widgets.get("pure-auto-codeql")).toBeUndefined();
-      expect(pi.statuses.get("pure-auto-codeql")).toContain("CodeQL ✓ differential");
+      expect(pi.widgets.get("autovul")).toBeUndefined();
+      expect(pi.statuses.get("autovul")).toContain("CodeQL ✓ differential");
 
       await pi.commands.get("codeql-generate")?.handler(
         "user input reaches subprocess.run(shell=True); vulnerable database /tmp/vuln",
@@ -208,9 +294,9 @@ describe("Pi Extension", () => {
       await pi.shutdownHandlers[0]?.();
     } finally {
       if (previousRunsDir === undefined) {
-        delete process.env.PURE_AUTO_CODEQL_V2_RUNS_DIR;
+        delete process.env.AUTOVUL_RUNS_DIR;
       } else {
-        process.env.PURE_AUTO_CODEQL_V2_RUNS_DIR = previousRunsDir;
+        process.env.AUTOVUL_RUNS_DIR = previousRunsDir;
       }
       if (previousCodeqlPath === undefined) {
         delete process.env.CODEQL_PATH;

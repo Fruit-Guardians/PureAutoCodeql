@@ -1,4 +1,4 @@
-import { DomainError, type RunPhase, type RunStatus } from "@pure-auto-codeql/contracts";
+import { DomainError, type RunPhase, type RunStatus } from "@autovul/contracts";
 
 const TRANSITIONS: Readonly<Record<RunStatus, readonly RunStatus[]>> = {
   created: ["running", "failed", "cancelled"],
@@ -25,4 +25,11 @@ export function assertTransition(from: RunStatus, to: RunStatus): void {
 
 export function phaseOrDefault(phase: RunPhase | undefined): RunPhase {
   return phase ?? "doctor";
+}
+
+export function isTerminalRunStatus(status: string): boolean {
+  return status === "completed"
+    || status === "failed"
+    || status === "cancelled"
+    || status === "budget_exhausted";
 }

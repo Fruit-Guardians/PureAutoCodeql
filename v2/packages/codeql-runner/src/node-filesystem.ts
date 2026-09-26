@@ -15,8 +15,8 @@ import { constants } from "node:fs";
 import { dirname, join } from "node:path";
 import { randomUUID } from "node:crypto";
 
-import { DomainError } from "@pure-auto-codeql/contracts";
-import type { FileLock, FileSystemPort } from "@pure-auto-codeql/core";
+import { DomainError } from "@autovul/contracts";
+import type { FileLock, FileSystemPort } from "@autovul/core";
 
 export class NodeFileSystemPort implements FileSystemPort {
   constructor(private readonly options: { readonly lockStaleMs?: number } = {}) {}
@@ -64,6 +64,19 @@ export class NodeFileSystemPort implements FileSystemPort {
 
   async remove(path: string): Promise<void> {
     await rm(path, { force: true });
+  }
+
+  async removeTree(path: string): Promise<void> {
+    await rm(path, { force: true, recursive: true });
+  }
+
+  async promoteDirectory(sourcePath: string, targetPath: string): Promise<void> {
+    await rename(sourcePath, targetPath);
+  }
+
+  async listDirectory(path: string): Promise<readonly { name: string; isDirectory: boolean }[]> {
+    const entries = await readdir(path, { withFileTypes: true });
+    return entries.map((entry) => ({ name: entry.name, isDirectory: entry.isDirectory() }));
   }
 
   async canonicalize(path: string): Promise<string> {
@@ -397,6 +410,6 @@ function isConcurrentRenameRace(error: unknown): boolean {
  * CI are separately accepted.
  */
 
-export function makeTemporaryRoot(prefix = "pure-auto-codeql-v2-"): string {
+export function makeTemporaryRoot(prefix = "autovul-v2-"): string {
   return `/tmp/${prefix}${randomUUID()}`;
 }

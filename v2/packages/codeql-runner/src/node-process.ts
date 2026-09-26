@@ -1,9 +1,10 @@
 import { spawn, type ChildProcess } from "node:child_process";
 
-import { DomainError } from "@pure-auto-codeql/contracts";
-import type { ProcessCommand, ProcessOptions, ProcessPort, ProcessResult } from "@pure-auto-codeql/core";
+import { DomainError } from "@autovul/contracts";
+import type { ProcessCommand, ProcessOptions, ProcessPort, ProcessResult } from "@autovul/core";
 
 import { limitOutput, sanitizeOutput } from "./output.js";
+import { terminateProcessTree } from "./lsp/process-lifecycle.js";
 
 interface CapturedOutput {
   chunks: Buffer[];
@@ -64,8 +65,10 @@ export class NodeProcessPort implements ProcessPort {
     try {
       const [exitCode, signal] = await waitForClose(child);
       settled = true;
-      const stdoutText = limitOutput(sanitizeOutput(Buffer.concat(stdout.chunks).toString("utf8")), options.maxOutputBytes);
-      const stderrText = limitOutput(sanitizeOutput(Buffer.concat(stderr.chunks).toString("utf8")), options.maxOutputBytes);
+      const stdoutValue = Buffer.concat(stdout.chunks).toString("utf8");
+      const stderrValue = Buffer.concat(stderr.chunks).toString("utf8");
+      const stdoutText = limitOutput(options.redactOutput === false ? stdoutValue : sanitizeOutput(stdoutValue), options.maxOutputBytes);
+      const stderrText = limitOutput(sanitizeOutput(stderrValue), options.maxOutputBytes);
       return {
         exitCode,
         signal,
@@ -113,21 +116,6 @@ function captureStream(stream: NodeJS.ReadableStream, maxBytes: number): Capture
     capture.truncated ||= buffer.byteLength > remaining;
   });
   return capture;
-}
-
-function terminateProcessTree(child: ChildProcess, signal: NodeJS.Signals = "SIGTERM"): void {
-  if (child.pid === undefined) {
-    return;
-  }
-  try {
-    if (process.platform === "win32") {
-      child.kill(signal);
-    } else {
-      process.kill(-child.pid, signal);
-    }
-  } catch {
-    child.kill(signal);
-  }
 }
 
 function assertSafeCommand(command: ProcessCommand): void {
